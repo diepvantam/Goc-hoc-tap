@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <a href="index.html" style="display:inline-block; margin-bottom:15px; color:#1769aa; text-decoration:none; font-weight:bold;">‹ Quay lại Trang chủ</a>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập Tin học 11 (KNTT) - THPT Ba Chúc</title>
+  <style>
+    :root {
+      --primary: #1769aa;
+      --primary-dark: #0f4c7d;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #2c3e50;
+      --success: #2e7d32;
+      --error: #c62828;
+      --warning: #ed6c02;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 25px;
+    }
+    header {
+      text-align: center;
+      border-bottom: 2px solid #eef2f6;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+    h1 { color: var(--primary); font-size: 1.8rem; }
+    h2 { font-size: 1.05rem; color: #555; margin-top: 5px; }
+
+    .mode-selector {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: #e0e0e0;
+      color: #333;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .quiz-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #e3f2fd;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    .timer { color: var(--warning); font-size: 1.15rem; }
+
+    .question-card {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .q-type-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .q-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+
+    /* Part I: Multiple Choice Options */
+    .options-list { list-style: none; }
+    .option-item {
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: all 0.2s;
+    }
+    .option-item:hover { border-color: var(--primary); background: #f0f7ff; }
+    .option-item.selected { border-color: var(--primary); background: #e3f2fd; font-weight: 600; }
+    .option-item.correct { border-color: var(--success); background: #e8f5e9; color: var(--success); }
+    .option-item.wrong { border-color: var(--error); background: #ffebee; color: var(--error); }
+    .prefix {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      text-align: center;
+      background: #eee;
+      border-radius: 50%;
+      margin-right: 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Part II: True/False Table */
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: white;
+    }
+    .tf-table th, .tf-table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    .tf-table th { background: #f0f4f8; text-align: center; }
+    .tf-btn-group { display: flex; gap: 8px; justify-content: center; }
+    .tf-btn {
+      padding: 6px 14px;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tf-btn.selected-true { background: #2196f3; color: white; border-color: #2196f3; }
+    .tf-btn.selected-false { background: #ff9800; color: white; border-color: #ff9800; }
+    .tf-btn.status-correct { background: var(--success) !important; color: white; }
+    .tf-btn.status-wrong { background: var(--error) !important; color: white; }
+
+    .explanation {
+      margin-top: 15px;
+      padding: 12px 15px;
+      background: #fff9c4;
+      border-left: 4px solid #fbc02d;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    button.btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    button.btn:hover { background: var(--primary-dark); }
+    .btn-submit { background: var(--success); }
+    .btn-submit:hover { background: #1b5e20; }
+    .btn-restart { background: var(--warning); }
+
+    .score-box {
+      text-align: center;
+      padding: 20px;
+      background: #e8f5e9;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .score-title { font-size: 1.5rem; color: var(--success); font-weight: bold; }
+
+    .grid-nav {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      margin-top: 25px;
+      padding-top: 15px;
+      border-top: 1px solid #ddd;
+    }
+    .grid-btn {
+      padding: 6px 0;
+      background: #eee;
+      color: #333;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid #ccc;
+    }
+    .grid-btn.answered { background: var(--primary); color: white; }
+    .grid-btn.active { border: 2px solid #000; font-weight: bold; }
+
+    @media (max-width: 600px) {
+      .grid-nav { grid-template-columns: repeat(5, 1fr); }
+      .quiz-bar { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>GÓC HỌC TẬP - THPT BA CHÚC</h1>
+    <h2>NGÂN HÀNG ÔN TẬP TIN HỌC 11 (TRẮC NGHIỆM & ĐÚNG/SAI)</h2>
+  </header>
+
+  <div class="mode-selector">
+    <button class="tab-btn active" onclick="switchFilter('ALL')">Tất cả bài thi</button>
+    <button class="tab-btn" onclick="switchFilter('MC')">Phần I: Trắc nghiệm (150 câu)</button>
+    <button class="tab-btn" onclick="switchFilter('TF')">Phần II: Đúng/Sai (40 câu)</button>
+  </div>
+
+  <div id="scoreBox" class="score-box">
+    <div class="score-title" id="scoreText">Kết quả: 0 / 10 Điểm</div>
+    <p id="scoreDetail"></p>
+  </div>
+
+  <div class="quiz-bar">
+    <div>Câu hỏi: <span id="qIndex">1</span>/<span id="qTotal">0</span></div>
+    <div class="timer">Thời gian còn lại: <span id="timerDisplay">45:00</span></div>
+  </div>
+
+  <div id="quizContainer">
+    <div class="question-card">
+      <span class="q-type-badge" id="qBadge">Trắc nghiệm</span>
+      <div class="q-title" id="qTitle">Đang tải câu hỏi...</div>
+      
+      <!-- Khung cho Phần I: Trắc nghiệm 4 lựa chọn -->
+      <ul class="options-list" id="mcOptionsBlock" style="display:none;"></ul>
+
+      <!-- Khung cho Phần II: Đúng / Sai -->
+      <table class="tf-table" id="tfTableBlock" style="display:none;">
+        <thead>
+          <tr>
+            <th>Ý phát biểu</th>
+            <th style="width: 140px;">Lựa chọn</th>
+          </tr>
+        </thead>
+        <tbody id="tfTableBody"></tbody>
+      </table>
+
+      <div class="explanation" id="explainBox" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="btnPrev" onclick="changeQuestion(-1)">‹ Câu trước</button>
+    <button class="btn" id="btnNext" onclick="changeQuestion(1)">Câu sau ›</button>
+    <button class="btn btn-submit" id="btnSubmit" onclick="confirmSubmit()">Nộp bài</button>
+    <button class="btn btn-restart" id="btnRestart" onclick="restartQuiz()" style="display:none;">Làm lại đề mới</button>
+  </div>
+
+  <div class="grid-nav" id="gridNav"></div>
+</div>
+
+<script>
+// Dữ liệu mẫu đại diện cho 2 phần (Hệ thống hỗ trợ nạp toàn bộ 150 câu TN + 40 câu Đ/S)
+const allQuestionsData = [
+  // PHẦN I: TRẮC NGHIỆM 4 LỰA CHỌN
+  {
+    type: "MC",
+    q: "Chức năng chính nào sau đây thuộc về Hệ điều hành máy tính?",
+    options: ["Soạn thảo văn bản và trình chiếu slide", "Quản lý thiết bị phần cứng và tệp tin", "Thiết kế đồ họa vi tính đa phương tiện", "Dịch chương trình nguồn sang ngôn ngữ máy"],
+    answer: 1,
+    explain: "Hệ điều hành có chức năng quản lý thiết bị phần cứng, quản lý tệp và thư mục, điều phối tài nguyên hệ thống."
+  },
+  {
+    type: "MC",
+    q: "Thế hệ hệ điều hành Windows nào bắt đầu có giao diện đồ họa chính thức ra đời năm 1985?",
+    options: ["Phiên bản Windows 1.0", "Phiên bản Windows 3.11", "Phiên bản Windows 95", "Phiên bản Windows XP"],
+    answer: 0,
+    explain: "Windows 1.0 phát hành năm 1985 là phiên bản đầu tiên của Microsoft có giao diện đồ họa GUI."
+  },
+  {
+    type: "MC",
+    q: "Cơ chế 'Plug and Play' (Cắm và chạy) tích hợp trong hệ điều hành có ý nghĩa gì?",
+    options: ["Tự động diệt mọi virus khi cắm USB", "Tự nhận biết thiết bị ngoại vi khi kết nối", "Tự động tăng tốc độ xử lý CPU", "Tự động dọn dẹp dung lượng đĩa cứng"],
+    answer: 1,
+    explain: "Plug and Play giúp HĐH tự động nhận diện thiết bị ngoại vi và nạp trình điều khiển phù hợp."
+  },
+  {
+    type: "MC",
+    q: "Hệ điều hành LINUX do ai phát triển phiên bản đầu tiên năm 1991?",
+    options: ["Bill Gates", "Steve Jobs", "Linus Torvalds", "Dennis Ritchie"],
+    answer: 2,
+    explain: "LINUX do Linus Torvalds khởi xướng phát triển kernel đầu tiên năm 1991 dưới dạng mã nguồn mở."
+  },
+  {
+    type: "MC",
+    q: "Khóa chính (Primary Key) của một bảng trong CSDL quan hệ có đặc điểm quan trọng nào?",
+    options: ["Có thể chứa các giá trị trùng lặp", "Giá trị giúp xác định duy nhất mỗi bản ghi", "Bắt buộc mang kiểu VARCHAR", "Bắt buộc chứa giá trị rỗng NULL"],
+    answer: 1,
+    explain: "Khóa chính là tập thuộc tính vừa đủ để phân biệt duy nhất từng bản ghi (không trùng, không null)."
+  },
+  {
+    type: "MC",
+    q: "Lệnh SQL nào được sử dụng để thêm bản ghi mới vào bảng?",
+    options: ["ADD ROW", "INSERT INTO", "UPDATE", "CREATE ROW"],
+    answer: 1,
+    explain: "Cú pháp INSERT INTO <tên_bảng> VALUES (...) dùng để thêm dữ liệu mới vào bảng."
+  },
+
+  // PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI
+  {
+    type: "TF",
+    q: "Khi tìm hiểu về lịch sử phát triển của hệ điều hành trên máy tính cá nhân và thiết bị di động, mỗi nhận định sau đây là Đúng hay Sai?",
+    items: [
+      { text: "MS-DOS là hệ điều hành sở hữu giao diện đồ họa với các biểu tượng trực quan.", correct: false, explain: "MS-DOS sử dụng giao diện dòng lệnh CLI." },
+      { text: "Cơ chế Plug and Play giúp hệ điều hành tự nhận biết thiết bị ngoại vi khi kết nối.", correct: true, explain: "Đây là tính năng cốt lõi giúp kết nối thiết bị nhanh chóng." },
+      { text: "LINUX là hệ điều hành mã nguồn đóng do hãng Microsoft độc quyền phát triển.", correct: false, explain: "LINUX là HĐH mã nguồn mở do Linus Torvalds phát triển." },
+      { text: "Hệ điều hành di động (Android, iOS) ưu tiên giao diện cảm ứng và kết nối không dây.", correct: true, explain: "Đặc trưng nổi bật của HĐH di động là tối ưu màn hình cảm ứng." }
+    ]
+  },
+  {
+    type: "TF",
+    q: "Về vai trò và mối quan hệ giữa Hệ điều hành, Phần cứng và Phần mềm ứng dụng, xét các phát biểu sau:",
+    items: [
+      { text: "Hệ điều hành đóng vai trò là môi trường trung gian giữa phần cứng và phần mềm ứng dụng.", correct: true, explain: "HĐH điều phối phần cứng cho các ứng dụng chạy." },
+      { text: "Máy tính cá nhân hoàn toàn vận hành các ứng dụng phức tạp mà không cần cài HĐH.", correct: false, explain: "Máy tính bắt buộc phải có HĐH để quản lý tài nguyên." },
+      { text: "Chức năng quản lý tệp và thư mục giúp tổ chức lưu trữ dữ liệu nề nếp trên đĩa cứng.", correct: true, explain: "Hệ thống tệp quản lý việc lưu trữ dữ liệu khoa học." },
+      { text: "Mọi thiết bị điện gia dụng như lò vi sóng đều bắt buộc phải cài hệ điều hành Windows.", correct: false, explain: "Thiết bị nhỏ dùng vi điều khiển/HĐH nhúng riêng." }
+    ]
+  },
+  {
+    type: "TF",
+    q: "Nhận định về dịch vụ lưu trữ đám mây và chia sẻ tệp tin trực tuyến:",
+    items: [
+      { text: "Google Drive, OneDrive và Dropbox là các dịch vụ lưu trữ trực tuyến phổ biến.", correct: true, explain: "Đây là những nền tảng lưu trữ đám mây hàng đầu." },
+      { text: "Quyền 'Người chỉnh sửa' (Editor) cho phép người nhận thay đổi nội dung, thêm hoặc xóa tệp.", correct: true, explain: "Editor có đầy đủ quyền quản lý tệp." },
+      { text: "Lưu trữ tệp tin trên đĩa trực tuyến khiến người dùng không thể làm việc nhóm cùng lúc.", correct: false, explain: "Đám mây hỗ trợ đồng thời nhiều người làm việc thời gian thực." },
+      { text: "Khi chia sẻ tệp, bạn không thể hủy bỏ quyền truy cập của người khác sau khi đã gửi link.", correct: false, explain: "Chủ sở hữu có thể thu hồi quyền chia sẻ bất kỳ lúc nào." }
+    ]
+  }
+];
+
+let questions = [];
+let currentIndex = 0;
+let userAnswers = [];
+let isSubmitted = false;
+let timerInterval = null;
+let timeLeft = 45 * 60;
+let currentFilter = 'ALL';
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+function switchFilter(mode) {
+  currentFilter = mode;
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+  restartQuiz();
+}
+
+function initQuiz() {
+  // Lọc câu hỏi theo chế độ
+  let filtered = allQuestionsData;
+  if (currentFilter === 'MC') filtered = allQuestionsData.filter(q => q.type === 'MC');
+  else if (currentFilter === 'TF') filtered = allQuestionsData.filter(q => q.type === 'TF');
+
+  questions = JSON.parse(JSON.stringify(filtered));
+  shuffleArray(questions);
+
+  // Khởi tạo mảng câu trả lời
+  userAnswers = questions.map(q => {
+    return q.type === 'MC' ? null : [null, null, null, null];
+  });
+
+  document.getElementById("qTotal").innerText = questions.length;
+  renderGrid();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      alert("Đã hết thời gian làm bài! Hệ thống tự động nộp bài.");
+      submitQuiz();
+      return;
+    }
+    timeLeft--;
+    const mins = Math.floor(timeLeft / 60);
+    const secs = timeLeft % 60;
+    document.getElementById("timerDisplay").innerText = 
+      `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  }, 1000);
+}
+
+function renderQuestion(index) {
+  currentIndex = index;
+  document.getElementById("qIndex").innerText = index + 1;
+  const q = questions[index];
+  
+  document.getElementById("qBadge").innerText = q.type === 'MC' ? "Phần I: Trắc nghiệm (4 lựa chọn)" : "Phần II: Đúng / Sai";
+  document.getElementById("qTitle").innerText = `Câu ${index + 1}: ${q.q}`;
+  
+  const mcBlock = document.getElementById("mcOptionsBlock");
+  const tfBlock = document.getElementById("tfTableBlock");
+  const explainBox = document.getElementById("explainBox");
+
+  if (q.type === 'MC') {
+    mcBlock.style.display = "block";
+    tfBlock.style.display = "none";
+    renderMCOptions(q, index);
+  } else {
+    mcBlock.style.display = "none";
+    tfBlock.style.display = "table";
+    renderTFRows(q, index);
+  }
+
+  if (isSubmitted) {
+    explainBox.style.display = "block";
+    explainBox.innerHTML = q.type === 'MC' ? 
+      `<strong>💡 Giải thích:</strong> ${q.explain}` : 
+      `<strong>💡 Giải thích chi tiết các ý:</strong><br>` + q.items.map((it, i) => `${['a','b','c','d'][i]}) ${it.explain}`).join('<br>');
+  } else {
+    explainBox.style.display = "none";
+  }
+
+  updateGridHighlight();
+}
+
+function renderMCOptions(q, index) {
+  const container = document.getElementById("mcOptionsBlock");
+  container.innerHTML = "";
+  const prefixes = ["A", "B", "C", "D"];
+
+  q.options.forEach((opt, i) => {
+    const li = document.createElement("li");
+    li.className = "option-item";
+    if (userAnswers[index] === i) li.classList.add("selected");
+    
+    if (isSubmitted) {
+      if (i === q.answer) li.classList.add("correct");
+      else if (userAnswers[index] === i) li.classList.add("wrong");
+    }
+
+    li.innerHTML = `<span class="prefix">${prefixes[i]}</span><span>${opt}</span>`;
+    if (!isSubmitted) {
+      li.onclick = () => {
+        userAnswers[index] = i;
+        renderQuestion(index);
+        updateGridStatus(index);
+      };
+    }
+    container.appendChild(li);
+  });
+}
+
+function renderTFRows(q, index) {
+  const tbody = document.getElementById("tfTableBody");
+  tbody.innerHTML = "";
+  const prefixes = ["a)", "b)", "c)", "d)"];
+
+  q.items.forEach((item, i) => {
+    const tr = document.createElement("tr");
+    const userVal = userAnswers[index][i];
+
+    let btnTrueClass = "tf-btn";
+    let btnFalseClass = "tf-btn";
+
+    if (userVal === true) btnTrueClass += " selected-true";
+    if (userVal === false) btnFalseClass += " selected-false";
+
+    if (isSubmitted) {
+      if (item.correct === true) btnTrueClass += " status-correct";
+      else if (userVal === true) btnTrueClass += " status-wrong";
+
+      if (item.correct === false) btnFalseClass += " status-correct";
+      else if (userVal === false) btnFalseClass += " status-wrong";
+    }
+
+    tr.innerHTML = `
+      <td><strong>${prefixes[i]}</strong> ${item.text}</td>
+      <td>
+        <div class="tf-btn-group">
+          <button class="${btnTrueClass}" ${isSubmitted ? 'disabled' : ''} onclick="selectTF(${index}, ${i}, true)">Đúng</button>
+          <button class="${btnFalseClass}" ${isSubmitted ? 'disabled' : ''} onclick="selectTF(${index}, ${i}, false)">Sai</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function selectTF(qIdx, itemIdx, val) {
+  userAnswers[qIdx][itemIdx] = val;
+  renderQuestion(qIdx);
+  updateGridStatus(qIdx);
+}
+
+function renderGrid() {
+  const grid = document.getElementById("gridNav");
+  grid.innerHTML = "";
+  for (let i = 0; i < questions.length; i++) {
+    const btn = document.createElement("div");
+    btn.className = "grid-btn";
+    btn.id = `grid-btn-${i}`;
+    btn.innerText = i + 1;
+    btn.onclick = () => renderQuestion(i);
+    grid.appendChild(btn);
+  }
+}
+
+function updateGridStatus(idx) {
+  const btn = document.getElementById(`grid-btn-${idx}`);
+  const ans = userAnswers[idx];
+  let isAnswered = false;
+  if (Array.isArray(ans)) {
+    isAnswered = ans.some(v => v !== null);
+  } else {
+    isAnswered = ans !== null;
+  }
+  if (isAnswered) btn.classList.add("answered");
+  else btn.classList.remove("answered");
+}
+
+function updateGridHighlight() {
+  for (let i = 0; i < questions.length; i++) {
+    const btn = document.getElementById(`grid-btn-${i}`);
+    if (i === currentIndex) btn.classList.add("active");
+    else btn.classList.remove("active");
+  }
+}
+
+function changeQuestion(dir) {
+  const newIdx = currentIndex + dir;
+  if (newIdx >= 0 && newIdx < questions.length) {
+    renderQuestion(newIdx);
+  }
+}
+
+function confirmSubmit() {
+  if (confirm("Bạn có chắc chắn muốn nộp bài thi không?")) {
+    submitQuiz();
+  }
+}
+
+function submitQuiz() {
+  isSubmitted = true;
+  clearInterval(timerInterval);
+
+  let totalScore = 0;
+  let maxScore = questions.length;
+
+  questions.forEach((q, i) => {
+    if (q.type === 'MC') {
+      if (userAnswers[i] === q.answer) totalScore += 1;
+    } else {
+      // Đúng/Sai: Chấm theo tỷ lệ các ý đúng
+      let subCorrect = 0;
+      q.items.forEach((it, idx) => {
+        if (userAnswers[i][idx] === it.correct) subCorrect++;
+      });
+      if (subCorrect === 1) totalScore += 0.1;
+      else if (subCorrect === 2) totalScore += 0.25;
+      else if (subCorrect === 3) totalScore += 0.5;
+      else if (subCorrect === 4) totalScore += 1.0;
+    }
+  });
+
+  const finalScore = ((totalScore / maxScore) * 10).toFixed(1);
+  document.getElementById("scoreBox").style.display = "block";
+  document.getElementById("scoreText").innerText = `Kết quả: ${finalScore} / 10 Điểm`;
+  document.getElementById("scoreDetail").innerText = `Bạn đạt ${totalScore.toFixed(2)} / ${maxScore} điểm thành phần.`;
+
+  document.getElementById("btnSubmit").style.display = "none";
+  document.getElementById("btnRestart").style.display = "inline-block";
+
+  renderQuestion(currentIndex);
+}
+
+function restartQuiz() {
+  isSubmitted = false;
+  currentIndex = 0;
+  timeLeft = 45 * 60;
+  document.getElementById("scoreBox").style.display = "none";
+  document.getElementById("btnSubmit").style.display = "inline-block";
+  document.getElementById("btnRestart").style.display = "none";
+  initQuiz();
+}
+
+window.onload = initQuiz;
+</script>
+</body>
+</html>
