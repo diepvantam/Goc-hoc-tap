@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Góc học tập</title>
+  <title>Góc học tập - THPT Ba Chúc</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -17,29 +17,37 @@
       margin: 30px auto;
       padding: 30px;
       border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     }
-    h1 { color: #1769aa; }
-    a {
+    h1 { color: #1769aa; margin-bottom: 5px; }
+    h2 { color: #555; font-size: 1.1rem; margin-bottom: 15px; }
+    a.btn-link {
       display: block;
       background: #1769aa;
       color: white;
       padding: 14px;
-      margin: 12px;
+      margin: 12px 0;
       border-radius: 8px;
       text-decoration: none;
+      font-weight: bold;
+      transition: background 0.2s;
     }
+    a.btn-link:hover { background: #0f4c7d; }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>GÓC HỌC TẬP</h1>
-    <h2>Thầy Diệp Văn Tám - trường THPT Ba Chúc</h2>
+    <h2>THPT Ba Chúc</h2>
     <p>Chào mừng các em học sinh!</p>
-    <a href="#">Môn Tin học</a>
-    <a href="#">Công nghệ 11</a>
-    <a href="#">Bài tập trực tuyến</a>
-    <a href="#">Tài liệu học tập</a>
-    <p>Chúc các em học tập tốt!</p>
+    
+    <!-- Liên kết chuyển sang trang trắc nghiệm Tin 11 -->
+    <a href="tin-hoc-11.html" class="btn-link">Môn Tin học 11 (Ôn tập CK1)</a>
+    <a href="#" class="btn-link">Giáo dục địa phương</a>
+    <a href="#" class="btn-link">Bài tập trực tuyến</a>
+    <a href="#" class="btn-link">Tài liệu học tập</a>
+    
+    <p style="margin-top: 20px; color: #777;">Chúc các em học tập tốt!</p>
   </div>
 </body>
 </html>
