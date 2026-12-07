@@ -3,605 +3,2382 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ôn tập Tin học 10 (KNTT) - THPT Ba Chúc</title>
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>NgÃ¢n hÃ ng Ã”n táº­p Tráº¯c nghiá»‡m Tin há»c 10 â€” Káº¿t ná»‘i tri thá»©c</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1769aa;
-      --primary-dark: #0f4c7d;
-      --bg: #f4f7fa;
-      --card: #ffffff;
-      --text: #2c3e50;
-      --success: #2e7d32;
-      --error: #c62828;
-      --warning: #ed6c02;
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --tertiary-container: #defbe6;
+      --error: #da1e28;
+      --error-container: #fff1f1;
+      --on-error: #ffffff;
+
+      /* Semantic & focus */
+      --positive: #198038;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --focus: #0f62fe;
+      --code-bg: #edf5ff;
+      --code-ink: #002d9c;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-green: 3px solid var(--tertiary);
+      --indicator-red: 3px solid var(--error);
+      --indicator-warn: 3px solid var(--warning);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 20px;
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 950px;
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1280px;
       margin: 0 auto;
-      background: var(--card);
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-      padding: 25px;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
     }
-    .back-link {
-      display: inline-block;
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-      margin-bottom: 15px;
-    }
-    .back-link:hover { color: var(--primary-dark); }
 
-    header {
-      text-align: center;
-      border-bottom: 2px solid #eef2f6;
-      padding-bottom: 15px;
-      margin-bottom: 20px;
-    }
-    h1 { color: var(--primary); font-size: 1.8rem; }
-    h2 { font-size: 1.05rem; color: #555; margin-top: 5px; }
-
-    .mode-selector {
+    /* Top utility bar */
+    .top-bar {
       display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 20px;
       flex-wrap: wrap;
-    }
-    .tab-btn {
-      background: #e0e0e0;
-      color: #333;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .tab-btn.active { background: var(--primary); color: white; }
-
-    .quiz-bar {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      background: #e3f2fd;
-      padding: 12px 20px;
-      border-radius: 8px;
-      margin-bottom: 20px;
-      font-weight: bold;
-    }
-    .timer { color: var(--warning); font-size: 1.15rem; }
-
-    .question-card {
-      background: #fafafa;
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-    .q-type-badge {
-      display: inline-block;
-      background: var(--primary);
-      color: white;
-      font-size: 0.75rem;
-      padding: 3px 8px;
-      border-radius: 4px;
-      margin-bottom: 10px;
-    }
-    .q-title {
-      font-weight: 600;
-      font-size: 1.1rem;
-      margin-bottom: 15px;
-    }
-
-    /* Options cho Phần I: 4 lựa chọn */
-    .options-list { list-style: none; }
-    .option-item {
-      background: white;
-      border: 2px solid #e0e0e0;
-      border-radius: 6px;
-      padding: 12px 15px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      transition: all 0.2s;
-    }
-    .option-item:hover { border-color: var(--primary); background: #f0f7ff; }
-    .option-item.selected { border-color: var(--primary); background: #e3f2fd; font-weight: 600; }
-    .option-item.correct { border-color: var(--success); background: #e8f5e9; color: var(--success); }
-    .option-item.wrong { border-color: var(--error); background: #ffebee; color: var(--error); }
-    .prefix {
-      display: inline-block;
-      width: 26px;
-      height: 26px;
-      line-height: 26px;
-      text-align: center;
-      background: #eee;
-      border-radius: 50%;
-      margin-right: 12px;
-      font-size: 0.85rem;
-    }
-
-    /* Bảng cho Phần II: Đúng / Sai */
-    .tf-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      background: white;
-    }
-    .tf-table th, .tf-table td {
-      border: 1px solid #ddd;
-      padding: 10px;
-      text-align: left;
-    }
-    .tf-table th { background: #f0f4f8; text-align: center; }
-    .tf-btn-group { display: flex; gap: 8px; justify-content: center; }
-    .tf-btn {
-      padding: 6px 14px;
-      border: 1px solid #ccc;
-      background: #f9f9f9;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .tf-btn.selected-true { background: #2196f3; color: white; border-color: #2196f3; }
-    .tf-btn.selected-false { background: #ff9800; color: white; border-color: #ff9800; }
-    .tf-btn.status-correct { background: var(--success) !important; color: white; }
-    .tf-btn.status-wrong { background: var(--error) !important; color: white; }
-
-    .explanation {
-      margin-top: 15px;
-      padding: 12px 15px;
-      background: #fff9c4;
-      border-left: 4px solid #fbc02d;
-      border-radius: 4px;
-      font-size: 0.95rem;
-    }
-
-    .controls {
-      display: flex;
       justify-content: space-between;
-      gap: 10px;
-      margin-top: 20px;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-lg);
     }
-    button.btn {
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 6px;
-      cursor: pointer;
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.875rem;
+      border: 1px solid var(--outline-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .home-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .tag--neutral {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .tag--ok {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+    .tag--err {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: end;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-lg);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .headline {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong { font-weight: 600; }
+    .subtitle {
+      margin: var(--space-sm) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: 0.9375rem;
+    }
+
+    /* Live HUD metrics strip */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .hud-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .hud-tile--key {
+      border-bottom: var(--indicator);
+    }
+    .hud-tile--ok {
+      border-bottom: var(--indicator-green);
+    }
+    .hud-tile--warn {
+      border-bottom: var(--indicator-warn);
+    }
+    .hud-tile--err {
+      border-bottom: var(--indicator-red);
+    }
+    .hud-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .hud-value {
+      font-family: var(--font-label);
+      font-size: 1.75rem;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .hud-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Control Deck */
+    .config-panel {
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      border-bottom: var(--rule);
+    }
+    .config-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-md);
+    }
+    .config-title {
       font-size: 1rem;
       font-weight: 600;
+      margin: 0;
     }
-    button.btn:hover { background: var(--primary-dark); }
-    .btn-submit { background: var(--success); }
-    .btn-submit:hover { background: #1b5e20; }
-    .btn-restart { background: var(--warning); }
-
-    .score-box {
-      text-align: center;
-      padding: 20px;
-      background: #e8f5e9;
-      border-radius: 8px;
-      margin-bottom: 20px;
-      display: none;
-    }
-    .score-title { font-size: 1.5rem; color: var(--success); font-weight: bold; }
-
-    .grid-nav {
+    .config-grid {
       display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 6px;
-      margin-top: 25px;
-      padding-top: 15px;
-      border-top: 1px solid #ddd;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
     }
-    .grid-btn {
-      padding: 6px 0;
-      background: #eee;
-      color: #333;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      text-align: center;
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .field-select {
+      height: 44px;
+      padding: 0 var(--space-lg) 0 var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      font-size: 0.9375rem;
       cursor: pointer;
-      border: 1px solid #ccc;
     }
-    .grid-btn.answered { background: var(--primary); color: white; }
-    .grid-btn.active { border: 2px solid #000; font-weight: bold; }
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule);
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+      user-select: none;
+    }
+    .check-pill input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
 
-    @media (max-width: 600px) {
-      .grid-nav { grid-template-columns: repeat(5, 1fr); }
-      .quiz-bar { flex-direction: column; gap: 8px; }
+    /* Buttons (Carbon) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: 0;
+      border-radius: 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn--secondary {
+      background: transparent;
+      color: var(--primary);
+      outline: 1px solid var(--primary);
+      outline-offset: -1px;
+    }
+    .btn--secondary:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--ghost {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn--ghost:hover {
+      background: var(--outline-variant);
+    }
+    .btn--danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn--sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Main Workspace Grid (Asymmetric 8 + 4) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .workspace-grid > * { min-width: 0; }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-md);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover { color: var(--on-surface); }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .q-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-md);
+    }
+    .q-num-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-index {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .q-stem {
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.6;
+      margin: 0 0 var(--space-md);
+      white-space: pre-line;
+    }
+    .q-code {
+      display: block;
+      margin: var(--space-sm) 0 var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* MCQ Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .opt-btn {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+    }
+    .opt-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-left: 3px solid var(--primary);
+    }
+    .opt-btn.is-selected .opt-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .opt-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      border-left: 3px solid var(--tertiary);
+    }
+    .opt-btn.is-correct .opt-letter {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      border-left: 3px solid var(--error);
+    }
+    .opt-btn.is-wrong .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* True/False Statements (Part II) */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .tf-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+    }
+    .tf-row.is-correct {
+      background: var(--tertiary-container);
+      border-left: 3px solid var(--tertiary);
+    }
+    .tf-row.is-wrong {
+      background: var(--error-container);
+      border-left: 3px solid var(--error);
+    }
+    .tf-text {
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .tf-text strong {
+      font-family: var(--font-label);
+      color: var(--primary);
+      margin-right: var(--space-xs);
+    }
+    .tf-actions {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .tf-choice {
+      min-width: 68px;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tf-choice:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .tf-choice.is-picked-true {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tf-choice.is-picked-false {
+      background: var(--on-surface);
+      color: var(--on-primary);
+      border-color: var(--on-surface);
+    }
+
+    /* Explanation callout */
+    .explain-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+    }
+    .explain-box--ok { border-left-color: var(--tertiary); }
+    .explain-box--err { border-left-color: var(--error); }
+    .explain-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .explain-body {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Question footer nav */
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule);
+    }
+
+    /* Sidebar Navigator */
+    .side-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+    .side-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-md);
+    }
+    .side-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 4px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .pal-btn {
+      position: relative;
+      height: 38px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pal-btn:hover { background: var(--surface-container-high); }
+    .pal-btn.is-current {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      font-weight: 700;
+    }
+    .pal-btn.is-answered {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .pal-btn.is-correct {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .pal-btn.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .pal-btn.is-partial {
+      background: var(--warning-container);
+      color: var(--on-surface);
+      border-color: var(--warning);
+    }
+    .pal-dot {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 6px;
+      height: 6px;
+      background: var(--warning);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      border: 1px solid var(--outline-variant);
+    }
+    .swatch--ans { background: var(--primary-container); border-color: var(--primary); }
+    .swatch--ok { background: var(--tertiary); border-color: var(--tertiary); }
+    .swatch--err { background: var(--error); border-color: var(--error); }
+    .swatch--mark { background: var(--warning); border-color: var(--warning); }
+
+    /* Score & Matrix Summary Panel */
+    .score-panel {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      border-left: 4px solid var(--primary);
+    }
+    .score-panel.is-hidden { display: none; }
+    .matrix-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .matrix-table th, .matrix-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      text-align: left;
+    }
+    .matrix-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .matrix-table tr:nth-child(even) td {
+      background: var(--background);
+    }
+    .num-col {
+      font-family: var(--font-label);
+      text-align: right !important;
+    }
+
+    /* Banner alert */
+    .notice-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      margin-bottom: var(--space-md);
+      font-size: 0.875rem;
+    }
+    .notice-strip--warn { border-left-color: var(--warning); background: var(--warning-container); }
+    .notice-strip.is-hidden { display: none; }
+
+    /* List mode spacing */
+    .list-stack > .q-card {
+      margin-bottom: var(--space-md);
+    }
+
+    .is-hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .hud-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm) var(--space-md) var(--space-xl);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .tf-row {
+        grid-template-columns: 1fr;
+      }
+      .hud-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .q-card {
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="app-shell">
+    <!-- Top bar with navigation back to index.html -->
+    <div class="top-bar">
+      <a href="index.html" class="home-link" aria-label="Quay láº¡i Trang chá»§ index.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span>Quay láº¡i Trang chá»§ (index.html)</span>
+      </a>
+      <div class="meta-strip">
+        <span class="tag">Tin há»c 10 â€” Káº¿t ná»‘i tri thá»©c</span>
+        <span class="tag tag--neutral">200 cÃ¢u há»i chuáº©n GDPT 2018</span>
+      </div>
+    </div>
 
-<div class="container">
-  <a href="index.html" class="back-link">‹ Quay lại Trang chủ</a>
+    <!-- Masthead -->
+    <header class="masthead">
+      <div>
+        <div class="kicker">Ã”n táº­p kiá»ƒm tra Cuá»‘i ká»³ I â€¢ NgÃ¢n hÃ ng cÃ¢u há»i Ä‘áº§y Ä‘á»§</div>
+        <h1 class="headline">Há»‡ thá»‘ng luyá»‡n thi <strong>Tin há»c 10</strong></h1>
+        <p class="subtitle">Trá»n bá»™ 150 cÃ¢u tráº¯c nghiá»‡m 4 lá»±a chá»n (Pháº§n I) vÃ  50 cÃ¢u ÄÃºng/Sai (Pháº§n II) thuá»™c 4 chá»§ Ä‘á» trá»ng tÃ¢m. TÃ­ch há»£p Ä‘á»“ng há»“ Ä‘áº¿m ngÆ°á»£c, xÃ¡o trá»™n Ä‘á» &amp; Ä‘Ã¡p Ã¡n, cháº¥m Ä‘iá»ƒm tá»± Ä‘á»™ng chuáº©n ma tráº­n vÃ  giáº£i thÃ­ch chi tiáº¿t tá»«ng cÃ¢u.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn--secondary btn--sm" id="btn-export" onclick="exportSummary()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          <span>Xuáº¥t káº¿t quáº£</span>
+        </button>
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-reset" onclick="handleReset(this)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          <span>LÃ m láº¡i</span>
+        </button>
+      </div>
+    </header>
 
-  <header>
-    <h1>GÓC HỌC TẬP - THPT BA CHÚC</h1>
-    <h2>NGÂN HÀNG CÂU HỎI ÔN TẬP TIN HỌC 10 (KẾT NỐI TRI THỨC)</h2>
-  </header>
+    <!-- Live HUD -->
+    <section class="hud-grid" aria-label="ThÃ´ng sá»‘ bÃ i lÃ m">
+      <div class="hud-tile hud-tile--key" id="tile-timer">
+        <span class="hud-label">Thá»i gian cÃ²n láº¡i</span>
+        <span class="hud-value" id="hud-timer">45:00</span>
+        <span class="hud-sub" id="hud-timer-status">Äang táº¡m dá»«ng</span>
+      </div>
+      <div class="hud-tile">
+        <span class="hud-label">Tiáº¿n Ä‘á»™ lÃ m bÃ i</span>
+        <span class="hud-value" id="hud-progress">0 / 200</span>
+        <span class="hud-sub" id="hud-progress-pct">0% cÃ¢u há»i Ä‘Ã£ chá»n</span>
+      </div>
+      <div class="hud-tile" id="tile-score">
+        <span class="hud-label">Äiá»ƒm chuáº©n ma tráº­n</span>
+        <span class="hud-value" id="hud-matrix-score">â€”</span>
+        <span class="hud-sub" id="hud-scale10">Quy Ä‘á»•i thang 10: â€”</span>
+      </div>
+      <div class="hud-tile">
+        <span class="hud-label">ÄÃ¡nh dáº¥u xem láº¡i</span>
+        <span class="hud-value" id="hud-bookmarks">0</span>
+        <span class="hud-sub" id="hud-mode-label">Cháº¿ Ä‘á»™: Ã”n táº­p</span>
+      </div>
+    </section>
 
-  <div class="mode-selector">
-    <button class="tab-btn active" onclick="switchFilter('ALL', this)">Toàn bộ bài thi</button>
-    <button class="tab-btn" onclick="switchFilter('MC', this)">Phần I: Trắc nghiệm (150 câu)</button>
-    <button class="tab-btn" onclick="switchFilter('TF', this)">Phần II: Đúng/Sai (50 câu)</button>
-  </div>
+    <!-- Configuration & Filter Panel -->
+    <section class="config-panel" aria-label="Cáº¥u hÃ¬nh Ä‘á» thi vÃ  bá»™ lá»c">
+      <div class="config-header">
+        <h2 class="config-title">Thiáº¿t láº­p Ä‘á» Ã´n táº­p &amp; Bá»™ lá»c thÃ´ng minh</h2>
+        <div class="btn-row">
+          <button type="button" class="btn btn--secondary btn--sm" id="btn-timer-toggle" onclick="toggleTimer()">Báº¯t Ä‘áº§u Ä‘áº¿m giá»</button>
+          <button type="button" class="btn btn--primary btn--sm" id="btn-submit-exam" onclick="submitExam()">Ná»™p bÃ i &amp; Cháº¥m Ä‘iá»ƒm</button>
+        </div>
+      </div>
 
-  <div id="scoreBox" class="score-box">
-    <div class="score-title" id="scoreText">Kết quả: 0 / 10 Điểm</div>
-    <p id="scoreDetail"></p>
-  </div>
+      <div class="config-grid">
+        <div class="field-group">
+          <label class="field-label" for="sel-part">PhÃ¢n loáº¡i Ä‘á»</label>
+          <select class="field-select" id="sel-part" onchange="applyConfig()">
+            <option value="ALL">Äá» tá»•ng há»£p toÃ n bá»™ (200 cÃ¢u)</option>
+            <option value="P1">Pháº§n I â€” Tráº¯c nghiá»‡m 4 lá»±a chá»n (150 cÃ¢u)</option>
+            <option value="P2">Pháº§n II â€” Tráº¯c nghiá»‡m ÄÃºng/Sai (50 cÃ¢u)</option>
+            <option value="MOCK45">Äá» thi thá»­ chuáº©n ma tráº­n 10Ä‘ (24 P.I + 4 P.II)</option>
+          </select>
+        </div>
 
-  <div class="quiz-bar">
-    <div>Câu hỏi: <span id="qIndex">1</span>/<span id="qTotal">0</span></div>
-    <div class="timer">Thời gian còn lại: <span id="timerDisplay">45:00</span></div>
-  </div>
+        <div class="field-group">
+          <label class="field-label" for="sel-topic">Lá»c theo Chá»§ Ä‘á»</label>
+          <select class="field-select" id="sel-topic" onchange="applyConfig()">
+            <option value="ALL">Táº¥t cáº£ 4 chá»§ Ä‘á» (BÃ i 1 â€“ 20)</option>
+            <option value="1">Chá»§ Ä‘á» 1: MÃ¡y tÃ­nh &amp; XÃ£ há»™i tri thá»©c</option>
+            <option value="2">Chá»§ Ä‘á» 2: Máº¡ng mÃ¡y tÃ­nh &amp; Internet</option>
+            <option value="3">Chá»§ Ä‘á» 3: Äáº¡o Ä‘á»©c, PhÃ¡p luáº­t &amp; VÄƒn hÃ³a sá»‘</option>
+            <option value="5">Chá»§ Ä‘á» 5: Láº­p trÃ¬nh Python cÆ¡ báº£n</option>
+          </select>
+        </div>
 
-  <div id="quizContainer">
-    <div class="question-card">
-      <span class="q-type-badge" id="qBadge">Trắc nghiệm</span>
-      <div class="q-title" id="qTitle">Đang tải câu hỏi...</div>
-      
-      <ul class="options-list" id="mcOptionsBlock" style="display:none;"></ul>
+        <div class="field-group">
+          <label class="field-label" for="sel-duration">Thá»i gian Ä‘áº¿m ngÆ°á»£c</label>
+          <select class="field-select" id="sel-duration" onchange="changeDuration()">
+            <option value="2700">45 phÃºt (Chuáº©n kiá»ƒm tra CK1)</option>
+            <option value="1800">30 phÃºt (Luyá»‡n táº­p nhanh)</option>
+            <option value="900">15 phÃºt (TÄƒng tá»‘c)</option>
+            <option value="3600">60 phÃºt (LÃ m trá»n bá»™)</option>
+            <option value="0">KhÃ´ng giá»›i háº¡n thá»i gian</option>
+          </select>
+        </div>
 
-      <table class="tf-table" id="tfTableBlock" style="display:none;">
-        <thead>
-          <tr>
-            <th>Ý phát biểu</th>
-            <th style="width: 140px;">Lựa chọn</th>
-          </tr>
-        </thead>
-        <tbody id="tfTableBody"></tbody>
-      </table>
+        <div class="field-group">
+          <label class="field-label" for="sel-study-mode">HÃ¬nh thá»©c lÃ m bÃ i</label>
+          <select class="field-select" id="sel-study-mode" onchange="changeStudyMode()">
+            <option value="practice">Ã”n táº­p (Xem Ä‘Ã¡p Ã¡n &amp; giáº£i thÃ­ch ngay)</option>
+            <option value="exam">Thi thá»­ (Cháº¥m Ä‘iá»ƒm sau khi ná»™p bÃ i)</option>
+          </select>
+        </div>
+      </div>
 
-      <div class="explanation" id="explainBox" style="display:none;"></div>
+      <div class="toggle-row">
+        <label class="check-pill">
+          <input type="checkbox" id="chk-shuffle-q" onchange="toggleShuffleQuestions()">
+          <span>XÃ¡o trá»™n thá»© tá»± cÃ¢u há»i</span>
+        </label>
+        <label class="check-pill">
+          <input type="checkbox" id="chk-shuffle-opt" onchange="toggleShuffleOptions()">
+          <span>XÃ¡o trá»™n Ä‘Ã¡p Ã¡n A/B/C/D (Pháº§n I)</span>
+        </label>
+        <label class="check-pill">
+          <input type="checkbox" id="chk-auto-explain" checked onchange="renderQuestionArea()">
+          <span>Tá»± Ä‘á»™ng má»Ÿ giáº£i thÃ­ch khi chá»n Ä‘Ã¡p Ã¡n</span>
+        </label>
+        <button type="button" class="btn btn--ghost btn--sm" onclick="reshuffleNow()">XÃ¡o trá»™n Ä‘á» má»›i ngay</button>
+      </div>
+    </section>
+
+    <!-- Notice banner (inline status/time-up messages, no alert()) -->
+    <div class="notice-strip is-hidden" id="notice-banner" role="status">
+      <span id="notice-text"></span>
+      <button type="button" class="btn btn--ghost btn--sm" onclick="hideNotice()">ÄÃ³ng</button>
+    </div>
+
+    <!-- Grading & Matrix Results Panel -->
+    <section class="score-panel is-hidden" id="score-panel" aria-label="Báº£ng káº¿t quáº£ cháº¥m Ä‘iá»ƒm chuáº©n ma tráº­n">
+      <div class="config-header">
+        <div>
+          <div class="kicker">Káº¿t quáº£ cháº¥m Ä‘iá»ƒm tá»± Ä‘á»™ng</div>
+          <h2 class="config-title" id="score-headline">Tá»•ng há»£p Ä‘iá»ƒm chuáº©n ma tráº­n GDPT 2018</h2>
+        </div>
+        <button type="button" class="btn btn--secondary btn--sm" onclick="reviewIncorrect()">Lá»c cÃ¡c cÃ¢u lÃ m sai</button>
+      </div>
+      <div class="matrix-table-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>ThÃ nh pháº§n / Chá»§ Ä‘á»</th>
+              <th class="num-col">Sá»‘ cÃ¢u</th>
+              <th class="num-col">Äáº¡t tá»‘i Ä‘a / ÄÃºng</th>
+              <th class="num-col">Äiá»ƒm Ä‘áº¡t Ä‘Æ°á»£c</th>
+              <th class="num-col">Äiá»ƒm tá»‘i Ä‘a</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="workspace-grid">
+      <!-- Left: Question Display Area -->
+      <main>
+        <div class="tab-bar" role="tablist" aria-label="Cháº¿ Ä‘á»™ hiá»ƒn thá»‹ vÃ  lá»c tráº¡ng thÃ¡i">
+          <button type="button" class="tab-btn is-active" id="tab-single" onclick="setViewLayout('single')">Tá»«ng cÃ¢u (Táº­p trung)</button>
+          <button type="button" class="tab-btn" id="tab-list" onclick="setViewLayout('list')">Danh sÃ¡ch trang (20 cÃ¢u/trang)</button>
+          <button type="button" class="tab-btn" id="tab-wrong" onclick="setStatusFilter('wrong')">CÃ¢u sai</button>
+          <button type="button" class="tab-btn" id="tab-marked" onclick="setStatusFilter('marked')">ÄÃ£ Ä‘Ã¡nh dáº¥u</button>
+          <button type="button" class="tab-btn" id="tab-all" onclick="setStatusFilter('all')">Hiá»‡n táº¥t cáº£</button>
+        </div>
+
+        <div id="question-container"></div>
+      </main>
+
+      <!-- Right: Question Palette & Quick Stats -->
+      <aside class="side-panel" aria-label="Báº£ng Ä‘iá»u hÆ°á»›ng cÃ¢u há»i">
+        <div class="side-head">
+          <h3 class="side-title">Báº£ng Ä‘iá»u hÆ°á»›ng cÃ¢u há»i</h3>
+          <span class="tag tag--neutral" id="palette-count">0 cÃ¢u</span>
+        </div>
+        <div class="palette-grid" id="palette-grid"></div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="swatch"></span>ChÆ°a lÃ m</span>
+          <span class="legend-item"><span class="swatch swatch--ans"></span>ÄÃ£ chá»n</span>
+          <span class="legend-item"><span class="swatch swatch--ok"></span>ÄÃºng</span>
+          <span class="legend-item"><span class="swatch swatch--err"></span>Sai</span>
+          <span class="legend-item"><span class="swatch swatch--mark"></span>ÄÃ¡nh dáº¥u</span>
+        </div>
+        <div class="q-footer">
+          <span class="hud-sub">Pháº§n I: +0,25Ä‘/cÃ¢u â€¢ Pháº§n II: 0,1 / 0,25 / 0,5 / 1,0Ä‘ (theo sá»‘ Ã½ Ä‘Ãºng).</span>
+        </div>
+      </aside>
     </div>
   </div>
 
-  <div class="controls">
-    <button class="btn" id="btnPrev" onclick="changeQuestion(-1)">‹ Câu trước</button>
-    <button class="btn" id="btnNext" onclick="changeQuestion(1)">Câu sau ›</button>
-    <button class="btn btn-submit" id="btnSubmit" onclick="confirmSubmit()">Nộp bài</button>
-    <button class="btn btn-restart" id="btnRestart" onclick="restartQuiz()" style="display:none;">Làm đề mới</button>
-  </div>
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // Dá»® LIá»†U TRá»ŒN Bá»˜ 150 CÃ‚U PHáº¦N I (4 Lá»°A CHá»ŒN) + 50 CÃ‚U PHáº¦N II (ÄÃšNG/SAI)
+    // Nguá»“n: Bo_cau_hoi_on_tap_Cuoi_ki_1_Tin_10.docx (Tin há»c 10 - KNTT)
+    // Format P1: [id, topic, stem, [A,B,C,D], correctIdx(0-3), explain]
+    // Format P2: [id, topic, stem, [[a,b,c,d]], [bool,bool,bool,bool], explain]
+    // =========================================================================
+    const TOPICS = {
+      1: `Chá»§ Ä‘á» 1: MÃ¡y tÃ­nh & XÃ£ há»™i tri thá»©c`,
+      2: `Chá»§ Ä‘á» 2: Máº¡ng mÃ¡y tÃ­nh & Internet`,
+      3: `Chá»§ Ä‘á» 3: Äáº¡o Ä‘á»©c, PhÃ¡p luáº­t & VÄƒn hÃ³a sá»‘`,
+      5: `Chá»§ Ä‘á» 5: Láº­p trÃ¬nh Python cÆ¡ báº£n`
+    };
 
-  <div class="grid-nav" id="gridNav"></div>
-</div>
+    const P1_RAW = [
+      // CHá»¦ Äá»€ 1 (1 - 45)
+      [1,1,`ThÃ´ng tin Ä‘Æ°á»£c Ä‘á»‹nh nghÄ©a lÃ  gÃ¬ trong mÃ´n Tin há»c?`,[`Táº¥t cáº£ nhá»¯ng gÃ¬ mang láº¡i hiá»ƒu biáº¿t cho con ngÆ°á»i.`,`DÃ£y cÃ¡c sá»‘ nhá»‹ phÃ¢n lÆ°u trá»¯ trong mÃ¡y tÃ­nh.`,`CÃ¡c tá»‡p vÄƒn báº£n vÃ  hÃ¬nh áº£nh lÆ°u trá»¯ trÃªn á»• cá»©ng.`,`CÃ¡c tÃ­n hiá»‡u Ä‘iá»‡n truyá»n trong dÃ¢y dáº«n.`],0,`Trong Tin há»c 10 (BÃ i 1), thÃ´ng tin lÃ  táº¥t cáº£ nhá»¯ng gÃ¬ mang láº¡i cho chÃºng ta hiá»ƒu biáº¿t vá» tháº¿ giá»›i xung quanh vÃ  chÃ­nh báº£n thÃ¢n mÃ¬nh.`],
+      [2,1,`Dá»¯ liá»‡u Ä‘Æ°á»£c Ä‘á»‹nh nghÄ©a lÃ  gÃ¬ trong mÃ´n Tin há»c?`,[`Ã nghÄ©a cá»§a cÃ¡c thÃ´ng Ä‘iá»‡p thu nháº­n Ä‘Æ°á»£c.`,`ThÃ´ng tin Ä‘Ã£ Ä‘Æ°á»£c Ä‘Æ°a vÃ o mÃ¡y tÃ­nh Ä‘á»ƒ mÃ¡y tÃ­nh cÃ³ thá»ƒ nháº­n biáº¿t vÃ  xá»­ lÃ½.`,`CÃ¡c tri thá»©c con ngÆ°á»i tÃ­ch lÅ©y Ä‘Æ°á»£c qua há»c táº­p.`,`Táº¥t cáº£ cÃ¡c loáº¡i sÃ¡ch bÃ¡o vÃ  tÃ i liá»‡u giáº¥y.`],1,`Dá»¯ liá»‡u lÃ  thÃ´ng tin Ä‘Æ°á»£c thá»ƒ hiá»‡n dÆ°á»›i dáº¡ng váº­t mang tin (nhÆ° dÃ£y bit trong mÃ¡y tÃ­nh) Ä‘á»ƒ mÃ¡y tÃ­nh tiáº¿p nháº­n vÃ  xá»­ lÃ½.`],
+      [3,1,`QuÃ¡ trÃ¬nh xá»­ lÃ½ thÃ´ng tin cá»§a mÃ¡y tÃ­nh gá»“m cÃ¡c bÆ°á»›c theo Ä‘Ãºng thá»© tá»± lÃ :`,[`Xá»­ lÃ½ dá»¯ liá»‡u -> Tiáº¿p nháº­n dá»¯ liá»‡u -> ÄÆ°a ra káº¿t quáº£.`,`Tiáº¿p nháº­n dá»¯ liá»‡u -> Xá»­ lÃ½ dá»¯ liá»‡u -> ÄÆ°a ra káº¿t quáº£.`,`ÄÆ°a ra káº¿t quáº£ -> Tiáº¿p nháº­n dá»¯ liá»‡u -> Xá»­ lÃ½ dá»¯ liá»‡u.`,`Tiáº¿p nháº­n dá»¯ liá»‡u -> ÄÆ°a ra káº¿t quáº£ -> Xá»­ lÃ½ dá»¯ liá»‡u.`],1,`Chu trÃ¬nh xá»­ lÃ½ thÃ´ng tin gá»“m 3 bÆ°á»›c tuáº§n tá»±: Äáº§u vÃ o (Tiáº¿p nháº­n dá»¯ liá»‡u) -> Xá»­ lÃ½ dá»¯ liá»‡u -> Äáº§u ra (ÄÆ°a ra káº¿t quáº£).`],
+      [4,1,`ÄÆ¡n vá»‹ Ä‘o lÆ°á»£ng dá»¯ liá»‡u nhá» nháº¥t trong mÃ¡y tÃ­nh lÃ :`,[`Byte`,`Bit`,`Kilobyte`,`Megabyte`],1,`Bit (Binary digit) lÃ  Ä‘Æ¡n vá»‹ nhá» nháº¥t biá»ƒu diá»…n 1 trong 2 tráº¡ng thÃ¡i 0 hoáº·c 1.`],
+      [5,1,`Má»™t Byte báº±ng bao nhiÃªu Bit?`,[`2 bit`,`8 bit`,`10 bit`,`16 bit`],1,`Theo quy Æ°á»›c chuáº©n quá»‘c táº¿ trong Tin há»c, 1 Byte = 8 Bit.`],
+      [6,1,`CÃ¡c Ä‘Æ¡n vá»‹ Ä‘o lÆ°á»£ng dá»¯ liá»‡u liá»n ká» hÆ¡n kÃ©m nhau bao nhiÃªu láº§n?`,[`100 láº§n`,`1000 láº§n`,`1024 (2^10) láº§n`,`8 láº§n`],2,`Tá»« KB trá»Ÿ lÃªn (KB, MB, GB, TB, PB), hai Ä‘Æ¡n vá»‹ Ä‘o dung lÆ°á»£ng liá»n ká» hÆ¡n kÃ©m nhau 2^10 = 1024 láº§n.`],
+      [7,1,`Váº­t mang tin lÃ  gÃ¬?`,[`Váº­t thá»ƒ chá»©a Ä‘á»±ng hoáº·c lÆ°u trá»¯ dá»¯ liá»‡u.`,`Bá»™ vi xá»­ lÃ½ cá»§a mÃ¡y tÃ­nh.`,`NgÃ´n ngá»¯ láº­p trÃ¬nh.`,`TÃ­n hiá»‡u sÃ³ng Ä‘iá»‡n tá»«.`],0,`Váº­t mang tin lÃ  phÆ°Æ¡ng tiá»‡n váº­t lÃ½ (giáº¥y, Ä‘Ä©a cá»©ng, tháº» nhá»›, USB...) dÃ¹ng Ä‘á»ƒ ghi chÃ©p vÃ  lÆ°u trá»¯ dá»¯ liá»‡u.`],
+      [8,1,`Thiáº¿t bá»‹ nÃ o sau Ä‘Ã¢y lÃ  thiáº¿t bá»‹ thÃ´ng minh?`,[`Äá»“ng há»“ lá»‹ch váº¡n niÃªn treo tÆ°á»ng thÃ´ng thÆ°á»ng.`,`MÃ¡y tÃ­nh bá» tÃºi FX-570VN.`,`Äiá»‡n thoáº¡i di Ä‘á»™ng thÃ´ng minh (Smartphone).`,`MÃ¡y áº£nh cÆ¡ truyá»n thá»‘ng.`],2,`Smartphone cÃ³ kháº£ nÄƒng xá»­ lÃ½ tá»± chá»§, káº¿t ná»‘i Internet vÃ  tÆ°Æ¡ng tÃ¡c thÃ­ch á»©ng vá»›i mÃ´i trÆ°á»ng, lÃ  thiáº¿t bá»‹ thÃ´ng minh Ä‘iá»ƒn hÃ¬nh.`],
+      [9,1,`Äáº·c Ä‘iá»ƒm cÆ¡ báº£n cá»§a thiáº¿t bá»‹ thÃ´ng minh lÃ  gÃ¬?`,[`Kháº£ nÄƒng tá»± chá»§ hoáº¡t Ä‘á»™ng, thÃ­ch á»©ng hoÃ n cáº£nh vÃ  káº¿t ná»‘i trao Ä‘á»•i dá»¯ liá»‡u qua máº¡ng.`,`KÃ­ch thÆ°á»›c nhá» gá»n vÃ  dÃ¹ng pin sáº¡c.`,`GiÃ¡ thÃ nh Ä‘áº¯t vÃ  do cÃ¡c táº­p Ä‘oÃ n lá»›n sáº£n xuáº¥t.`,`Chá»‰ hoáº¡t Ä‘á»™ng Ä‘Æ°á»£c khi cÃ³ con ngÆ°á»i trá»±c tiáº¿p thao tÃ¡c Ä‘iá»u khiá»ƒn.`],0,`Thiáº¿t bá»‹ thÃ´ng minh cÃ³ 3 Ä‘áº·c trÆ°ng cá»‘t lÃµi: hoáº¡t Ä‘á»™ng tá»± chá»§, thÃ­ch á»©ng vá»›i hoÃ n cáº£nh qua cáº£m biáº¿n vÃ  káº¿t ná»‘i trao Ä‘á»•i dá»¯ liá»‡u qua máº¡ng.`],
+      [10,1,`Thuáº­t ngá»¯ IoT lÃ  viáº¿t táº¯t cá»§a cá»¥m tá»« tiáº¿ng Anh nÃ o?`,[`Internet of Technology`,`Internet of Things`,`Information of Things`,`Internet on Time`],1,`IoT lÃ  viáº¿t táº¯t cá»§a Internet of Things (Internet váº¡n váº­t).`],
+      [11,1,`ThÃ nh tá»±u nÃ o lÃ  há»‡ Ä‘iá»u hÃ nh Ä‘áº§u tiÃªn Ä‘Æ°a ra háº§u háº¿t cÃ¡c nguyÃªn lÃ½ cá»§a há»‡ Ä‘iá»u hÃ nh hiá»‡n Ä‘áº¡i (1964)?`,[`Windows`,`macOS`,`OS/360 trÃªn mÃ¡y IBM/360`,`Android`],2,`Há»‡ Ä‘iá»u hÃ nh OS/360 ra máº¯t nÄƒm 1964 trÃªn dÃ²ng mÃ¡y tÃ­nh lá»›n IBM System/360 Ä‘Ã£ Ä‘áº·t ná»n mÃ³ng cho cÃ¡c nguyÃªn lÃ½ há»‡ Ä‘iá»u hÃ nh hiá»‡n Ä‘áº¡i.`],
+      [12,1,`Máº¡ng Internet toÃ n cáº§u Ä‘Æ°á»£c chÃ­nh thá»©c thiáº¿t láº­p quy táº¯c trao Ä‘á»•i dá»¯ liá»‡u báº±ng giao thá»©c TCP/IP vÃ o nÄƒm nÃ o?`,[`1957`,`1983`,`1992`,`2001`],1,`NgÃ y 1/1/1983, máº¡ng ARPANET chÃ­nh thá»©c chuyá»ƒn sang chuáº©n giao thá»©c TCP/IP, Ä‘Ã¡nh dáº¥u sá»± ra Ä‘á»i cá»§a Internet hiá»‡n Ä‘áº¡i.`],
+      [13,1,`PhÃ¡t minh World Wide Web (WWW) Ä‘Æ°á»£c táº¡o ra bá»Ÿi ai vÃ  vÃ o nÄƒm nÃ o?`,[`Tim Berners-Lee (1992)`,`Bill Gates (1975)`,`Steve Jobs (1984)`,`Mark Zuckerberg (2004)`],0,`Tim Berners-Lee Ä‘Ã£ cÃ´ng bá»‘ World Wide Web (WWW) vÃ o Ä‘áº§u tháº­p niÃªn 1990 (má»‘c 1992 trong SGK Tin há»c 10 KNTT).`],
+      [14,1,`Trong cuá»™c CÃ¡ch máº¡ng cÃ´ng nghiá»‡p 4.0, thiáº¿t bá»‹ thÃ´ng minh Ä‘Ã³ng vai trÃ²:`,[`ThÃ nh pháº§n cá»‘t lÃµi trong cÃ¡c há»‡ thá»‘ng IoT.`,`Chá»‰ lÃ  cÃ´ng cá»¥ giáº£i trÃ­ cÃ¡ nhÃ¢n.`,`Thay tháº¿ hoÃ n toÃ n vai trÃ² cá»§a con ngÆ°á»i trong má»i lÄ©nh vá»±c.`,`Chá»‰ dÃ¹ng Ä‘á»ƒ lÆ°u trá»¯ dá»¯ liá»‡u.`],0,`Thiáº¿t bá»‹ thÃ´ng minh gáº¯n cáº£m biáº¿n lÃ  cÃ¡c nÃºt cá»‘t lÃµi thu tháº­p vÃ  trao Ä‘á»•i dá»¯ liá»‡u trong há»‡ sinh thÃ¡i IoT cá»§a CÃ´ng nghiá»‡p 4.0.`],
+      [15,1,`CÃ¡c kiá»ƒu dá»¯ liá»‡u cÆ¡ báº£n Ä‘Æ°á»£c Ä‘á» cáº­p trong chÆ°Æ¡ng trÃ¬nh Tin há»c 10 bao gá»“m:`,[`VÄƒn báº£n, Sá»‘, LÃ´gic, Äa phÆ°Æ¡ng tiá»‡n.`,`HÃ¬nh áº£nh, Ã‚m thanh, Video.`,`Sá»‘ nguyÃªn, Sá»‘ thá»±c, KÃ½ tá»±.`,`Tá»‡p vÄƒn báº£n, Tá»‡p Ã¢m thanh.`],0,`Bá»‘n nhÃ³m dá»¯ liá»‡u cÆ¡ báº£n trong SGK Tin há»c 10 lÃ : VÄƒn báº£n, Sá»‘, LÃ´gic vÃ  Äa phÆ°Æ¡ng tiá»‡n (Ã¢m thanh, hÃ¬nh áº£nh).`],
+      [16,1,`Báº£ng mÃ£ ASCII gá»‘c sá»­ dá»¥ng bao nhiÃªu bit Ä‘á»ƒ mÃ£ hÃ³a má»™t kÃ½ tá»±?`,[`7 bit`,`8 bit`,`16 bit`,`32 bit`],0,`Báº£ng mÃ£ ASCII tiÃªu chuáº©n ban Ä‘áº§u dÃ¹ng 7 bit, mÃ£ hÃ³a Ä‘Æ°á»£c 2^7 = 128 kÃ½ tá»± (mÃ£ 0 Ä‘áº¿n 127).`],
+      [17,1,`Báº£ng mÃ£ ASCII má»Ÿ rá»™ng sá»­ dá»¥ng 8 bit biá»ƒu diá»…n Ä‘Æ°á»£c tá»‘i Ä‘a bao nhiÃªu kÃ½ tá»±?`,[`128 kÃ½ tá»±`,`256 kÃ½ tá»±`,`512 kÃ½ tá»±`,`65536 kÃ½ tá»±`],1,`Vá»›i 8 bit, sá»‘ lÆ°á»£ng tá»• há»£p tá»‘i Ä‘a lÃ  2^8 = 256 kÃ½ tá»± (tá»« mÃ£ 0 Ä‘áº¿n 255).`],
+      [18,1,`LÃ½ do chÃ­nh Ä‘á»ƒ xÃ¢y dá»±ng báº£ng mÃ£ Unicode lÃ  gÃ¬?`,[`Äá»ƒ thay tháº¿ hoÃ n toÃ n mÃ¡y tÃ­nh tháº¿ há»‡ cÅ©.`,`Äá»ƒ táº¡o ra bá»™ mÃ£ dÃ¹ng chung cho má»i quá»‘c gia, giáº£i quyáº¿t tÃ¬nh tráº¡ng thiáº¿u vá»‹ trÃ­ cho cÃ¡c kÃ½ tá»± chá»¯ tÆ°á»£ng hÃ¬nh vÃ  chá»¯ cÃ³ dáº¥u.`,`Äá»ƒ tÄƒng tá»‘c Ä‘á»™ truyá»n dá»¯ liá»‡u trÃªn máº¡ng.`,`Äá»ƒ giáº£m dung lÆ°á»£ng lÆ°u trá»¯ cá»§a tá»‡p vÄƒn báº£n.`],1,`Unicode ra Ä‘á»i nháº±m há»£p nháº¥t thÃ nh má»™t bá»™ mÃ£ chung duy nháº¥t cho toÃ n bá»™ ngÃ´n ngá»¯ trÃªn tháº¿ giá»›i (chá»¯ cÃ³ dáº¥u, chá»¯ tÆ°á»£ng hÃ¬nh...).`],
+      [19,1,`TiÃªu chuáº©n quá»‘c gia Viá»‡t Nam TCVN 6909:2001 quy Ä‘á»‹nh bá»™ mÃ£ kÃ½ tá»± tiáº¿ng Viá»‡t sá»­ dá»¥ng:`,[`ASCII 7-bit`,`Unicode 16-bit`,`VNI-Windows`,`TCVN3 (ABC)`],1,`TCVN 6909:2001 quy Ä‘á»‹nh chuáº©n mÃ£ hÃ³a chá»¯ Viá»‡t dá»±a trÃªn bá»™ mÃ£ Unicode 16-bit.`],
+      [20,1,`Trong báº£ng mÃ£ UTF-8, má»—i kÃ½ tá»± tiáº¿ng Viá»‡t cÃ³ dáº¥u thÆ°á»ng Ä‘Æ°á»£c mÃ£ hÃ³a báº±ng bao nhiÃªu byte?`,[`1 byte`,`Tá»« 2 Ä‘áº¿n 3 byte`,`ÄÃºng 4 byte`,`8 byte`],1,`UTF-8 dÃ¹ng Ä‘á»™ dÃ i biáº¿n Ä‘á»•i: kÃ½ tá»± ASCII chiáº¿m 1 byte, cÃ²n pháº§n lá»›n kÃ½ tá»± tiáº¿ng Viá»‡t cÃ³ dáº¥u chiáº¿m tá»« 2 Ä‘áº¿n 3 byte.`],
+      [21,1,`QuÃ¡ trÃ¬nh chuyá»ƒn Ä‘á»•i vÄƒn báº£n tá»« dáº¡ng chá»¯ viáº¿t/tiáº¿ng nÃ³i sang dáº¡ng dÃ£y bit nhá»‹ phÃ¢n Ä‘Æ°á»£c gá»i lÃ :`,[`Giáº£i mÃ£ vÄƒn báº£n`,`Sá»‘ hÃ³a vÄƒn báº£n`,`NÃ©n dá»¯ liá»‡u`,`Giáº£i mÃ£ dá»¯ liá»‡u`],1,`Sá»‘ hÃ³a vÄƒn báº£n lÃ  quÃ¡ trÃ¬nh chuyá»ƒn vÄƒn báº£n thÃ´ng thÆ°á»ng thÃ nh dá»¯ liá»‡u sá»‘ (dÃ£y bit) Ä‘á»ƒ mÃ¡y tÃ­nh lÆ°u trá»¯ vÃ  xá»­ lÃ½.`],
+      [22,1,`Há»‡ Ä‘áº¿m nhá»‹ phÃ¢n chá»‰ sá»­ dá»¥ng hai chá»¯ sá»‘ lÃ :`,[`1 vÃ  2`,`0 vÃ  1`,`0 vÃ  2`,`1 vÃ  10`],1,`Há»‡ cÆ¡ sá»‘ 2 (nhá»‹ phÃ¢n) chá»‰ dÃ¹ng hai kÃ½ sá»‘ lÃ  0 vÃ  1.`],
+      [23,1,`Sá»‘ nhá»‹ phÃ¢n 10011_2 Ä‘á»•i sang há»‡ tháº­p phÃ¢n cÃ³ giÃ¡ trá»‹ lÃ :`,[`17`,`19`,`21`,`23`],1,`10011_2 = 1Ã—2^4 + 0Ã—2^3 + 0Ã—2^2 + 1Ã—2^1 + 1Ã—2^0 = 16 + 0 + 0 + 2 + 1 = 19.`],
+      [24,1,`Sá»‘ tháº­p phÃ¢n 13_10 khi biá»ƒu diá»…n sang há»‡ nhá»‹ phÃ¢n lÃ :`,[`1100_2`,`1101_2`,`1110_2`,`1011_2`],1,`Chia liÃªn tiáº¿p 13 cho 2 láº¥y dÆ° viáº¿t ngÆ°á»£c: 13 = 8 + 4 + 0 + 1 = 1101_2.`],
+      [25,1,`Káº¿t quáº£ cá»§a phÃ©p cá»™ng hai sá»‘ nhá»‹ phÃ¢n 11_2 + 10_2 lÃ :`,[`100_2`,`101_2`,`110_2`,`111_2`],1,`11_2 (3) + 10_2 (2) = 101_2 (5). HÃ ng Ä‘Æ¡n vá»‹ 1+0=1; hÃ ng hai 1+1=10 (viáº¿t 0 nhá»› 1).`],
+      [26,1,`Káº¿t quáº£ cá»§a phÃ©p nhÃ¢n hai sá»‘ nhá»‹ phÃ¢n 11_2 x 10_2 lÃ :`,[`101_2`,`110_2`,`100_2`,`111_2`],1,`11_2 (3) Ã— 10_2 (2) = 110_2 (6). NhÃ¢n vá»›i 10_2 tÆ°Æ¡ng tá»± dá»‹ch trÃ¡i thÃªm má»™t chá»¯ sá»‘ 0.`],
+      [27,1,`Trong biá»ƒu diá»…n sá»‘ nguyÃªn cÃ³ dáº¥u báº±ng phÆ°Æ¡ng phÃ¡p dáº¥u - lÆ°á»£ng (mÃ£ thuáº­n), bit Ä‘áº§u tiÃªn bÃªn trÃ¡i quy Æ°á»›c:`,[`0 lÃ  sá»‘ Ã¢m, 1 lÃ  sá»‘ dÆ°Æ¡ng.`,`0 lÃ  sá»‘ dÆ°Æ¡ng, 1 lÃ  sá»‘ Ã¢m.`,`LuÃ´n luÃ´n báº±ng 1.`,`LuÃ´n luÃ´n báº±ng 0.`],1,`Bit cao nháº¥t (bÃªn trÃ¡i cÃ¹ng) lÃ  bit dáº¥u: quy Æ°á»›c 0 biá»ƒu thá»‹ sá»‘ dÆ°Æ¡ng (+), 1 biá»ƒu thá»‹ sá»‘ Ã¢m (-).`],
+      [28,1,`MÃ£ bÃ¹ 2 cá»§a má»™t sá»‘ nhá»‹ phÃ¢n Ä‘Æ°á»£c tÃ­nh báº±ng:`,[`MÃ£ bÃ¹ 1 cá»™ng thÃªm 1`,`MÃ£ thuáº­n cá»™ng thÃªm 1`,`MÃ£ bÃ¹ 1 trá»« Ä‘i 1`,`Äáº£o táº¥t cáº£ cÃ¡c bit`],0,`Äá»ƒ tÃ¬m mÃ£ bÃ¹ 2 cá»§a sá»‘ Ã¢m: láº¥y mÃ£ bÃ¹ 1 (Ä‘áº£o cÃ¡c bit pháº§n trá»‹) rá»“i cá»™ng thÃªm 1.`],
+      [29,1,`Trong logic toÃ¡n há»c, hai giÃ¡ trá»‹ logic cÆ¡ báº£n lÃ :`,[`ÄÃºng (True / 1) vÃ  Sai (False / 0)`,`ÄÃºng (1) vÃ  ÄÃºng (2)`,`CÃ³ (Yes) vÃ  KhÃ´ng rÃµ`,`Lá»›n hÆ¡n vÃ  Nhá» hÆ¡n`],0,`Äáº¡i sá»‘ lÃ´gic chá»‰ lÃ m viá»‡c vá»›i hai chÃ¢n trá»‹ cÆ¡ báº£n lÃ  ÄÃºng (True / 1) vÃ  Sai (False / 0).`],
+      [30,1,`PhÃ©p toÃ¡n logic AND (phÃ©p nhÃ¢n logic) cho káº¿t quáº£ ÄÃšNG khi nÃ o?`,[`Khi cÃ³ Ã­t nháº¥t má»™t má»‡nh Ä‘á» Ä‘Ãºng.`,`Khi cáº£ hai má»‡nh Ä‘á» thÃ nh pháº§n Ä‘á»u Ä‘Ãºng.`,`Khi cáº£ hai má»‡nh Ä‘á» Ä‘á»u sai.`,`Khi hai má»‡nh Ä‘á» cÃ³ giÃ¡ trá»‹ trÃ¡i ngÆ°á»£c nhau.`],1,`PhÃ©p há»™i (AND) chá»‰ cho giÃ¡ trá»‹ ÄÃºng khi Ä‘á»“ng thá»i cáº£ hai toÃ¡n háº¡ng Ä‘á»u ÄÃºng.`],
+      [31,1,`PhÃ©p toÃ¡n logic OR (phÃ©p cá»™ng logic) cho káº¿t quáº£ SAI khi nÃ o?`,[`Khi cÃ³ má»™t má»‡nh Ä‘á» Ä‘Ãºng.`,`Khi cáº£ hai má»‡nh Ä‘á» thÃ nh pháº§n Ä‘á»u sai.`,`Khi cáº£ hai má»‡nh Ä‘á» Ä‘á»u Ä‘Ãºng.`,`Khi hai má»‡nh Ä‘á» cÃ³ giÃ¡ trá»‹ khÃ¡c nhau.`],1,`PhÃ©p tuyá»ƒn (OR) chá»‰ cho giÃ¡ trá»‹ Sai khi cáº£ hai má»‡nh Ä‘á» thÃ nh pháº§n Ä‘á»u Sai.`],
+      [32,1,`PhÃ©p toÃ¡n logic NOT (phá»§ Ä‘á»‹nh) cá»§a má»‡nh Ä‘á» cÃ³ giÃ¡ trá»‹ True sáº½ tráº£ vá»:`,[`True`,`False`,`1`,`None`],1,`NOT Ä‘áº£o ngÆ°á»£c chÃ¢n trá»‹ cá»§a má»‡nh Ä‘á»: NOT True = False.`],
+      [33,1,`PhÃ©p toÃ¡n logic XOR (hoáº·c loáº¡i trá»«) p XOR q cho káº¿t quáº£ ÄÃšNG khi:`,[`p vÃ  q cÃ³ cÃ¹ng giÃ¡ trá»‹ logic.`,`p vÃ  q cÃ³ giÃ¡ trá»‹ logic khÃ¡c nhau.`,`cáº£ p vÃ  q Ä‘á»u báº±ng 0.`,`cáº£ p vÃ  q Ä‘á»u báº±ng 1.`],1,`XOR cho káº¿t quáº£ ÄÃºng (1) khi hai toÃ¡n háº¡ng cÃ³ giÃ¡ trá»‹ logic khÃ¡c nhau (má»™t Ä‘Ãºng, má»™t sai).`],
+      [34,1,`Biá»ƒu thá»©c logic (True AND False) OR (NOT False) cÃ³ giÃ¡ trá»‹ lÃ :`,[`False`,`True`,`0`,`Lá»—i phÃ©p toÃ¡n`],1,`(True AND False) = False; (NOT False) = True; False OR True = True.`],
+      [35,1,`Äá»™ Æ°u tiÃªn thá»±c hiá»‡n cÃ¡c phÃ©p toÃ¡n logic trong biá»ƒu thá»©c (khi khÃ´ng cÃ³ dáº¥u ngoáº·c) theo thá»© tá»± tá»« cao Ä‘áº¿n tháº¥p lÃ :`,[`AND -> OR -> NOT`,`NOT -> AND -> OR`,`OR -> AND -> NOT`,`AND -> NOT -> OR`],1,`Thá»© tá»± Æ°u tiÃªn chuáº©n: NOT thá»±c hiá»‡n trÆ°á»›c, tiáº¿p theo lÃ  AND, sau cÃ¹ng lÃ  OR.`],
+      [36,1,`Viá»‡c sá»‘ hÃ³a Ã¢m thanh Ä‘Æ°á»£c thá»±c hiá»‡n thÃ´ng qua quÃ¡ trÃ¬nh nÃ o?`,[`Äo khoáº£ng cÃ¡ch váº­t lÃ½`,`Láº¥y máº«u tÃ­n hiá»‡u Ã¢m thanh theo thá»i gian (PCM)`,`Chá»¥p áº£nh sÃ³ng Ã¢m báº±ng mÃ¡y áº£nh`,`Äáº¿m sá»‘ tá»« ngá»¯ phÃ¡t ra`],1,`Ã‚m thanh liÃªn tá»¥c Ä‘Æ°á»£c sá»‘ hÃ³a báº±ng phÆ°Æ¡ng phÃ¡p Ä‘iá»u cháº¿ xung mÃ£ (PCM): láº¥y máº«u biÃªn Ä‘á»™ sÃ³ng Ã¢m theo chu ká»³ thá»i gian Ä‘á»u Ä‘áº·n.`],
+      [37,1,`Äá»™ sÃ¢u mÃ u (Bit depth) cá»§a hÃ¬nh áº£nh sá»‘ thá»ƒ hiá»‡n:`,[`KÃ­ch thÆ°á»›c chiá»u rá»™ng cá»§a áº£nh`,`Sá»‘ bit dÃ¹ng Ä‘á»ƒ mÃ£ hÃ³a mÃ u sáº¯c cá»§a má»™t Ä‘iá»ƒm áº£nh (Pixel)`,`Tá»‘c Ä‘á»™ hiá»ƒn thá»‹ áº£nh trÃªn mÃ n hÃ¬nh`,`Dung lÆ°á»£ng tháº» nhá»›`],1,`Äá»™ sÃ¢u mÃ u cho biáº¿t sá»‘ bit sá»­ dá»¥ng Ä‘á»ƒ lÆ°u thÃ´ng tin mÃ u cá»§a 1 pixel (vÃ­ dá»¥ áº£nh 24-bit cho 2^24 mÃ u).`],
+      [38,1,`áº¢nh Bitmap (Raster) Ä‘Æ°á»£c táº¡o thÃ nh tá»«:`,[`LÆ°á»›i cÃ¡c Ä‘iá»ƒm áº£nh (Pixel)`,`CÃ¡c cÃ´ng thá»©c toÃ¡n há»c vÃ  Ä‘Æ°á»ng nÃ©t vector`,`CÃ¡c táº­p Ã¢m thanh nÃ©n`,`CÃ¡c kÃ½ tá»± vÄƒn báº£n mÃ£ Unicode`],0,`áº¢nh Bitmap biá»ƒu diá»…n hÃ¬nh áº£nh dÆ°á»›i dáº¡ng ma tráº­n (lÆ°á»›i) cÃ¡c Ä‘iá»ƒm áº£nh (pixel).`],
+      [39,1,`Æ¯u Ä‘iá»ƒm ná»•i báº­t cá»§a áº£nh Ä‘á»“ há»a Vector so vá»›i áº£nh Bitmap lÃ  gÃ¬?`,[`Thá»ƒ hiá»‡n mÃ u sáº¯c phong phÃº, thá»±c táº¿ hÆ¡n áº£nh chá»¥p.`,`Khi phÃ³ng to hay thu nhá» khÃ´ng bá»‹ vá»¡ nÃ©t hay giáº£m cháº¥t lÆ°á»£ng áº£nh.`,`Dung lÆ°á»£ng tá»‡p luÃ´n nhá» hÆ¡n áº£nh bitmap.`,`ÄÆ°á»£c há»— trá»£ bá»Ÿi táº¥t cáº£ cÃ¡c mÃ¡y áº£nh ká»¹ thuáº­t sá»‘.`],1,`Do lÆ°u báº±ng phÆ°Æ¡ng trÃ¬nh toÃ¡n há»c cá»§a cÃ¡c Ä‘á»‘i tÆ°á»£ng hÃ¬nh há»c nÃªn áº£nh Vector co giÃ£n tá»± do mÃ  khÃ´ng bá»‹ rÄƒng cÆ°a hay vá»¡ nÃ©t.`],
+      [40,1,`Äá»‹nh dáº¡ng tá»‡p áº£nh nÃ o dÆ°á»›i Ä‘Ã¢y sá»­ dá»¥ng cÃ´ng nghá»‡ nÃ©n cÃ³ máº¥t mÃ¡t dá»¯ liá»‡u Ä‘á»ƒ giáº£m Ä‘Ã¡ng ká»ƒ dung lÆ°á»£ng?`,[`.BMP`,`.JPEG (.JPG)`,`.PNG`,`.SVG`],1,`JPEG sá»­ dá»¥ng thuáº­t toÃ¡n nÃ©n cÃ³ máº¥t mÃ¡t (lossy) Ä‘á»ƒ giáº£m dung lÆ°á»£ng áº£nh chá»¥p ráº¥t hiá»‡u quáº£.`],
+      [41,1,`Thao tÃ¡c nÃ o dÆ°á»›i Ä‘Ã¢y giÃºp di chuyá»ƒn má»™t tá»‡p sang thÆ° má»¥c khÃ¡c trong há»‡ Ä‘iá»u hÃ nh?`,[`Sao chÃ©p (Copy) vÃ  DÃ¡n (Paste)`,`Cáº¯t (Cut) vÃ  DÃ¡n (Paste)`,`XÃ³a (Delete)`,`Äá»•i tÃªn (Rename)`],1,`Cut + Paste di chuyá»ƒn tá»‡p sang vá»‹ trÃ­ má»›i vÃ  xÃ³a báº£n á»Ÿ vá»‹ trÃ­ cÅ©.`],
+      [42,1,`Äá»ƒ lÆ°u trá»¯ tá»‡p lÃªn Ä‘Ã¡m mÃ¢y ngÆ°á»i dÃ¹ng cÃ³ thá»ƒ sá»­ dá»¥ng dá»‹ch vá»¥ nÃ o?`,[`Google Drive`,`Paint`,`Calculator`,`Notepad`],0,`Google Drive lÃ  dá»‹ch vá»¥ lÆ°u trá»¯ Ä‘Ã¡m mÃ¢y trá»±c tuyáº¿n phá»• biáº¿n; cÃ¡c lá»±a chá»n cÃ²n láº¡i lÃ  pháº§n má»m ná»™i bá»™.`],
+      [43,1,`ThÆ° viá»‡n lÆ°u trá»¯ Ä‘Ã¡m mÃ¢y cÃ³ Æ°u Ä‘iá»ƒm lá»›n nÃ o Ä‘á»‘i vá»›i ngÆ°á»i dÃ¹ng?`,[`CÃ³ thá»ƒ truy cáº­p dá»¯ liá»‡u á»Ÿ báº¥t ká»³ Ä‘Ã¢u chá»‰ cáº§n cÃ³ káº¿t ná»‘i Internet.`,`KhÃ´ng cáº§n Ä‘Äƒng nháº­p tÃ i khoáº£n.`,`Tá»± Ä‘á»™ng sá»­a lá»—i vÄƒn báº£n.`,`KhÃ´ng tá»‘n bÄƒng thÃ´ng máº¡ng.`],0,`LÆ°u trá»¯ Ä‘Ã¡m mÃ¢y cho phÃ©p truy cáº­p, Ä‘á»“ng bá»™ vÃ  chia sáº» dá»¯ liá»‡u má»i lÃºc má»i nÆ¡i qua Internet.`],
+      [44,1,`Thao tÃ¡c xÃ³a má»™t tá»‡p vÃ o ThÃ¹ng rÃ¡c (Recycle Bin) cÃ³ nghÄ©a lÃ :`,[`Tá»‡p bá»‹ máº¥t vÄ©nh viá»…n khÃ´ng thá»ƒ khÃ´i phá»¥c.`,`Tá»‡p Ä‘Æ°á»£c chuyá»ƒn táº¡m thá»i vÃ o thÃ¹ng rÃ¡c vÃ  cÃ³ thá»ƒ khÃ´i phá»¥c láº¡i khi cáº§n.`,`Tá»‡p Ä‘Æ°á»£c chuyá»ƒn lÃªn Ä‘Ã¡m mÃ¢y.`,`Tá»‡p Ä‘Æ°á»£c nhÃ¢n báº£n thÃ nh hai tá»‡p.`],1,`Recycle Bin lÆ°u giá»¯ táº¡m thá»i cÃ¡c tá»‡p Ä‘Ã£ xÃ³a Ä‘á»ƒ ngÆ°á»i dÃ¹ng cÃ³ thá»ƒ khÃ´i phá»¥c (Restore) náº¿u xÃ³a nháº§m.`],
+      [45,1,`Äá»ƒ chia sáº» tá»‡p tÃ i liá»‡u cho nhiá»u ngÆ°á»i cÃ¹ng xem trÃªn Google Drive, ta thá»±c hiá»‡n:`,[`Táº£i tá»‡p vá» mÃ¡y tÃ­nh cÃ¡ nhÃ¢n.`,`Má»Ÿ tÃ­nh nÄƒng Chia sáº» (Share) vÃ  thiáº¿t láº­p quyá»n truy cáº­p cho liÃªn káº¿t hoáº·c email.`,`Äá»•i tÃªn tá»‡p thÃ nh chá»¯ in hoa.`,`XÃ³a tá»‡p khá»i Ä‘Ã¡m mÃ¢y.`],1,`TÃ­nh nÄƒng Share trÃªn Google Drive cho phÃ©p cáº¥p quyá»n Xem / Nháº­n xÃ©t / Chá»‰nh sá»­a theo email hoáº·c Ä‘Æ°á»ng liÃªn káº¿t.`],
 
-<script>
-// Ngân hàng câu hỏi Tin học 10 đầy đủ (Phần I & Phần II)
-const tin10Bank = [
-  // PHẦN I: TRẮC NGHIỆM 4 LỰA CHỌN (150 CÂU)
-  { type: "MC", q: "Quá trình xử lý thông tin của máy tính gồm các bước theo đúng thứ tự là:", options: ["Xử lý dữ liệu -> Tiếp nhận dữ liệu -> Đưa ra kết quả.", "Tiếp nhận dữ liệu -> Xử lý dữ liệu -> Đưa ra kết quả.", "Đưa ra kết quả -> Tiếp nhận dữ liệu -> Xử lý dữ liệu.", "Tiếp nhận dữ liệu -> Đưa ra kết quả -> Xử lý dữ liệu."], answer: 1, explain: "Máy tính tiếp nhận dữ liệu đầu vào (Input), tiến hành xử lý trong CPU, sau đó xuất kết quả (Output)." },
-  { type: "MC", q: "Đơn vị đo lượng dữ liệu nhỏ nhất trong máy tính là:", options: ["Byte", "Bit", "Kilobyte", "Megabyte"], answer: 1, explain: "Bit (Binary digit) là đơn vị nhỏ nhất biểu diễn trạng thái 0 hoặc 1." },
-  { type: "MC", q: "Một Byte bằng bao nhiêu Bit?", options: ["2 bit", "8 bit", "10 bit", "16 bit"], answer: 1, explain: "Quy ước tiêu chuẩn trong khoa học máy tính: 1 Byte = 8 bits." },
-  { type: "MC", q: "Vật mang tin là gì?", options: ["Vật thể chứa đựng hoặc lưu trữ dữ liệu.", "Bộ vi xử lý của máy tính.", "Ngôn ngữ lập trình.", "Tín hiệu sóng điện từ."], answer: 0, explain: "Vật mang tin là các vật thể lưu giữ dữ liệu như đĩa cứng, thẻ nhớ, giấy in." },
-  { type: "MC", q: "Thuật ngữ IoT là viết tắt của cụm từ tiếng Anh nào?", options: ["Internet of Technology", "Internet of Things", "Information of Things", "Internet on Time"], answer: 1, explain: "IoT = Internet of Things (Mạng lưới vạn vật kết nối Internet)." },
-  { type: "MC", q: "Bảng mã ASCII gốc sử dụng bao nhiêu bit để mã hóa một ký tự?", options: ["7 bit", "8 bit", "16 bit", "32 bit"], answer: 0, explain: "ASCII gốc dùng 7 bit mã hóa được 128 ký tự chuẩn." },
-  { type: "MC", q: "Bảng mã ASCII mở rộng sử dụng 8 bit biểu diễn được tối đa bao nhiêu ký tự?", options: ["128 ký tự", "256 ký tự", "512 ký tự", "65536 ký tự"], answer: 1, explain: "ASCII 8-bit biểu diễn tối đa 2^8 = 256 ký tự." },
-  { type: "MC", q: "Lý do chính để xây dựng bảng mã Unicode là gì?", options: ["Để thay thế hoàn toàn máy tính thế hệ cũ.", "Để tạo ra bộ mã dùng chung cho mọi quốc gia, giải quyết tình trạng thiếu vị trí cho chữ có dấu.", "Để tăng tốc độ truyền dữ liệu.", "Để giảm dung lượng tệp."], answer: 1, explain: "Unicode là chuẩn mã hóa quốc tế thống nhất cho mọi ngôn ngữ trên thế giới." },
-  { type: "MC", q: "Số nhị phân 10011_2 đổi sang hệ thập phân có giá trị là:", options: ["17", "19", "21", "23"], answer: 1, explain: "10011_2 = 1*16 + 0*8 + 0*4 + 1*2 + 1*1 = 19." },
-  { type: "MC", q: "Số thập phân 13_10 khi biểu diễn sang hệ nhị phân là:", options: ["1100_2", "1101_2", "1110_2", "1011_2"], answer: 1, explain: "13 / 2 dư 1; 6 / 2 dư 0; 3 / 2 dư 1; 1 / 2 dư 1 -> 1101_2." },
-  { type: "MC", q: "Phép toán logic AND cho kết quả ĐÚNG khi nào?", options: ["Khi có ít nhất một mệnh đề đúng.", "Khi cả hai mệnh đề thành phần đều đúng.", "Khi cả hai mệnh đề đều sai.", "Khi hai mệnh đề trái ngược nhau."], answer: 1, explain: "Phép AND chỉ trả về True khi tất cả các mệnh đề thành phần đều True." },
-  { type: "MC", q: "Mạng LAN (Local Area Network) là gì?", options: ["Mạng máy tính diện rộng phủ sóng toàn cầu.", "Mạng máy tính cục bộ có phạm vi địa lý nhỏ như nhà ở, trường học.", "Mạng kết nối giữa các vệ tinh.", "Mạng máy tính ngân hàng."], answer: 1, explain: "Mạng LAN kết nối các thiết bị trong phạm vi nhỏ như phòng máy, trường học." },
-  { type: "MC", q: "Dịch vụ Google Docs hay Zoom thuộc mô hình điện toán đám mây nào?", options: ["IaaS", "PaaS", "SaaS", "HaaS"], answer: 2, explain: "SaaS (Software as a Service) cung cấp ứng dụng chạy trực tiếp trên web." },
-  { type: "MC", q: "Hành vi mạo danh thông tin qua mạng (Phishing) thường thực hiện bằng cách nào?", options: ["Gửi email/liên kết giả mạo địa chỉ uy tín để dụ nhập tài khoản.", "Gửi thư bưu điện.", "Gọi điện cố định.", "In ấn tài liệu."], answer: 0, explain: "Phishing lừa người dùng bằng email hoặc website giả mạo nhằm lấy cắp mật khẩu/OTP." },
-  { type: "MC", q: "Văn bản pháp luật nào quy định an toàn thông tin mạng tại Việt Nam?", options: ["Luật An ninh mạng (2018)", "Luật Giáo dục", "Luật Đất đai", "Luật Du lịch"], answer: 0, explain: "Luật An ninh mạng ban hành năm 2018 bảo vệ an ninh không gian mạng quốc gia." },
-  { type: "MC", q: "Trong Python, câu lệnh nào dùng để xuất dữ liệu ra màn hình?", options: ["input()", "print()", "export()", "write()"], answer: 1, explain: "Hàm print() dùng để hiển thị dữ liệu ra màn hình console." },
-  { type: "MC", q: "Tên biến nào sau đây VI PHẠM quy tắc đặt tên trong Python?", options: ["_dem", "tong123", "2tong", "Hovaten"], answer: 2, explain: "Tên biến trong Python không được phép bắt đầu bằng chữ số." },
-  { type: "MC", q: "Phép toán chia lấy phần dư trong Python sử dụng ký hiệu nào?", options: ["/", "//", "%", "mod"], answer: 2, explain: "Toán tử % dùng để chia lấy phần dư trong Python." },
-  { type: "MC", q: "Biểu thức 5 > 3 and 2 > 10 trong Python trả về giá trị nào?", options: ["True", "False", "None", "Error"], answer: 1, explain: "Phép and yêu cầu 2 vế đều đúng. Vì 2 > 10 sai nên kết quả là False." },
-  { type: "MC", q: "Hàm range(1, 5) trong Python sinh ra dãy số gồm các phần tử:", options: ["1, 2, 3, 4, 5", "1, 2, 3, 4", "0, 1, 2, 3, 4", "2, 3, 4, 5"], answer: 1, explain: "range(start, stop) sinh dãy số từ start đến stop - 1." },
+      // CHá»¦ Äá»€ 2 (46 - 75)
+      [46,2,`Máº¡ng LAN (Local Area Network) lÃ  gÃ¬?`,[`Máº¡ng mÃ¡y tÃ­nh diá»‡n rá»™ng phá»§ sÃ³ng toÃ n cáº§u.`,`Máº¡ng mÃ¡y tÃ­nh cá»¥c bá»™ cÃ³ pháº¡m vi Ä‘á»‹a lÃ½ nhá» nhÆ° nhÃ  á»Ÿ, trÆ°á»ng há»c, cÆ¡ quan.`,`Máº¡ng káº¿t ná»‘i khÃ´ng dÃ¢y giá»¯a cÃ¡c vá»‡ tinh.`,`Máº¡ng mÃ¡y tÃ­nh chá»‰ dÃ nh riÃªng cho ngÃ¢n hÃ ng.`],1,`LAN (Máº¡ng cá»¥c bá»™) káº¿t ná»‘i cÃ¡c thiáº¿t bá»‹ trong pháº¡m vi háº¹p nhÆ° phÃ²ng mÃ¡y, tÃ²a nhÃ  hoáº·c khuÃ´n viÃªn trÆ°á»ng há»c.`],
+      [47,2,`Äiá»ƒm khÃ¡c biá»‡t chÃ­nh vá» quyá»n sá»Ÿ há»¯u giá»¯a máº¡ng LAN vÃ  Internet lÃ :`,[`Máº¡ng LAN cÃ³ chá»§ sá»Ÿ há»¯u rÃµ rÃ ng; Internet khÃ´ng thuá»™c sá»Ÿ há»¯u cá»§a riÃªng cÃ¡ nhÃ¢n hay tá»• chá»©c nÃ o.`,`Internet cÃ³ má»™t chá»§ sá»Ÿ há»¯u duy nháº¥t lÃ  tá»• chá»©c LiÃªn Há»£p Quá»‘c.`,`Máº¡ng LAN khÃ´ng cÃ³ chá»§ sá»Ÿ há»¯u.`,`Cáº£ LAN vÃ  Internet Ä‘á»u do cÃ¡c nhÃ  máº¡ng viá»…n thÃ´ng sá»Ÿ há»¯u hoÃ n toÃ n.`],0,`Máº¡ng LAN do má»™t cÃ¡ nhÃ¢n, cÆ¡ quan hay trÆ°á»ng há»c sá»Ÿ há»¯u vÃ  quáº£n trá»‹; cÃ²n Internet lÃ  máº¡ng cÃ´ng cá»™ng toÃ n cáº§u khÃ´ng thuá»™c sá»Ÿ há»¯u riÃªng cá»§a ai.`],
+      [48,2,`Thiáº¿t bá»‹ máº¡ng dÃ¹ng Ä‘á»ƒ káº¿t ná»‘i cÃ¡c mÃ¡y tÃ­nh trong cÃ¹ng má»™t máº¡ng LAN vÃ  chuyá»ƒn tiáº¿p dá»¯ liá»‡u ná»™i bá»™ lÃ :`,[`Bá»™ Ä‘á»‹nh tuyáº¿n (Router)`,`Bá»™ chuyá»ƒn máº¡ch (Switch) hoáº·c Bá»™ chia (Hub)`,`Modem quang`,`Tháº» nhá»› SD`],1,`Switch (bá»™ chuyá»ƒn máº¡ch) káº¿t ná»‘i cÃ¡c mÃ¡y tÃ­nh vÃ  thiáº¿t bá»‹ trong cÃ¹ng má»™t máº¡ng LAN vÃ  chuyá»ƒn tiáº¿p khung dá»¯ liá»‡u Ä‘Ãºng cá»•ng Ä‘Ã­ch.`],
+      [49,2,`Thiáº¿t bá»‹ máº¡ng dÃ¹ng Ä‘á»ƒ káº¿t ná»‘i máº¡ng LAN vá»›i máº¡ng Internet vÃ  Ä‘á»‹nh tuyáº¿n dá»¯ liá»‡u ra ngoÃ i lÃ :`,[`Bá»™ Ä‘á»‹nh tuyáº¿n (Router)`,`BÃ n phÃ­m`,`MÃ n hÃ¬nh`,`MÃ¡y in`],0,`Router thá»±c hiá»‡n Ä‘á»‹nh tuyáº¿n cÃ¡c gÃ³i tin giá»¯a cÃ¡c máº¡ng khÃ¡c nhau, giÃºp káº¿t ná»‘i máº¡ng LAN ra Internet.`],
+      [50,2,`KhÃ¡i niá»‡m Äiá»‡n toÃ¡n Ä‘Ã¡m mÃ¢y (Cloud Computing) Ä‘Æ°á»£c hiá»ƒu lÃ :`,[`Viá»‡c phÃ¢n phá»‘i cÃ¡c tÃ i nguyÃªn CNTT (pháº§n cá»©ng, pháº§n má»m, lÆ°u trá»¯) qua Internet theo mÃ´ hÃ¬nh tráº£ phÃ­ theo má»©c sá»­ dá»¥ng.`,`Viá»‡c lÆ°u trá»¯ dá»¯ liá»‡u trÃªn cÃ¡c Ä‘Ä©a cá»©ng di Ä‘á»™ng.`,`ChÆ°Æ¡ng trÃ¬nh dá»± bÃ¡o thá»i tiáº¿t báº±ng vá»‡ tinh.`,`Pháº§n má»m diá»‡t mÃ£ Ä‘á»™c trÃªn mÃ¡y tÃ­nh.`],0,`Äiá»‡n toÃ¡n Ä‘Ã¡m mÃ¢y cung cáº¥p tÃ i nguyÃªn tÃ­nh toÃ¡n, lÆ°u trá»¯ vÃ  á»©ng dá»¥ng theo yÃªu cáº§u qua Internet.`],
+      [51,2,`Dá»‹ch vá»¥ Google Docs hay Zoom cung cáº¥p á»©ng dá»¥ng pháº§n má»m qua Internet thuá»™c mÃ´ hÃ¬nh Ä‘iá»‡n toÃ¡n Ä‘Ã¡m mÃ¢y nÃ o?`,[`IaaS (Háº¡ táº§ng nhÆ° má»™t dá»‹ch vá»¥)`,`PaaS (Ná»n táº£ng nhÆ° má»™t dá»‹ch vá»¥)`,`SaaS (Pháº§n má»m nhÆ° má»™t dá»‹ch vá»¥)`,`Hardware as a Service`],2,`SaaS (Software as a Service) cung cáº¥p pháº§n má»m hoÃ n chá»‰nh cháº¡y trá»±c tiáº¿p qua Internet nhÆ° Google Docs, Zoom, Gmail.`],
+      [52,2,`Dá»‹ch vá»¥ cho thuÃª mÃ¡y chá»§ áº£o, khÃ´ng gian lÆ°u trá»¯ Ä‘Ä©a cá»©ng trÃªn máº¡ng nhÆ° Google Drive hay Dropbox thuá»™c mÃ´ hÃ¬nh nÃ o?`,[`SaaS`,`PaaS`,`IaaS`,`Máº¡ng LAN`],2,`Theo phÃ¢n loáº¡i trong SGK Tin há»c 10 KNTT, dá»‹ch vá»¥ cung cáº¥p tÃ i nguyÃªn lÆ°u trá»¯ vÃ  mÃ¡y chá»§ áº£o Ä‘Æ°á»£c xáº¿p vÃ o IaaS (Háº¡ táº§ng nhÆ° má»™t dá»‹ch vá»¥).`],
+      [53,2,`KhÃ¡i niá»‡m Internet váº¡n váº­t (IoT) Ä‘á» cáº­p Ä‘áº¿n:`,[`Máº¡ng liÃªn máº¡ng káº¿t ná»‘i cÃ¡c phÆ°Æ¡ng tiá»‡n, thiáº¿t bá»‹ thÃ´ng minh cÃ³ cÃ i cáº£m biáº¿n vÃ  pháº§n má»m Ä‘á»ƒ tá»± Ä‘á»™ng thu tháº­p, xá»­ lÃ½ vÃ  trao Ä‘á»•i dá»¯ liá»‡u.`,`Máº¡ng chá»‰ ná»‘i cÃ¡c mÃ¡y tÃ­nh bÃ n vá»›i nhau.`,`Máº¡ng xÃ£ há»™i giáº£i trÃ­.`,`Há»‡ thá»‘ng truyá»n hÃ¬nh cÃ¡p.`],0,`IoT káº¿t ná»‘i hÃ ng tá»· thiáº¿t bá»‹ váº­t lÃ½ thÃ´ng minh gáº¯n cáº£m biáº¿n Ä‘á»ƒ thu tháº­p vÃ  trao Ä‘á»•i dá»¯ liá»‡u tá»± Ä‘á»™ng qua Internet.`],
+      [54,2,`Má»™t á»©ng dá»¥ng Ä‘iá»ƒn hÃ¬nh cá»§a IoT trong gia Ä‘Ã¬nh hiá»‡n Ä‘áº¡i lÃ :`,[`NhÃ  thÃ´ng minh (Smart Home) tá»± Ä‘á»™ng Ä‘iá»u khiá»ƒn Ä‘Ã¨n, Ä‘iá»u hÃ²a, khÃ³a cá»­a tá»« xa.`,`Sá»­ dá»¥ng báº¿p gas truyá»n thá»‘ng.`,`Xem tivi báº±ng anten rÃ¢u.`,`Gá»­i thÆ° qua bÆ°u Ä‘iá»‡n.`],0,`Smart Home lÃ  á»©ng dá»¥ng phá»• biáº¿n nháº¥t cá»§a IoT trong Ä‘á»i sá»‘ng gia Ä‘Ã¬nh hiá»‡n Ä‘áº¡i.`],
+      [55,2,`Lá»£i Ã­ch lá»›n nháº¥t cá»§a viá»‡c sá»­ dá»¥ng máº¡ng mÃ¡y tÃ­nh trong giao tiáº¿p cá»™ng Ä‘á»“ng lÃ  gÃ¬?`,[`GiÃºp trao Ä‘á»•i thÃ´ng tin, chia sáº» tri thá»©c nhanh chÃ³ng, khÃ´ng bá»‹ giá»›i háº¡n bá»Ÿi khoáº£ng cÃ¡ch Ä‘á»‹a lÃ½.`,`TÄƒng chi phÃ­ Ä‘i láº¡i.`,`Loáº¡i bá» hoÃ n toÃ n cÃ¡c tin tá»©c sai sá»± tháº­t.`,`KhÃ´ng cáº§n sá»­ dá»¥ng Ä‘iá»‡n thoáº¡i hay mÃ¡y tÃ­nh.`],0,`Máº¡ng mÃ¡y tÃ­nh vÃ  Internet xÃ³a bá» khoáº£ng cÃ¡ch Ä‘á»‹a lÃ½, giÃºp trao Ä‘á»•i thÃ´ng tin vÃ  tri thá»©c tá»©c thá»i.`],
+      [56,2,`Pháº¡m vi káº¿t ná»‘i cá»§a máº¡ng WAN (Wide Area Network) lÃ :`,[`Trong má»™t phÃ²ng há»c`,`Trong má»™t ngÃ´i nhÃ `,`Pháº¡m vi rá»™ng nhÆ° giá»¯a cÃ¡c tá»‰nh, quá»‘c gia hay chÃ¢u lá»¥c`,`Trong khoáº£ng cÃ¡ch 10 mÃ©t`],2,`WAN (Máº¡ng diá»‡n rá»™ng) káº¿t ná»‘i cÃ¡c máº¡ng LAN trÃªn pháº¡m vi Ä‘á»‹a lÃ½ lá»›n nhÆ° liÃªn tá»‰nh, quá»‘c gia hoáº·c liÃªn lá»¥c Ä‘á»‹a.`],
+      [57,2,`Äá»ƒ mÃ¡y tÃ­nh káº¿t ná»‘i vÃ o máº¡ng Internet, ngÆ°á»i dÃ¹ng cáº§n Ä‘Äƒng kÃ½ dá»‹ch vá»¥ vá»›i:`,[`NhÃ  cung cáº¥p dá»‹ch vá»¥ Internet (ISP) nhÆ° Viettel, FPT, VNPT`,`CÃ´ng ty Ä‘iá»‡n lá»±c`,`TrÆ°á»ng há»c`,`á»¦y ban nhÃ¢n dÃ¢n xÃ£`],0,`ISP (Internet Service Provider) lÃ  cÃ¡c nhÃ  cung cáº¥p háº¡ táº§ng Ä‘Æ°á»ng truyá»n káº¿t ná»‘i vÃ o máº¡ng Internet.`],
+      [58,2,`Pháº§n má»m Ä‘á»™c háº¡i (Malware) lÃ  khÃ¡i niá»‡m chá»‰:`,[`CÃ¡c pháº§n má»m Ä‘Æ°á»£c viáº¿t ra vá»›i má»¥c Ä‘Ã­ch gÃ¢y háº¡i cho mÃ¡y tÃ­nh, há»‡ thá»‘ng máº¡ng vÃ  ngÆ°á»i dÃ¹ng.`,`CÃ¡c pháº§n má»m bá»‹ lá»—i do láº­p trÃ¬nh viÃªn sÆ¡ suáº¥t.`,`CÃ¡c pháº§n má»m dÃ¹ng thá»­ miá»…n phÃ­ háº¿t háº¡n.`,`CÃ¡c há»‡ Ä‘iá»u hÃ nh cÅ©.`],0,`Malware (Malicious software) bao gá»“m Virus, Worm, Trojan, Ransomware... Ä‘Æ°á»£c viáº¿t nháº±m má»¥c Ä‘Ã­ch phÃ¡ hoáº¡i hoáº·c Ä‘Ã¡nh cáº¯p dá»¯ liá»‡u.`],
+      [59,2,`Äáº·c Ä‘iá»ƒm nháº­n diá»‡n chÃ­nh cá»§a Virus mÃ¡y tÃ­nh lÃ  gÃ¬?`,[`Äoáº¡n mÃ£ gáº¯n vÃ o tá»‡p khÃ¡c vÃ  tá»± nhÃ¢n báº£n khi tá»‡p Ä‘Æ°á»£c thá»±c thi.`,`LÃ  thiáº¿t bá»‹ pháº§n cá»©ng cáº¯m vÃ o cá»•ng USB.`,`LÃ  thÆ° Ä‘iá»‡n tá»­ thÃ´ng thÆ°á»ng.`,`LÃ  pháº§n má»m báº£o vá»‡.`],0,`Virus khÃ´ng Ä‘á»©ng Ä‘á»™c láº­p mÃ  gáº¯n mÃ£ vÃ o má»™t tá»‡p/chÆ°Æ¡ng trÃ¬nh váº­t chá»§ vÃ  lÃ¢y lan khi ngÆ°á»i dÃ¹ng cháº¡y tá»‡p Ä‘Ã³.`],
+      [60,2,`Loáº¡i pháº§n má»m Ä‘á»™c háº¡i nÃ o áº©n mÃ¬nh trong á»©ng dá»¥ng há»£p phÃ¡p Ä‘á»ƒ lá»«a ngÆ°á»i dÃ¹ng cÃ i Ä‘áº·t?`,[`SÃ¢u mÃ¡y tÃ­nh (Worm)`,`MÃ£ Ä‘á»™c Trojan`,`Virus`,`ThÆ° vÃ´ háº¡i`],1,`Trojan (Con ngá»±a thÃ nh Troa) ngá»¥y trang dÆ°á»›i dáº¡ng pháº§n má»m há»¯u Ã­ch/há»£p phÃ¡p Ä‘á»ƒ lá»«a ngÆ°á»i dÃ¹ng táº£i vá» cÃ i Ä‘áº·t, má»Ÿ cá»­a háº­u cho káº» táº¥n cÃ´ng.`],
+      [61,2,`SÃ¢u mÃ¡y tÃ­nh (Worm) khÃ¡c vá»›i Virus mÃ¡y tÃ­nh á»Ÿ Ä‘iá»ƒm cÄƒn báº£n nÃ o?`,[`Worm lÃ  chÆ°Æ¡ng trÃ¬nh Ä‘á»™c láº­p, tá»± nhÃ¢n báº£n vÃ  lÃ¢y lan qua máº¡ng mÃ  khÃ´ng cáº§n gáº¯n vÃ o tá»‡p khÃ¡c.`,`Worm khÃ´ng gÃ¢y háº¡i cho mÃ¡y tÃ­nh.`,`Worm chá»‰ lÃ¢y qua Ä‘Ä©a CD.`,`Worm do cÃ¡c cÃ´ng ty báº£o máº­t táº¡o ra.`],0,`KhÃ¡c vá»›i Virus cáº§n gáº¯n vÃ o tá»‡p váº­t chá»§, Worm lÃ  chÆ°Æ¡ng trÃ¬nh hoÃ n chá»‰nh Ä‘á»™c láº­p vÃ  tá»± khai thÃ¡c lá»— há»•ng Ä‘á»ƒ lÃ¢y lan qua máº¡ng.`],
+      [62,2,`HÃ nh vi máº¡o danh thÃ´ng tin qua máº¡ng (Phishing) thÆ°á»ng thá»±c hiá»‡n báº±ng cÃ¡ch nÃ o?`,[`Gá»­i email hoáº·c liÃªn káº¿t giáº£ máº¡o Ä‘á»‹a chá»‰ uy tÃ­n Ä‘á»ƒ dá»¥ ngÆ°á»i dÃ¹ng nháº­p thÃ´ng tin tÃ i khoáº£n.`,`Gá»­i thÆ° bÆ°u Ä‘iá»‡n.`,`Gá»i Ä‘iá»‡n cá»‘ Ä‘á»‹nh.`,`In áº¥n tÃ i liá»‡u.`],0,`Phishing dÃ¹ng tin nháº¯n/email/trang web giáº£ máº¡o ngÃ¢n hÃ ng hoáº·c tá»• chá»©c uy tÃ­n Ä‘á»ƒ Ä‘Ã¡nh lá»«a náº¡n nhÃ¢n khai bÃ¡o máº­t kháº©u, mÃ£ OTP.`],
+      [63,2,`Khi gáº·p thÃ´ng tin khÃ´ng phÃ¹ há»£p hoáº·c bá»‹ tÃ¡c Ä‘á»™ng tiÃªu cá»±c trÃªn máº¡ng, há»c sinh NÃŠN lÃ m gÃ¬?`,[`Im láº·ng khÃ´ng xá»­ lÃ½.`,`LÆ°u láº¡i báº±ng chá»©ng vÃ  bÃ¡o cho cha máº¹, tháº§y cÃ´ hoáº·c ngÆ°á»i tin cáº­y Ä‘á»ƒ Ä‘Æ°á»£c há»— trá»£.`,`Tham gia tranh cÃ£i.`,`ÄÄƒng táº£i láº¡i.`],1,`Chá»¥p mÃ n hÃ¬nh lÆ°u báº±ng chá»©ng vÃ  bÃ¡o ngay cho cha máº¹, tháº§y cÃ´ hoáº·c ngÆ°á»i lá»›n Ä‘Ã¡ng tin cáº­y lÃ  cÃ¡ch xá»­ lÃ½ an toÃ n nháº¥t.`],
+      [64,2,`Biá»‡n phÃ¡p nÃ o sau Ä‘Ã¢y giÃºp tá»± báº£o vá»‡ dá»¯ liá»‡u cÃ¡ nhÃ¢n an toÃ n trÃªn máº¡ng?`,[`Sá»­ dá»¥ng máº­t kháº©u máº¡nh, báº­t xÃ¡c thá»±c hai bÆ°á»›c vÃ  khÃ´ng chia sáº» máº­t kháº©u cho ngÆ°á»i khÃ¡c.`,`Äáº·t máº­t kháº©u dá»… Ä‘oÃ¡n cho tiá»‡n nhá»›.`,`CÃ´ng khai thÃ´ng tin cÃ¡ nhÃ¢n trÃªn máº¡ng xÃ£ há»™i.`,`Báº¥m vÃ o táº¥t cáº£ cÃ¡c liÃªn káº¿t láº¡.`],0,`Máº­t kháº©u máº¡nh káº¿t há»£p xÃ¡c thá»±c 2 bÆ°á»›c (2FA) vÃ  giá»¯ kÃ­n thÃ´ng tin Ä‘Äƒng nháº­p lÃ  lÃ¡ cháº¯n cÆ¡ báº£n báº£o vá»‡ tÃ i khoáº£n.`],
+      [65,2,`Táº¡i sao KHÃ”NG nÃªn truy cáº­p tÃ i khoáº£n cÃ¡ nhÃ¢n quan trá»ng khi Ä‘ang káº¿t ná»‘i máº¡ng Wifi cÃ´ng cá»™ng khÃ´ng cÃ³ máº­t kháº©u?`,[`VÃ¬ dá»¯ liá»‡u truyá»n qua Wifi chÆ°a mÃ£ hÃ³a cÃ³ thá»ƒ bá»‹ theo dÃµi.`,`VÃ¬ máº¡ng Wifi cÃ´ng cá»™ng sáº½ lÃ m há»ng Ä‘iá»‡n thoáº¡i.`,`VÃ¬ á»©ng dá»¥ng sáº½ khÃ³a tÃ i khoáº£n ngay láº­p tá»©c.`,`VÃ¬ Wifi cÃ´ng cá»™ng cÃ³ tá»‘c Ä‘á»™ quÃ¡ nhanh.`],0,`Wifi cÃ´ng cá»™ng má»Ÿ khÃ´ng mÃ£ hÃ³a Ä‘Æ°á»ng truyá»n táº¡o Ä‘iá»u kiá»‡n cho káº» xáº¥u nghe lÃ©n vÃ  Ä‘Ã¡nh cáº¯p gÃ³i tin dá»¯ liá»‡u.`],
+      [66,2,`Tin sai sá»± tháº­t trÃªn máº¡ng xÃ£ há»™i cÃ³ thá»ƒ gÃ¢y ra tÃ¡c háº¡i gÃ¬?`,[`GÃ¢y hoang mang dÆ° luáº­n, lÃ m lá»‡ch láº¡c nháº­n thá»©c vÃ  vi pháº¡m quy Ä‘á»‹nh phÃ¡p luáº­t.`,`GiÃºp ngÆ°á»i Ä‘á»c nÃ¢ng cao hiá»ƒu biáº¿t.`,`TÄƒng cÆ°á»ng tÃ¬nh Ä‘oÃ n káº¿t.`,`HoÃ n toÃ n vÃ´ háº¡i.`],0,`Tin giáº£ gÃ¢y tá»•n háº¡i uy tÃ­n cÃ¡ nhÃ¢n/tá»• chá»©c, gÃ¢y hoang mang xÃ£ há»™i vÃ  cÃ³ thá»ƒ bá»‹ xá»­ pháº¡t theo Nghá»‹ Ä‘á»‹nh 15/2020/NÄ-CP.`],
+      [67,2,`Khi nháº­n Ä‘Æ°á»£c tin nháº¯n há»i mÆ°á»£n tiá»n tá»« tÃ i khoáº£n ngÆ°á»i quen qua máº¡ng xÃ£ há»™i, thao tÃ¡c an toÃ n nháº¥t lÃ :`,[`Chuyá»ƒn tiá»n ngay láº­p tá»©c vÃ¬ lÃ  ngÆ°á»i quen.`,`Gá»i Ä‘iá»‡n thoáº¡i trá»±c tiáº¿p hoáº·c gáº·p máº·t xÃ¡c minh láº¡i thÃ´ng tin trÆ°á»›c khi thá»±c hiá»‡n giao dá»‹ch.`,`Chuyá»ƒn má»™t pháº§n sá»‘ tiá»n.`,`Gá»­i mÃ£ xÃ¡c thá»±c cho ngÆ°á»i Ä‘Ã³.`],1,`TÃ i khoáº£n ngÆ°á»i quen cÃ³ thá»ƒ Ä‘Ã£ bá»‹ chiáº¿m Ä‘oáº¡t (hack), cáº§n gá»i Ä‘iá»‡n thoáº¡i xÃ¡c minh trá»±c tiáº¿p trÆ°á»›c khi chuyá»ƒn tiá»n.`],
+      [68,2,`Pháº§n má»m báº£o vá»‡ mÃ¡y tÃ­nh (nhÆ° pháº§n má»m diá»‡t virus) cÃ³ chá»©c nÄƒng chÃ­nh lÃ  gÃ¬?`,[`PhÃ¡t hiá»‡n, ngÄƒn cháº·n vÃ  loáº¡i bá» cÃ¡c chÆ°Æ¡ng trÃ¬nh gÃ¢y háº¡i khá»i há»‡ thá»‘ng.`,`TÄƒng dung lÆ°á»£ng á»• cá»©ng.`,`Sá»­a lá»—i bÃ n phÃ­m.`,`Dá»‹ch ngÃ´n ngá»¯ tá»± Ä‘á»™ng.`],0,`Pháº§n má»m diá»‡t virus quÃ©t, cáº£nh bÃ¡o, cÃ´ láº­p vÃ  tiÃªu diá»‡t mÃ£ Ä‘á»™c báº£o vá»‡ há»‡ thá»‘ng.`],
+      [69,2,`Dá»‹ch vá»¥ Google Translate há»— trá»£ nháº­p dá»¯ liá»‡u Ä‘áº§u vÃ o báº±ng nhá»¯ng hÃ¬nh thá»©c nÃ o?`,[`Chá»‰ nháº­p vÄƒn báº£n bÃ n phÃ­m.`,`Nháº­p trá»±c tiáº¿p vÄƒn báº£n, báº±ng giá»ng nÃ³i vÃ  táº£i tá»‡p tÃ i liá»‡u (Docx, Xlsx, Pdf).`,`Chá»‰ táº£i tá»‡p áº£nh.`,`Chá»‰ phÃ¡t Ã¢m qua loa.`],1,`Google Translate há»— trá»£ Ä‘a phÆ°Æ¡ng thá»©c Ä‘áº§u vÃ o: gÃµ vÄƒn báº£n, nháº­n dáº¡ng giá»ng nÃ³i, táº£i lÃªn tÃ i liá»‡u vÃ  dá»‹ch qua hÃ¬nh áº£nh.`],
+      [70,2,`KhÃ¡i niá»‡m Kho há»c liá»‡u má»Ÿ (OER - Open Educational Resources) Ä‘Æ°á»£c Ä‘Æ°a ra rá»™ng rÃ£i láº§n Ä‘áº§u vÃ o nÄƒm 2002 bá»Ÿi tá»• chá»©c/há»c viá»‡n nÃ o?`,[`Há»c viá»‡n CÃ´ng nghá»‡ Massachusetts (MIT)`,`Táº­p Ä‘oÃ n Microsoft`,`Táº­p Ä‘oÃ n Google`,`NgÃ¢n hÃ ng Tháº¿ giá»›i`],0,`NÄƒm 2002, MIT tiÃªn phong cÃ´ng bá»‘ dá»± Ã¡n OpenCourseWare (OCW) vÃ  UNESCO chÃ­nh thá»©c Ä‘á»‹nh danh khÃ¡i niá»‡m OER.`],
+      [71,2,`Äá»‹a chá»‰ trang web kho há»c liá»‡u sá»‘ má»Ÿ cá»§a Bá»™ GiÃ¡o dá»¥c vÃ  ÄÃ o táº¡o Viá»‡t Nam lÃ :`,[`igiaoduc.vn`,`google.com`,`facebook.com`,`wikipedia.org`],0,`Há»‡ tri thá»©c Viá»‡t sá»‘ hÃ³a vÃ  Bá»™ GD&ÄT váº­n hÃ nh kho há»c liá»‡u má»Ÿ táº¡i Ä‘á»‹a chá»‰ igiaoduc.vn.`],
+      [72,2,`Lá»£i Ã­ch lá»›n nháº¥t cá»§a kho há»c liá»‡u má»Ÿ Ä‘á»‘i vá»›i há»c sinh lÃ  gÃ¬?`,[`Cung cáº¥p miá»…n phÃ­ cÃ¡c bÃ i giáº£ng, sÃ¡ch giÃ¡o khoa, há»c liá»‡u Ä‘iá»‡n tá»­ cháº¥t lÆ°á»£ng Ä‘á»ƒ tá»± há»c má»i lÃºc má»i nÆ¡i.`,`Cung cáº¥p pháº§n má»m chÆ¡i game trá»±c tuyáº¿n.`,`GiÃºp há»c sinh khÃ´ng cáº§n Ä‘áº¿n trÆ°á»ng.`,`Tá»± Ä‘á»™ng lÃ m bÃ i táº­p há»™ há»c sinh.`],0,`Kho há»c liá»‡u má»Ÿ giÃºp há»c sinh tiáº¿p cáº­n nguá»“n bÃ i giáº£ng, sÃ¡ch vÃ  video há»c táº­p chuáº©n hÃ³a hoÃ n toÃ n miá»…n phÃ­.`],
+      [73,2,`Khi khai thÃ¡c tÃ i liá»‡u trÃªn cÃ¡c trang há»c liá»‡u má»Ÿ hay dá»‹ch tá»± Ä‘á»™ng, ngÆ°á»i há»c cáº§n chÃº Ã½ Ä‘iá»u gÃ¬?`,[`Kiá»ƒm tra, Ä‘á»‘i chiáº¿u thÃ´ng tin vÃ¬ báº£n dá»‹ch mÃ¡y cÃ³ thá»ƒ chÆ°a trau chuá»‘t hoáº·c cÃ³ sai lá»‡ch.`,`Tin tÆ°á»Ÿng 100% khÃ´ng cáº§n suy nghÄ©.`,`KhÃ´ng Ä‘Æ°á»£c phÃ©p trÃ­ch dáº«n.`,`Chá»‰ Ä‘Æ°á»£c xem khÃ´ng Ä‘Æ°á»£c táº£i.`],0,`Dá»‹ch mÃ¡y cÃ³ thá»ƒ hiá»ƒu sai ngá»¯ cáº£nh chuyÃªn ngÃ nh, do Ä‘Ã³ ngÆ°á»i há»c cáº§n kiá»ƒm chá»©ng vÃ  biÃªn táº­p láº¡i.`],
+      [74,2,`TÃ­nh nÄƒng dá»‹ch tá»« tá»‡p tÃ i liá»‡u cá»§a Google Translate cho phÃ©p dá»‹ch cÃ¡c Ä‘á»‹nh dáº¡ng tá»‡p nÃ o?`,[`.docx, .xlsx, .pptx, .pdf`,`Chá»‰ tá»‡p .txt`,`Chá»‰ tá»‡p .mp3`,`Chá»‰ tá»‡p .exe`],0,`Google Translate há»— trá»£ dá»‹ch trá»±c tiáº¿p cÃ¡c Ä‘á»‹nh dáº¡ng vÄƒn phÃ²ng phá»• biáº¿n: .docx, .xlsx, .pptx vÃ  .pdf.`],
+      [75,2,`Trang web kho há»c liá»‡u má»Ÿ igiaoduc.vn tá»• chá»©c cÃ¢y thÆ° má»¥c bÃ i giáº£ng theo phÃ¢n loáº¡i nÃ o?`,[`Theo cáº¥p há»c (Máº§m non, Tiá»ƒu há»c, THCS, THPT) vÃ  theo tá»«ng mÃ´n há»c.`,`Theo thá»© tá»± báº£ng chá»¯ cÃ¡i tÃªn giÃ¡o viÃªn.`,`Theo giÃ¡ tiá»n tÃ i liá»‡u.`,`Theo dung lÆ°á»£ng tá»‡p.`],0,`ThÆ° má»¥c trÃªn igiaoduc.vn Ä‘Æ°á»£c phÃ¢n táº§ng khoa há»c theo cáº¥p há»c vÃ  mÃ´n há»c giÃºp tÃ¬m kiáº¿m nhanh chÃ³ng.`],
 
-  // PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (50 CÂU)
-  {
-    type: "TF",
-    q: "Xét các phát biểu về khái niệm Khái niệm Thông tin và Dữ liệu trong Tin học:",
-    items: [
-      { text: "Thông tin là tất cả những gì mang lại hiểu biết cho con người.", correct: true, explain: "Theo định nghĩa thông tin cơ bản." },
-      { text: "Dữ liệu là thông tin đã được đưa vào máy tính để xử lý.", correct: true, explain: "Dữ liệu là dạng biểu diễn thông tin trong máy tính." },
-      { text: "Từ một tập dữ liệu duy nhất, con người chỉ rút ra được đúng 1 thông tin duy nhất.", correct: false, explain: "Một tập dữ liệu có thể rút ra nhiều thông tin khác nhau." },
-      { text: "Dữ liệu có tính độc lập tương đối với thông tin.", correct: true, explain: "Dữ liệu có thể thể hiện dưới nhiều dạng như văn bản, số, ảnh." }
-    ]
-  },
-  {
-    type: "TF",
-    q: "Khi nghiên cứu về các đơn vị đo lượng dữ liệu trong máy tính:",
-    items: [
-      { text: "Bit là đơn vị nhỏ nhất lưu trữ trạng thái 0 hoặc 1.", correct: true, explain: "Bit là đơn vị lưu trữ cơ bản nhất." },
-      { text: "Một Byte bằng 10 bit.", correct: false, explain: "1 Byte = 8 bits." },
-      { text: "Các đơn vị liền kề như KB, MB, GB liên tiếp hơn kém nhau 1024 lần.", correct: true, explain: "1 KB = 1024 Bytes = 2^10 Bytes." },
-      { text: "1 Terabyte (TB) bằng 1024 Gigabyte (GB).", correct: true, explain: "1 TB = 1024 GB." }
-    ]
-  },
-  {
-    type: "TF",
-    q: "Cho các phát biểu về Thiết bị thông minh và mạng IoT:",
-    items: [
-      { text: "Thiết bị thông minh có thể hoạt động tự chủ và trao đổi dữ liệu qua mạng.", correct: true, explain: "Đặc tính cơ bản của smart devices." },
-      { text: "Máy tính bỏ túi FX-570VN là một thiết bị thông minh điển hình.", correct: false, explain: "Máy tính bỏ túi không có khả năng kết nối mạng tự chủ." },
-      { text: "IoT là mạng kết nối các thiết bị thông minh để thu thập dữ liệu tự động.", correct: true, explain: "Định nghĩa chính xác về IoT." },
-      { text: "Các thiết bị thông minh chính là hệ thống xử lý thông tin thu nhỏ.", correct: true, explain: "Mỗi thiết bị thông minh đều tích hợp vi xử lý và cảm biến." }
-    ]
-  },
-  {
-    type: "TF",
-    q: "Khi phân biệt giữa mạng LAN và mạng Internet:",
-    items: [
-      { text: "Mạng LAN là mạng cục bộ phạm vi địa lý nhỏ.", correct: true, explain: "LAN kết nối nội bộ cơ quan, trường học." },
-      { text: "Mạng Internet là mạng toàn cầu kết nối các mạng LAN và WAN.", correct: true, explain: "Internet là mạng toàn cầu." },
-      { text: "Mạng LAN do một cá nhân hay tổ chức cụ thể làm chủ sở hữu.", correct: true, explain: "Mạng LAN có chủ sở hữu rõ ràng." },
-      { text: "Mạng Internet thuộc sở hữu riêng của một Tập đoàn công nghệ.", correct: false, explain: "Internet không thuộc sở hữu của riêng cá nhân hay tập đoàn nào." }
-    ]
-  },
-  {
-    type: "TF",
-    q: "Xét các câu lệnh và quy tắc trong lập trình Python:",
-    items: [
-      { text: "Hàm input() luôn trả về dữ liệu kiểu xâu ký tự (str).", correct: true, explain: "Để chuyển sang số cần dùng int() hoặc float()." },
-      { text: "Lệnh int('12.5') chạy bình thường không báo lỗi.", correct: false, explain: "Báo lỗi ValueError do chứa dấu chấm thập phân." },
-      { text: "Hàm range(5) sinh ra dãy số gồm 0, 1, 2, 3, 4.", correct: true, explain: "range(stop) chạy từ 0 đến stop-1." },
-      { text: "Python phân biệt chữ hoa và chữ thường trong tên biến.", correct: true, explain: "Ví dụ: Biến 'a' và 'A' là hai biến khác nhau." }
-    ]
-  }
-];
+      // CHá»¦ Äá»€ 3 (76 - 90)
+      [76,3,`HÃ nh vi nÃ o dÆ°á»›i Ä‘Ã¢y thá»ƒ hiá»‡n á»©ng xá»­ vÄƒn hÃ³a khi giao tiáº¿p trÃªn máº¡ng xÃ£ há»™i?`,[`TÃ´n trá»ng ngÆ°á»i khÃ¡c, sá»­ dá»¥ng ngÃ´n ngá»¯ lá»‹ch sá»±, khÃ´ng chia sáº» thÃ´ng tin sai.`,`Sá»­ dá»¥ng tÃ i khoáº£n áº©n danh Ä‘á»ƒ chá»‰ trÃ­ch ngÆ°á»i khÃ¡c.`,`Tá»± Ã½ Ä‘Äƒng áº£nh cÃ¡ nhÃ¢n cá»§a báº¡n bÃ¨ khi chÆ°a Ä‘Æ°á»£c phÃ©p.`,`Chia sáº» thÃ´ng tin khÃ´ng Ä‘Ãºng.`],0,`á»¨ng xá»­ vÄƒn minh trÃªn khÃ´ng gian máº¡ng Ä‘Ã²i há»i tÃ´n trá»ng quyá»n riÃªng tÆ°, dÃ¹ng ngÃ´n ngá»¯ lá»‹ch sá»± vÃ  kiá»ƒm chá»©ng thÃ´ng tin.`],
+      [77,3,`Khi phÃ¡t hiá»‡n má»™t thÃ´ng tin chÆ°a Ä‘Æ°á»£c kiá»ƒm chá»©ng trÃªn máº¡ng xÃ£ há»™i, cÃ¡ch á»©ng xá»­ Ä‘Ãºng Ä‘áº¯n lÃ :`,[`KhÃ´ng chia sáº» ngay; tÃ¬m kiáº¿m thÃ´ng tin tá»« cÃ¡c nguá»“n chÃ­nh thá»‘ng Ä‘á»ƒ xÃ¡c minh.`,`Chia sáº» ngay cho báº¡n bÃ¨.`,`Chá»‰nh sá»­a thÃ´ng tin cho ly ká»³ rá»“i Ä‘Äƒng láº¡i.`,`KÃªu gá»i pháº£n Ä‘á»‘i ngay.`],0,`Cáº§n giá»¯ bÃ¬nh tÄ©nh, khÃ´ng lan truyá»n tin Ä‘á»“n vÃ  kiá»ƒm chá»©ng qua cÆ¡ quan bÃ¡o chÃ­ hoáº·c cá»•ng thÃ´ng tin chÃ­nh thá»‘ng.`],
+      [78,3,`VÄƒn báº£n quy pháº¡m phÃ¡p luáº­t nÃ o quy Ä‘á»‹nh vá» viá»‡c báº£o vá»‡ an toÃ n thÃ´ng tin máº¡ng trÃªn khÃ´ng gian máº¡ng táº¡i Viá»‡t Nam?`,[`Luáº­t An ninh máº¡ng (2018)`,`Luáº­t GiÃ¡o dá»¥c`,`Luáº­t Äáº¥t Ä‘ai`,`Luáº­t Du lá»‹ch`],0,`Luáº­t An ninh máº¡ng nÄƒm 2018 (cÃ³ hiá»‡u lá»±c tá»« 01/01/2019) quy Ä‘á»‹nh cÃ¡c hÃ nh vi bá»‹ nghiÃªm cáº¥m vÃ  báº£o vá»‡ an ninh khÃ´ng gian máº¡ng.`],
+      [79,3,`Theo Nghá»‹ Ä‘á»‹nh 15/2020/NÄ-CP (Äiá»u 101), hÃ nh vi chia sáº» thÃ´ng tin khÃ´ng Ä‘Ãºng sá»± tháº­t trÃªn máº¡ng xÃ£ há»™i sáº½ bá»‹:`,[`Xá»­ lÃ½ theo quy Ä‘á»‹nh phÃ¡p luáº­t vÃ  buá»™c gá»¡ bá» thÃ´ng tin sai sá»± tháº­t.`,`Khen thÆ°á»Ÿng.`,`Bá» qua khÃ´ng xá»­ lÃ½.`,`Cáº¥p chá»©ng nháº­n.`],0,`Äiá»u 101 Nghá»‹ Ä‘á»‹nh 15/2020/NÄ-CP quy Ä‘á»‹nh pháº¡t tiá»n hÃ nh vi cung cáº¥p, chia sáº» thÃ´ng tin giáº£ máº¡o, sai sá»± tháº­t vÃ  buá»™c gá»¡ bá».`],
+      [80,3,`Quyá»n tÃ¡c giáº£ Ä‘á»‘i vá»›i má»™t tÃ¡c pháº©m sá»‘ bao gá»“m hai nhÃ³m quyá»n chÃ­nh lÃ :`,[`Quyá»n nhÃ¢n thÃ¢n vÃ  Quyá»n tÃ i sáº£n`,`Quyá»n mua vÃ  Quyá»n bÃ¡n`,`Quyá»n xem vÃ  Quyá»n xÃ³a`,`Quyá»n sá»­ dá»¥ng vÃ  Quyá»n bá» rÆ¡i`],0,`Theo Luáº­t Sá»Ÿ há»¯u trÃ­ tuá»‡, quyá»n tÃ¡c giáº£ gá»“m Quyá»n nhÃ¢n thÃ¢n (gáº¯n vá»›i danh dá»± tÃ¡c giáº£) vÃ  Quyá»n tÃ i sáº£n (khai thÃ¡c thÆ°Æ¡ng máº¡i).`],
+      [81,3,`Ná»™i dung nÃ o dÆ°á»›i Ä‘Ã¢y thuá»™c vá» Quyá»n nhÃ¢n thÃ¢n cá»§a tÃ¡c giáº£?`,[`Äáº·t tÃªn cho tÃ¡c pháº©m, Ä‘á»©ng tÃªn tháº­t hoáº·c bÃºt danh, báº£o vá»‡ sá»± toÃ n váº¹n tÃ¡c pháº©m.`,`Cho thuÃª báº£n sao pháº§n má»m.`,`BÃ¡n báº£n quyá»n tÃ¡c pháº©m.`,`Thu tiá»n báº£n quyá»n phÃ¡t sÃ³ng.`],0,`Quyá»n nhÃ¢n thÃ¢n gá»“m: Ä‘áº·t tÃªn tÃ¡c pháº©m, Ä‘á»©ng tÃªn tháº­t/bÃºt danh, cÃ´ng bá»‘ tÃ¡c pháº©m vÃ  báº£o vá»‡ sá»± toÃ n váº¹n tÃ¡c pháº©m.`],
+      [82,3,`Ná»™i dung nÃ o dÆ°á»›i Ä‘Ã¢y thuá»™c vá» Quyá»n tÃ i sáº£n cá»§a chá»§ sá»Ÿ há»¯u tÃ¡c pháº©m?`,[`LÃ m tÃ¡c pháº©m phÃ³ng tÃ¡c, sao chÃ©p, phÃ¢n phá»‘i, truyá»n Ä‘áº¡t tÃ¡c pháº©m Ä‘áº¿n cÃ´ng chÃºng.`,`Äá»©ng tÃªn tÃ¡c giáº£.`,`Äáº·t tÃªn cho tÃ¡c pháº©m.`,`Báº£o vá»‡ sá»± toÃ n váº¹n cá»§a tÃ¡c pháº©m.`],0,`Quyá»n tÃ i sáº£n liÃªn quan Ä‘áº¿n viá»‡c khai thÃ¡c giÃ¡ trá»‹ kinh táº¿: lÃ m tÃ¡c pháº©m phÃ¡i sinh/phÃ³ng tÃ¡c, sao chÃ©p, phÃ¢n phá»‘i, cho thuÃª.`],
+      [83,3,`HÃ nh vi nÃ o dÆ°á»›i Ä‘Ã¢y lÃ  vi pháº¡m báº£n quyá»n sáº£n pháº©m sá»‘?`,[`Sao chÃ©p pháº§n má»m cÃ³ báº£n quyá»n thÆ°Æ¡ng máº¡i Ä‘á»ƒ phÃ¢n phá»‘i trÃ¡i phÃ©p.`,`Tá»± viáº¿t pháº§n má»m vÃ  chia sáº» miá»…n phÃ­.`,`TrÃ­ch dáº«n má»™t Ä‘oáº¡n ngáº¯n vÄƒn báº£n cÃ³ ghi rÃµ nguá»“n gá»‘c.`,`Mua báº£n quyá»n bÃ i hÃ¡t Ä‘á»ƒ sá»­ dá»¥ng há»£p phÃ¡p.`],0,`Sao chÃ©p vÃ  phÃ¡t tÃ¡n pháº§n má»m thÆ°Æ¡ng máº¡i trÃ¡i phÃ©p xÃ¢m pháº¡m nghiÃªm trá»ng quyá»n tÃ i sáº£n cá»§a chá»§ sá»Ÿ há»¯u.`],
+      [84,3,`Sá»­ dá»¥ng bÃ i viáº¿t cá»§a ngÆ°á»i khÃ¡c Ä‘Äƒng trÃªn máº¡ng rá»“i nháº­n lÃ  cá»§a mÃ¬nh vi pháº¡m quyá»n nÃ o?`,[`Vi pháº¡m Quyá»n nhÃ¢n thÃ¢n (quyá»n Ä‘á»©ng tÃªn tÃ¡c giáº£) vÃ  vi pháº¡m báº£n quyá»n.`,`KhÃ´ng vi pháº¡m gÃ¬.`,`Chá»‰ vi pháº¡m quy Ä‘á»‹nh lá»›p há»c.`,`Vi pháº¡m quyá»n tÃ i sáº£n.`],0,`Chiáº¿m Ä‘oáº¡t tÆ° cÃ¡ch tÃ¡c giáº£ (Ä‘áº¡o vÄƒn) lÃ  hÃ nh vi xÃ¢m pháº¡m trá»±c tiáº¿p quyá»n nhÃ¢n thÃ¢n trong quyá»n tÃ¡c giáº£.`],
+      [85,3,`Luáº­t CÃ´ng nghá»‡ thÃ´ng tin Ä‘Æ°á»£c Quá»‘c há»™i Viá»‡t Nam ban hÃ nh vÃ o nÄƒm nÃ o?`,[`2006`,`2010`,`2018`,`2020`],0,`Luáº­t CÃ´ng nghá»‡ thÃ´ng tin sá»‘ 67/2006/QH11 Ä‘Æ°á»£c Quá»‘c há»™i khÃ³a XI ban hÃ nh nÄƒm 2006.`],
+      [86,3,`Bá»™ Quy táº¯c á»©ng xá»­ trÃªn máº¡ng xÃ£ há»™i ban hÃ nh theo Quyáº¿t Ä‘á»‹nh 874/QÄ-BTTTT Ã¡p dá»¥ng cho:`,[`Táº¥t cáº£ tá»• chá»©c, cÃ¡ nhÃ¢n sá»­ dá»¥ng máº¡ng xÃ£ há»™i táº¡i Viá»‡t Nam.`,`Chá»‰ dÃ nh cho há»c sinh THPT.`,`Chá»‰ dÃ nh cho cÃ´ng ty nÆ°á»›c ngoÃ i.`,`Chá»‰ dÃ nh cho ngÆ°á»i ná»•i tiáº¿ng.`],0,`Bá»™ quy táº¯c Ã¡p dá»¥ng rá»™ng rÃ£i cho cÆ¡ quan nhÃ  nÆ°á»›c, cÃ¡n bá»™, tá»• chá»©c, cÃ¡ nhÃ¢n vÃ  nhÃ  cung cáº¥p dá»‹ch vá»¥ máº¡ng xÃ£ há»™i táº¡i Viá»‡t Nam.`],
+      [87,3,`Can thiá»‡p pháº§n má»m nháº±m vÃ´ hiá»‡u hÃ³a cÆ¡ cháº¿ kiá»ƒm tra báº£n quyá»n lÃ  hÃ nh vi:`,[`Vi pháº¡m quy Ä‘á»‹nh phÃ¡p luáº­t vá» sá»Ÿ há»¯u trÃ­ tuá»‡.`,`TÄƒng tÃ­nh nÄƒng báº£o máº­t.`,`Sá»­a lá»—i chÆ°Æ¡ng trÃ¬nh.`,`Sá»­a lá»—i chÃ­nh táº£.`],0,`Báº» khÃ³a (crack) nháº±m vÆ°á»£t qua biá»‡n phÃ¡p cÃ´ng nghá»‡ báº£o vá»‡ báº£n quyá»n lÃ  hÃ nh vi vi pháº¡m phÃ¡p luáº­t sá»Ÿ há»¯u trÃ­ tuá»‡.`],
+      [88,3,`KhÃ¡i niá»‡m 'TÃ¡c pháº©m phÃ³ng tÃ¡c' trong Luáº­t Sá»Ÿ há»¯u trÃ­ tuá»‡ nghÄ©a lÃ  gÃ¬?`,[`TÃ¡c pháº©m Ä‘Æ°á»£c dá»‹ch tá»« ngÃ´n ngá»¯ khÃ¡c, hoáº·c chuyá»ƒn thá»ƒ, cáº£i biÃªn tá»« tÃ¡c pháº©m gá»‘c.`,`TÃ¡c pháº©m sao chÃ©p nguyÃªn vÄƒn.`,`TÃ¡c pháº©m bá»‹ há»§y bá».`,`TÃ¡c pháº©m chÆ°a hoÃ n thÃ nh.`],0,`TÃ¡c pháº©m phÃ¡i sinh/phÃ³ng tÃ¡c Ä‘Æ°á»£c sÃ¡ng táº¡o dá»±a trÃªn tÃ¡c pháº©m gá»‘c thÃ´ng qua dá»‹ch thuáº­t, chuyá»ƒn thá»ƒ, biÃªn soáº¡n hoáº·c cáº£i biÃªn.`],
+      [89,3,`Khi trÃ­ch dáº«n ná»™i dung tÃ i liá»‡u trÃªn máº¡ng vÃ o bÃ i lÃ m, há»c sinh NÃŠN lÃ m gÃ¬?`,[`Äáº·t trÃ­ch dáº«n trong ngoáº·c kÃ©p vÃ  ghi rÃµ tÃªn tÃ¡c giáº£, nguá»“n trÃ­ch dáº«n.`,`Sao chÃ©p nguyÃªn vÄƒn vÃ  xÃ³a tÃªn tÃ¡c giáº£.`,`Thay Ä‘á»•i má»™t vÃ i tá»« rá»“i nháº­n lÃ  cá»§a mÃ¬nh.`,`KhÃ´ng cáº§n ghi nguá»“n.`],0,`TrÃ­ch dáº«n trung thá»±c trong ngoáº·c kÃ©p kÃ¨m tÃªn tÃ¡c giáº£ vÃ  nguá»“n lÃ  tuÃ¢n thá»§ Ä‘áº¡o Ä‘á»©c há»c thuáº­t vÃ  luáº­t báº£n quyá»n.`],
+      [90,3,`KÃ½ hiá»‡u quá»‘c táº¿ Ä‘Æ°á»£c sá»­ dá»¥ng Ä‘á»ƒ chá»©ng nháº­n sáº£n pháº©m Ä‘Ã£ Ä‘Æ°á»£c báº£o há»™ quyá»n tÃ¡c giáº£ lÃ :`,[`Â®`,`Â©`,`â„¢`,`@`],1,`KÃ½ hiá»‡u Â© (Copyright) dÃ¹ng Ä‘á»ƒ thÃ´ng bÃ¡o quyá»n tÃ¡c giáº£; Â® lÃ  nhÃ£n hiá»‡u Ä‘Ã£ Ä‘Äƒng kÃ½ vÃ  â„¢ lÃ  nhÃ£n hiá»‡u thÆ°Æ¡ng máº¡i.`],
 
-let questions = [];
-let currentIndex = 0;
-let userAnswers = [];
-let isSubmitted = false;
-let timerInterval = null;
-let timeLeft = 45 * 60;
-let currentFilter = 'ALL';
+      // CHá»¦ Äá»€ 5 (91 - 150)
+      [91,5,`NgÃ´n ngá»¯ láº­p trÃ¬nh báº­c cao lÃ  ngÃ´n ngá»¯:`,[`CÃ³ cÃ¡c cÃ¢u lá»‡nh Ä‘Æ°á»£c viáº¿t gáº§n vá»›i ngÃ´n ngá»¯ tá»± nhiÃªn, giÃºp con ngÆ°á»i dá»… Ä‘á»c vÃ  dá»… hiá»ƒu.`,`MÃ¡y tÃ­nh cÃ³ thá»ƒ trá»±c tiáº¿p thá»±c thi mÃ  khÃ´ng cáº§n chÆ°Æ¡ng trÃ¬nh dá»‹ch.`,`Chá»‰ gá»“m cÃ¡c dÃ£y sá»‘ nhá»‹ phÃ¢n 0 vÃ  1.`,`Chá»‰ cháº¡y Ä‘Æ°á»£c trÃªn duy nháº¥t má»™t loáº¡i mÃ¡y tÃ­nh.`],0,`NgÃ´n ngá»¯ báº­c cao (nhÆ° Python, C++, Java) gáº§n vá»›i ngÃ´n ngá»¯ tá»± nhiÃªn vÃ  kÃ½ hiá»‡u toÃ¡n há»c, Ä‘á»™c láº­p vá»›i pháº§n cá»©ng mÃ¡y tÃ­nh.`],
+      [92,5,`NgÆ°á»i sÃ¡ng táº¡o ra ngÃ´n ngá»¯ láº­p trÃ¬nh Python lÃ  ai?`,[`Guido van Rossum (ngÆ°á»i HÃ  Lan, cÃ´ng bá»‘ nÄƒm 1991)`,`Dennis Ritchie`,`James Gosling`,`Tim Berners-Lee`],0,`Guido van Rossum thiáº¿t káº¿ vÃ  cÃ´ng bá»‘ ngÃ´n ngá»¯ láº­p trÃ¬nh Python láº§n Ä‘áº§u vÃ o nÄƒm 1991.`],
+      [93,5,`MÃ´i trÆ°á»ng láº­p trÃ¬nh Python IDLE há»— trá»£ máº¥y cháº¿ Ä‘á»™ lÃ m viá»‡c chÃ­nh?`,[`1 cháº¿ Ä‘á»™`,`2 cháº¿ Ä‘á»™ (gÃµ lá»‡nh trá»±c tiáº¿p vÃ  soáº¡n tháº£o chÆ°Æ¡ng trÃ¬nh)`,`3 cháº¿ Ä‘á»™`,`4 cháº¿ Ä‘á»™`],1,`IDLE cung cáº¥p 2 cháº¿ Ä‘á»™: Interactive mode (Shell - gÃµ lá»‡nh trá»±c tiáº¿p) vÃ  Script mode (soáº¡n tháº£o tá»‡p .py nhiá»u dÃ²ng).`],
+      [94,5,`Trong cá»­a sá»• gÃµ lá»‡nh trá»±c tiáº¿p cá»§a Python, kÃ½ hiá»‡u nÃ o lÃ  dáº¥u nháº¯c há»‡ thá»‘ng?`,[`>>>`,`C:\\>`,`==>`,`###`],0,`Dáº¥u nháº¯c ba dáº¥u lá»›n hÆ¡n (>>>) bÃ¡o hiá»‡u Python Shell Ä‘Ã£ sáºµn sÃ ng nháº­n cÃ¢u lá»‡nh tiáº¿p theo.`],
+      [95,5,`CÃ¡c tá»‡p mÃ£ nguá»“n chÆ°Æ¡ng trÃ¬nh Python Ä‘Æ°á»£c lÆ°u máº·c Ä‘á»‹nh vá»›i pháº§n má»Ÿ rá»™ng nÃ o?`,[`.txt`,`.py`,`.docx`,`.exe`],1,`Tá»‡p mÃ£ nguá»“n Python cÃ³ Ä‘uÃ´i má»Ÿ rá»™ng chuáº©n lÃ  .py.`],
+      [96,5,`Trong Python, cÃ¢u lá»‡nh nÃ o dÃ¹ng Ä‘á»ƒ xuáº¥t dá»¯ liá»‡u hoáº·c thÃ´ng bÃ¡o ra mÃ n hÃ¬nh?`,[`input()`,`print()`,`export()`,`write()`],1,`HÃ m print() dÃ¹ng Ä‘á»ƒ in giÃ¡ trá»‹ biá»ƒu thá»©c hoáº·c chuá»—i thÃ´ng bÃ¡o ra mÃ n hÃ¬nh chuáº©n.`],
+      [97,5,`KÃ½ tá»± nÃ o Ä‘Æ°á»£c dÃ¹ng Ä‘á»ƒ báº¯t Ä‘áº§u má»™t dÃ²ng chÃº thÃ­ch (ghi chÃº) trong Python?`,[`//`,`/*`,`#`,`--`],2,`Trong Python, má»i ná»™i dung sau kÃ½ tá»± # trÃªn cÃ¹ng má»™t dÃ²ng Ä‘Æ°á»£c trÃ¬nh thÃ´ng dá»‹ch bá» qua dÃ¹ng lÃ m chÃº thÃ­ch.`],
+      [98,5,`Trong cháº¿ Ä‘á»™ gÃµ lá»‡nh trá»±c tiáº¿p, gÃµ print(15 + 5 * 2) sáº½ cho káº¿t quáº£ lÃ :`,[`40`,`25`,`30`,`1552`],1,`PhÃ©p nhÃ¢n * cÃ³ Ä‘á»™ Æ°u tiÃªn cao hÆ¡n phÃ©p cá»™ng +: 5 * 2 = 10, sau Ä‘Ã³ 15 + 10 = 25.`],
+      [99,5,`Äá»ƒ thá»±c thi (cháº¡y) tá»‡p chÆ°Æ¡ng trÃ¬nh Python trong cá»­a sá»• soáº¡n tháº£o cá»§a IDLE, ta nháº¥n phÃ­m táº¯t nÃ o?`,[`F1`,`F5`,`F9`,`Enter`],1,`Trong trÃ¬nh soáº¡n tháº£o IDLE (Run -> Run Module), phÃ­m táº¯t thá»±c thi chÆ°Æ¡ng trÃ¬nh lÃ  F5.`],
+      [100,5,`CÃ¢u lá»‡nh print('Xin chao', 'Python') sáº½ in ra mÃ n hÃ¬nh dáº¡ng nÃ o?`,[`Xin chaoPython`,`Xin chao Python (cÃ³ dáº¥u cÃ¡ch giá»¯a hai tá»«)`,`Xin chao, Python`,`'Xin chao' 'Python'`],1,`Máº·c Ä‘á»‹nh hÃ m print() phÃ¢n cÃ¡ch cÃ¡c Ä‘á»‘i sá»‘ bá»Ÿi má»™t khoáº£ng tráº¯ng (sep=' ').`],
+      [101,5,`Æ¯u Ä‘iá»ƒm lá»›n nháº¥t cá»§a ngÃ´n ngá»¯ láº­p trÃ¬nh Python lÃ  gÃ¬?`,[`CÃº phÃ¡p Ä‘Æ¡n giáº£n, dá»… há»c, mÃ£ nguá»“n má»Ÿ vÃ  cÃ³ thÆ° viá»‡n phong phÃº.`,`Tá»‘c Ä‘á»™ cháº¡y nhanh nháº¥t trong táº¥t cáº£ cÃ¡c ngÃ´n ngá»¯.`,`KhÃ´ng bao giá» xáº£y ra lá»—i khi cháº¡y.`,`Chá»‰ dÃ¹ng Ä‘á»ƒ láº­p trÃ¬nh game.`],0,`Python ná»•i báº­t nhá» cÃº phÃ¡p tÆ°á»ng minh, dá»… tiáº¿p cáº­n, cá»™ng Ä‘á»“ng lá»›n vÃ  há»‡ sinh thÃ¡i thÆ° viá»‡n phong phÃº.`],
+      [102,5,`ChÆ°Æ¡ng trÃ¬nh dá»‹ch cÃ³ vai trÃ² gÃ¬ trong láº­p trÃ¬nh?`,[`Chuyá»ƒn Ä‘á»•i chÆ°Æ¡ng trÃ¬nh viáº¿t báº±ng ngÃ´n ngá»¯ báº­c cao sang ngÃ´n ngá»¯ mÃ¡y Ä‘á»ƒ mÃ¡y tÃ­nh thá»±c thi.`,`Sá»­a lá»—i chÃ­nh táº£ vÄƒn báº£n.`,`TÄƒng dung lÆ°á»£ng bá»™ nhá»› RAM.`,`Káº¿t ná»‘i mÃ¡y tÃ­nh vá»›i Internet.`],0,`CPU chá»‰ hiá»ƒu mÃ£ mÃ¡y nhá»‹ phÃ¢n, nÃªn chÆ°Æ¡ng trÃ¬nh dá»‹ch (biÃªn dá»‹ch/thÃ´ng dá»‹ch) chuyá»ƒn Ä‘á»•i mÃ£ nguá»“n báº­c cao sang mÃ£ mÃ¡y.`],
+      [103,5,`Biáº¿n trong láº­p trÃ¬nh Ä‘Æ°á»£c hiá»ƒu lÃ  gÃ¬?`,[`TÃªn cá»§a má»™t vÃ¹ng nhá»› dÃ¹ng Ä‘á»ƒ lÆ°u trá»¯ giÃ¡ trá»‹ vÃ  giÃ¡ trá»‹ Ä‘Ã³ cÃ³ thá»ƒ thay Ä‘á»•i trong quÃ¡ trÃ¬nh thá»±c hiá»‡n chÆ°Æ¡ng trÃ¬nh.`,`Má»™t háº±ng sá»‘ khÃ´ng bao giá» thay Ä‘á»•i.`,`Má»™t cÃ¢u lá»‡nh trong Python.`,`Má»™t loáº¡i thiáº¿t bá»‹ pháº§n cá»©ng.`],0,`Biáº¿n lÃ  Ä‘á»‹nh danh Ä‘áº¡i diá»‡n cho vÃ¹ng nhá»› lÆ°u giá»¯ dá»¯ liá»‡u, giÃ¡ trá»‹ cÃ³ thá»ƒ cáº­p nháº­t khi chÆ°Æ¡ng trÃ¬nh cháº¡y.`],
+      [104,5,`CÃº phÃ¡p Ä‘Ãºng cá»§a lá»‡nh gÃ¡n trong Python lÃ :`,[`<biá»ƒu thá»©c> = <biáº¿n>`,`<biáº¿n> = <biá»ƒu thá»©c>`,`<biáº¿n> := <biá»ƒu thá»©c>`,`<biáº¿n> == <biá»ƒu thá»©c>`],1,`Lá»‡nh gÃ¡n dÃ¹ng má»™t dáº¥u báº±ng = vá»›i tÃªn biáº¿n á»Ÿ váº¿ trÃ¡i vÃ  giÃ¡ trá»‹/biá»ƒu thá»©c á»Ÿ váº¿ pháº£i.`],
+      [105,5,`TÃªn biáº¿n nÃ o sau Ä‘Ã¢y lÃ  Há»¢P Lá»† trong Python?`,[`123abc`,`my_var`,`class`,`biÃªn-so`],1,`my_var chá»‰ gá»“m chá»¯ cÃ¡i vÃ  dáº¥u gáº¡ch dÆ°á»›i _; 123abc báº¯t Ä‘áº§u báº±ng sá»‘, class lÃ  tá»« khÃ³a, biÃªn-so chá»©a dáº¥u gáº¡ch ngang.`],
+      [106,5,`TÃªn biáº¿n nÃ o sau Ä‘Ã¢y VI PHáº M quy táº¯c Ä‘áº·t tÃªn trong Python?`,[`_dem`,`tong123`,`2tong`,`Hovaten`],2,`TÃªn biáº¿n khÃ´ng Ä‘Æ°á»£c phÃ©p báº¯t Ä‘áº§u báº±ng chá»¯ sá»‘, do Ä‘Ã³ 2tong khÃ´ng há»£p lá»‡.`],
+      [107,5,`PhÃ©p toÃ¡n chia láº¥y pháº§n nguyÃªn trong Python sá»­ dá»¥ng kÃ½ hiá»‡u nÃ o?`,[`/`,`//`,`%`,`div`],1,`KÃ½ hiá»‡u // thá»±c hiá»‡n phÃ©p chia láº¥y pháº§n nguyÃªn (lÃ m trÃ²n xuá»‘ng), cÃ²n / luÃ´n chia ra sá»‘ thá»±c.`],
+      [108,5,`PhÃ©p toÃ¡n chia láº¥y pháº§n dÆ° trong Python sá»­ dá»¥ng kÃ½ hiá»‡u nÃ o?`,[`/`,`//`,`%`,`mod`],2,`ToÃ¡n tá»­ % (modulo) tráº£ vá» pháº§n dÆ° cá»§a phÃ©p chia.`],
+      [109,5,`Káº¿t quáº£ cá»§a phÃ©p toÃ¡n 17 % 5 trong Python lÃ  bao nhiÃªu?`,[`3.4`,`3`,`2`,`1`],2,`17 chia cho 5 Ä‘Æ°á»£c thÆ°Æ¡ng 3, dÆ° 2. Váº­y 17 % 5 == 2.`],
+      [110,5,`PhÃ©p toÃ¡n lÅ©y thá»«a 2 ** 3 trong Python tráº£ vá» káº¿t quáº£ báº±ng:`,[`6`,`8`,`9`,`5`],1,`ToÃ¡n tá»­ ** lÃ  lÅ©y thá»«a: 2 ** 3 = 2^3 = 8.`],
+      [111,5,`Cho s1 = 'Tin' vÃ  s2 = 'Hoc'. Biá»ƒu thá»©c s1 + s2 tráº£ vá» káº¿t quáº£ lÃ :`,[`'Tin Hoc'`,`'TinHoc'`,`'Tin+Hoc'`,`BÃ¡o lá»—i`],1,`PhÃ©p + trÃªn xÃ¢u kÃ½ tá»± thá»±c hiá»‡n ghÃ©p sÃ¡t hai xÃ¢u láº¡i mÃ  khÃ´ng tá»± thÃªm khoáº£ng tráº¯ng: 'TinHoc'.`],
+      [112,5,`Biá»ƒu thá»©c 'Ha' * 3 trong Python cho káº¿t quáº£ lÃ :`,[`'HaHaHa'`,`'Ha 3'`,`'3Ha'`,`BÃ¡o lá»—i`],0,`PhÃ©p * giá»¯a xÃ¢u vÃ  sá»‘ nguyÃªn n láº·p láº¡i xÃ¢u Ä‘Ã³ n láº§n liÃªn tiáº¿p.`],
+      [113,5,`Tá»« khÃ³a (Keyword) nÃ o sau Ä‘Ã¢y KHÃ”NG ÄÆ¯á»¢C dÃ¹ng Ä‘á»ƒ lÃ m tÃªn biáº¿n trong Python?`,[`loop`,`main`,`if`,`total`],2,`if lÃ  tá»« khÃ³a dÃ nh riÃªng cá»§a cáº¥u trÃºc ráº½ nhÃ¡nh trong Python, khÃ´ng Ä‘Æ°á»£c dÃ¹ng lÃ m tÃªn biáº¿n.`],
+      [114,5,`Cho x = 10; x = x + 5. GiÃ¡ trá»‹ cuá»‘i cÃ¹ng cá»§a biáº¿n x lÃ :`,[`10`,`5`,`15`,`0`],2,`Lá»‡nh x = x + 5 láº¥y giÃ¡ trá»‹ cÅ© (10) cá»™ng 5 rá»“i gÃ¡n láº¡i cho x, nÃªn x má»›i báº±ng 15.`],
+      [115,5,`Thá»© tá»± Æ°u tiÃªn thá»±c hiá»‡n cÃ¡c phÃ©p toÃ¡n sá»‘ há»c trong Python (khi khÃ´ng cÃ³ ngoáº·c) lÃ :`,[`Cá»™ng trá»« -> NhÃ¢n chia -> LÅ©y thá»«a`,`LÅ©y thá»«a (**) -> NhÃ¢n, chia, pháº§n nguyÃªn, pháº§n dÆ° (*, /, //, %) -> Cá»™ng, trá»« (+, -)`,`Thá»±c hiá»‡n láº§n lÆ°á»£t tá»« trÃ¡i sang pháº£i khÃ´ng phÃ¢n biá»‡t`,`Cá»™ng -> Trá»« -> NhÃ¢n -> Chia`],1,`Äá»™ Æ°u tiÃªn giáº£m dáº§n: LÅ©y thá»«a (**) -> NhÃ³m nhÃ¢n/chia (*, /, //, %) -> NhÃ³m cá»™ng/trá»« (+, -).`],
+      [116,5,`Trong Python, cÃ¢u lá»‡nh a, b = 2, 3 cÃ³ Ã½ nghÄ©a gÃ¬?`,[`GÃ¡n Ä‘á»“ng thá»i a = 2 vÃ  b = 3`,`So sÃ¡nh a vÃ  b vá»›i 2 vÃ  3`,`BÃ¡o lá»—i cÃº phÃ¡p`,`GÃ¡n a = 3 vÃ  b = 2`],0,`Python há»— trá»£ gÃ¡n nhiá»u biáº¿n Ä‘á»“ng thá»i trÃªn má»™t dÃ²ng theo Ä‘Ãºng thá»© tá»± tÆ°Æ¡ng á»©ng.`],
+      [117,5,`HÃ m input() trong Python Ä‘Æ°á»£c dÃ¹ng Ä‘á»ƒ:`,[`Nháº­p dá»¯ liá»‡u tá»« bÃ n phÃ­m vÃ o chÆ°Æ¡ng trÃ¬nh.`,`Xuáº¥t dá»¯ liá»‡u ra mÃ n hÃ¬nh.`,`XÃ³a bá»™ nhá»› táº¡m.`,`Chuyá»ƒn Ä‘á»•i kiá»ƒu dá»¯ liá»‡u.`],0,`HÃ m input() táº¡m dá»«ng chÆ°Æ¡ng trÃ¬nh chá» ngÆ°á»i dÃ¹ng gÃµ dá»¯ liá»‡u tá»« bÃ n phÃ­m rá»“i nháº¥n Enter.`],
+      [118,5,`Dá»¯ liá»‡u do hÃ m input() nháº­p vÃ o luÃ´n cÃ³ kiá»ƒu dá»¯ liá»‡u máº·c Ä‘á»‹nh lÃ  gÃ¬?`,[`Kiá»ƒu sá»‘ nguyÃªn (int)`,`Kiá»ƒu sá»‘ thá»±c (float)`,`Kiá»ƒu xÃ¢u kÃ½ tá»± (str)`,`Kiá»ƒu logic (bool)`],2,`Má»i giÃ¡ trá»‹ tráº£ vá» tá»« input() luÃ´n máº·c Ä‘á»‹nh lÃ  xÃ¢u kÃ½ tá»± (str), muá»‘n tÃ­nh toÃ¡n sá»‘ há»c pháº£i Ã©p kiá»ƒu.`],
+      [119,5,`Äá»ƒ chuyá»ƒn Ä‘á»•i xÃ¢u kÃ½ tá»± chá»©a sá»‘ thÃ nh sá»‘ nguyÃªn trong Python, ta dÃ¹ng hÃ m nÃ o?`,[`int()`,`float()`,`str()`,`bool()`],0,`HÃ m int() chuyá»ƒn Ä‘á»•i chuá»—i sá»‘ nguyÃªn hoáº·c sá»‘ thá»±c sang kiá»ƒu sá»‘ nguyÃªn (int).`],
+      [120,5,`Äá»ƒ chuyá»ƒn Ä‘á»•i má»™t giÃ¡ trá»‹ sang kiá»ƒu sá»‘ thá»±c trong Python, ta dÃ¹ng hÃ m nÃ o?`,[`int()`,`float()`,`str()`,`abs()`],1,`HÃ m float() chuyá»ƒn Ä‘á»•i sá»‘ nguyÃªn hoáº·c chuá»—i sá»‘ sang kiá»ƒu sá»‘ thá»±c dáº¥u pháº©y Ä‘á»™ng (float).`],
+      [121,5,`CÃº phÃ¡p Ä‘Ãºng Ä‘á»ƒ nháº­p má»™t sá»‘ nguyÃªn n tá»« bÃ n phÃ­m trong Python lÃ :`,[`n = input(int('Nháº­p n: '))`,`n = int(input('Nháº­p n: '))`,`n = input('Nháº­p n: ')`,`int n = input()`],1,`Pháº£i gá»i input() Ä‘á»ƒ láº¥y chuá»—i trÆ°á»›c, rá»“i bá»c bÃªn ngoÃ i báº±ng hÃ m int(...) Ä‘á»ƒ Ã©p sang sá»‘ nguyÃªn.`],
+      [122,5,`Äá»ƒ biáº¿t kiá»ƒu dá»¯ liá»‡u cá»§a má»™t biáº¿n x trong Python, ta dÃ¹ng hÃ m nÃ o?`,[`typeof(x)`,`type(x)`,`gettype(x)`,`kind(x)`],1,`HÃ m dá»±ng sáºµn type(x) tráº£ vá» lá»›p kiá»ƒu dá»¯ liá»‡u hiá»‡n táº¡i cá»§a biáº¿n x.`],
+      [123,5,`Káº¿t quáº£ cá»§a lá»‡nh type(3.5) trong Python tráº£ vá» lÃ :`,[`<class 'int'>`,`<class 'float'>`,`<class 'str'>`,`<class 'bool'>`],1,`3.5 lÃ  sá»‘ cÃ³ pháº§n tháº­p phÃ¢n nÃªn thuá»™c kiá»ƒu float (<class 'float'>).`],
+      [124,5,`Káº¿t quáº£ cá»§a lá»‡nh int(12.8) trong Python lÃ :`,[`12.8`,`13`,`12`,`Lá»—i`],2,`HÃ m int() khi nháº­n sá»‘ thá»±c sáº½ cáº¯t bá» hoÃ n toÃ n pháº§n tháº­p phÃ¢n (khÃ´ng lÃ m trÃ²n lÃªn), cho káº¿t quáº£ 12.`],
+      [125,5,`Lá»‡nh nÃ o sau Ä‘Ã¢y sáº½ gÃ¢y ra Lá»–I RUNTIME (ValueError) trong Python?`,[`int('123')`,`float('3.14')`,`int('12.5')`,`str(100)`],2,`Chuá»—i '12.5' cÃ³ dáº¥u cháº¥m tháº­p phÃ¢n nÃªn khÃ´ng pháº£i biá»ƒu diá»…n sá»‘ nguyÃªn há»£p lá»‡, gá»i int('12.5') gÃ¢y ValueError.`],
+      [126,5,`Kiá»ƒu dá»¯ liá»‡u logic (bool) trong Python chá»‰ nháº­n hai giÃ¡ trá»‹ lÃ :`,[`1 vÃ  0`,`True vÃ  False (cÃ³ viáº¿t hoa chá»¯ cÃ¡i Ä‘áº§u)`,`true vÃ  false (viáº¿t thÆ°á»ng)`,`Yes vÃ  No`],1,`Trong Python, tá»« khÃ³a kiá»ƒu bool báº¯t buá»™c viáº¿t hoa chá»¯ cÃ¡i Ä‘áº§u lÃ  True vÃ  False.`],
+      [127,5,`Biá»ƒu thá»©c 5 > 3 trong Python tráº£ vá» giÃ¡ trá»‹ kiá»ƒu bool lÃ :`,[`True`,`False`,`1`,`None`],0,`5 lá»›n hÆ¡n 3 lÃ  phÃ©p so sÃ¡nh Ä‘Ãºng, tráº£ vá» giÃ¡ trá»‹ bool True.`],
+      [128,5,`Äá»ƒ nháº­p sá»‘ thá»±c x tá»« bÃ n phÃ­m, cÃ¢u lá»‡nh Python Ä‘Ãºng lÃ :`,[`x = float(input('Nháº­p x: '))`,`x = int(input('Nháº­p x: '))`,`x = input(float)`,`float x = input()`],0,`Gá»i input('Nháº­p x: ') rá»“i Ã©p sang kiá»ƒu sá»‘ thá»±c báº±ng float(...).`],
+      [129,5,`PhÃ©p so sÃ¡nh 'báº±ng nhau' trong Python Ä‘Æ°á»£c viáº¿t lÃ :`,[`=`,`==`,`:=`,`=>`],1,`Dáº¥u = lÃ  phÃ©p gÃ¡n; hai dáº¥u báº±ng == lÃ  phÃ©p so sÃ¡nh báº±ng nhau.`],
+      [130,5,`PhÃ©p so sÃ¡nh 'khÃ¡c nhau' trong Python Ä‘Æ°á»£c viáº¿t lÃ :`,[`<>`,`!=`,`=/=`,`NOT=`],1,`ToÃ¡n tá»­ != kiá»ƒm tra hai giÃ¡ trá»‹ cÃ³ khÃ¡c nhau hay khÃ´ng.`],
+      [131,5,`CÃº phÃ¡p cá»§a cÃ¢u lá»‡nh ráº½ nhÃ¡nh dáº¡ng thiáº¿u trong Python lÃ :`,[`if <Ä‘iá»u kiá»‡n> <khá»‘i lá»‡nh>`,`if <Ä‘iá»u kiá»‡n>:\n    <khá»‘i lá»‡nh>`,`if <Ä‘iá»u kiá»‡n> then <khá»‘i lá»‡nh>`,`if (<Ä‘iá»u kiá»‡n>) {<khá»‘i lá»‡nh>}`],1,`Cáº¥u trÃºc if dáº¡ng thiáº¿u káº¿t thÃºc dÃ²ng Ä‘iá»u kiá»‡n báº±ng dáº¥u hai cháº¥m : vÃ  cÃ¡c lá»‡nh bÃªn trong thá»¥t lá» sang pháº£i.`],
+      [132,5,`CÃº phÃ¡p cá»§a cÃ¢u lá»‡nh ráº½ nhÃ¡nh dáº¡ng Ä‘á»§ trong Python lÃ :`,[`if <Ä‘iá»u kiá»‡n>:\n    <khá»‘i lá»‡nh 1>\nelse:\n    <khá»‘i lá»‡nh 2>`,`if <Ä‘iá»u kiá»‡n> then <khá»‘i lá»‡nh 1> else <khá»‘i lá»‡nh 2>`,`if <Ä‘iá»u kiá»‡n>:\n    <khá»‘i lá»‡nh 1>\nelif:\n    <khá»‘i lá»‡nh 2>`,`if <Ä‘iá»u kiá»‡n> { <khá»‘i lá»‡nh 1> } else { <khá»‘i lá»‡nh 2> }`],0,`Dáº¡ng Ä‘á»§ gá»“m nhÃ¡nh if <Ä‘iá»u kiá»‡n>: vÃ  nhÃ¡nh else: Ä‘á»u cÃ³ dáº¥u hai cháº¥m vÃ  khá»‘i lá»‡nh thá»¥t lá».`],
+      [133,5,`Trong cÃ¢u lá»‡nh if trong Python, sau <Ä‘iá»u kiá»‡n> báº¯t buá»™c pháº£i cÃ³ kÃ½ tá»± nÃ o?`,[`Dáº¥u cháº¥m pháº©y ;`,`Dáº¥u hai cháº¥m :`,`Dáº¥u ngoáº·c Ä‘Æ¡n ()`,`Dáº¥u báº±ng =`],1,`Dáº¥u hai cháº¥m : lÃ  kÃ½ tá»± báº¯t buá»™c á»Ÿ cuá»‘i tiÃªu Ä‘á» cÃ¡c khá»‘i lá»‡nh if, else, elif, for, while.`],
+      [134,5,`Khá»‘i lá»‡nh thuá»™c lá»‡nh if hoáº·c else trong Python Ä‘Æ°á»£c xÃ¡c Ä‘á»‹nh báº±ng cÃ¡ch:`,[`Äáº·t trong cáº·p dáº¥u ngoáº·c nhá»n {}`,`Thá»¥t lá» (indentation) tháº³ng hÃ ng sang pháº£i`,`Viáº¿t cÃ¹ng má»™t dÃ²ng vá»›i lá»‡nh if`,`Äáº·t trong cáº·p dáº¥u ngoáº·c Ä‘Æ¡n ()`],1,`Python sá»­ dá»¥ng má»©c thá»¥t lá» (thÆ°á»ng 4 dáº¥u cÃ¡ch) Ä‘á»ƒ phÃ¢n Ä‘á»‹nh pháº¡m vi cÃ¡c cÃ¢u lá»‡nh trong cÃ¹ng má»™t khá»‘i.`],
+      [135,5,`Biá»ƒu thá»©c kiá»ƒm tra sá»‘ nguyÃªn n lÃ  sá»‘ cháºµn trong Python lÃ :`,[`n % 2 == 1`,`n % 2 == 0`,`n // 2 == 0`,`n / 2 == 0`],1,`Sá»‘ cháºµn chia cho 2 cÃ³ sá»‘ dÆ° báº±ng 0, tá»©c n % 2 == 0.`],
+      [136,5,`Biá»ƒu thá»©c kiá»ƒm tra sá»‘ nguyÃªn n chia háº¿t cho cáº£ 3 vÃ  5 trong Python lÃ :`,[`n % 3 == 0 or n % 5 == 0`,`n % 3 == 0 and n % 5 == 0`,`n % 15 != 0`,`n // 3 == 0 and n // 5 == 0`],1,`Cáº§n thá»a mÃ£n Ä‘á»“ng thá»i hai Ä‘iá»u kiá»‡n dÆ° báº±ng 0 nÃªn liÃªn káº¿t báº±ng toÃ¡n tá»­ and.`],
+      [137,5,`Cho Ä‘oáº¡n mÃ£:\na = 5; b = 10\nif a > b:\n    print(a)\nelse:\n    print(b)\nKáº¿t quáº£ in ra lÃ :`,[`5`,`10`,`5 10`,`KhÃ´ng in ra gÃ¬`],1,`VÃ¬ 5 > 10 lÃ  False nÃªn chÆ°Æ¡ng trÃ¬nh thá»±c hiá»‡n nhÃ¡nh else, in ra b = 10.`],
+      [138,5,`Biá»ƒu thá»©c logic (5 > 2) and (3 < 1) tráº£ vá» giÃ¡ trá»‹ lÃ :`,[`True`,`False`,`1`,`Error`],1,`(5 > 2) lÃ  True, (3 < 1) lÃ  False. True and False tráº£ vá» False.`],
+      [139,5,`Biá»ƒu thá»©c logic (5 > 2) or (3 < 1) tráº£ vá» giÃ¡ trá»‹ lÃ :`,[`True`,`False`,`0`,`Error`],0,`True or False cho giÃ¡ trá»‹ True vÃ¬ cÃ³ Ã­t nháº¥t má»™t váº¿ Ä‘Ãºng.`],
+      [140,5,`Biá»ƒu thá»©c logic not (4 == 4) tráº£ vá» giÃ¡ trá»‹ lÃ :`,[`True`,`False`,`4`,`None`],1,`4 == 4 cho giÃ¡ trá»‹ True, phá»§ Ä‘á»‹nh not True cho káº¿t quáº£ False.`],
+      [141,5,`CÃ¢u lá»‡nh láº·p for trong Python Ä‘Æ°á»£c dÃ¹ng khi:`,[`Biáº¿t trÆ°á»›c sá»‘ láº§n láº·p.`,`ChÆ°a biáº¿t trÆ°á»›c sá»‘ láº§n láº·p.`,`Láº·p vÃ´ táº­n khÃ´ng cÃ³ Ä‘iá»ƒm dá»«ng.`,`Chá»‰ dÃ¹ng Ä‘á»ƒ duyá»‡t xÃ¢u kÃ½ tá»±.`],0,`VÃ²ng láº·p for thÆ°á»ng dÃ¹ng Ä‘á»ƒ duyá»‡t qua vÃ¹ng giÃ¡ trá»‹ xÃ¡c Ä‘á»‹nh hoáº·c khi biáº¿t trÆ°á»›c sá»‘ láº§n láº·p.`],
+      [142,5,`CÃº phÃ¡p cÃ¢u lá»‡nh láº·p for cÆ¡ báº£n trong Python lÃ :`,[`for <biáº¿n láº·p> in <vÃ¹ng giÃ¡ trá»‹>:\n    <khá»‘i lá»‡nh>`,`for (<biáº¿n láº·p>; <Ä‘iá»u kiá»‡n>; <tÄƒng>)`,`for <biáº¿n láº·p> = 1 to n do`,`while <biáº¿n láº·p> in <vÃ¹ng giÃ¡ trá»‹>:`],0,`CÃº phÃ¡p chuáº©n: for <biáº¿n> in <vÃ¹ng giÃ¡ trá»‹>: kÃ¨m khá»‘i lá»‡nh thá»¥t lá» bÃªn dÆ°á»›i.`],
+      [143,5,`HÃ m range(n) trong Python tráº£ vá» vÃ¹ng giÃ¡ trá»‹ gá»“m cÃ¡c sá»‘ nguyÃªn tá»«:`,[`1 Ä‘áº¿n n`,`0 Ä‘áº¿n n - 1`,`0 Ä‘áº¿n n`,`1 Ä‘áº¿n n + 1`],1,`range(n) báº¯t Ä‘áº§u máº·c Ä‘á»‹nh tá»« 0 vÃ  dá»«ng trÆ°á»›c n, tá»©c gá»“m cÃ¡c sá»‘ 0, 1, ..., n - 1.`],
+      [144,5,`HÃ m range(1, 5) trong Python sinh ra dÃ£y sá»‘ gá»“m cÃ¡c pháº§n tá»­:`,[`1, 2, 3, 4, 5`,`1, 2, 3, 4`,`0, 1, 2, 3, 4`,`2, 3, 4, 5`],1,`range(start, stop) láº¥y tá»« start Ä‘áº¿n stop - 1, do Ä‘Ã³ range(1, 5) sinh dÃ£y 1, 2, 3, 4.`],
+      [145,5,`Sá»‘ láº§n láº·p cá»§a cÃ¢u lá»‡nh for i in range(10): lÃ  bao nhiÃªu láº§n?`,[`9 láº§n`,`10 láº§n`,`11 láº§n`,`0 láº§n`],1,`range(10) gá»“m 10 giÃ¡ trá»‹ tá»« 0 Ä‘áº¿n 9, nÃªn vÃ²ng láº·p cháº¡y Ä‘Ãºng 10 láº§n.`],
+      [146,5,`Cho Ä‘oáº¡n mÃ£:\ns = 0\nfor i in range(1, 4):\n    s = s + i\nSau khi cháº¡y, giÃ¡ trá»‹ cuá»‘i cÃ¹ng cá»§a s lÃ :`,[`3`,`6`,`10`,`4`],1,`range(1, 4) gá»“m cÃ¡c sá»‘ 1, 2, 3. Váº­y s = 0 + 1 + 2 + 3 = 6.`],
+      [147,5,`Cho Ä‘oáº¡n mÃ£:\ncount = 0\nfor i in range(10):\n    if i % 2 == 0:\n        count = count + 1\nGiÃ¡ trá»‹ cá»§a biáº¿n count sau khi cháº¡y lÃ  bao nhiÃªu?`,[`4`,`5`,`6`,`10`],1,`Trong cÃ¡c sá»‘ tá»« 0 Ä‘áº¿n 9 cÃ³ 5 sá»‘ cháºµn lÃ  0, 2, 4, 6, 8 nÃªn count = 5.`],
+      [148,5,`Lá»‡nh range(stop) vá»›i stop <= 0 (vÃ­ dá»¥ range(0)) sáº½ tráº£ vá»:`,[`DÃ£y rá»—ng (khÃ´ng cÃ³ pháº§n tá»­ nÃ o)`,`BÃ¡o lá»—i chÆ°Æ¡ng trÃ¬nh`,`Sá»‘ 0`,`Sá»‘ -1`],0,`Náº¿u stop <= 0, range(stop) táº¡o ra dÃ£y rá»—ng vÃ  vÃ²ng láº·p for sáº½ khÃ´ng thá»±c hiá»‡n láº§n nÃ o.`],
+      [149,5,`VÃ²ng láº·p for i in range(2, 6): thÃ¬ biáº¿n i láº§n lÆ°á»£t nháº­n cÃ¡c giÃ¡ trá»‹ lÃ :`,[`2, 3, 4, 5, 6`,`2, 3, 4, 5`,`1, 2, 3, 4, 5`,`0, 1, 2, 3, 4, 5`],1,`range(2, 6) sinh cÃ¡c giÃ¡ trá»‹ nguyÃªn báº¯t Ä‘áº§u tá»« 2 vÃ  nhá» hÆ¡n 6: 2, 3, 4, 5.`],
+      [150,5,`Cho Ä‘oáº¡n mÃ£:\np = 1\nfor i in range(1, 5):\n    p = p * i\nKáº¿t quáº£ biáº¿n p sau khi cháº¡y báº±ng bao nhiÃªu?`,[`24 (tÃ­ch 1*2*3*4)`,`120`,`10`,`15`],0,`range(1, 5) gá»“m 1, 2, 3, 4. Váº­y p = 1 Ã— 1 Ã— 2 Ã— 3 Ã— 4 = 24.`]
+    ];
 
-function shuffleArray(arr) {
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-}
+    const P2_RAW = [
+      // CHá»¦ Äá»€ 1 (1 - 15)
+      [1,1,`XÃ©t cÃ¡c phÃ¡t biá»ƒu vá» khÃ¡i niá»‡m ThÃ´ng tin vÃ  Dá»¯ liá»‡u trong Tin há»c:`,[
+        `ThÃ´ng tin lÃ  táº¥t cáº£ nhá»¯ng gÃ¬ mang láº¡i hiá»ƒu biáº¿t cho con ngÆ°á»i.`,
+        `Dá»¯ liá»‡u lÃ  thÃ´ng tin Ä‘Ã£ Ä‘Æ°á»£c Ä‘Æ°a vÃ o mÃ¡y tÃ­nh Ä‘á»ƒ xá»­ lÃ½.`,
+        `Tá»« má»™t táº­p dá»¯ liá»‡u duy nháº¥t, con ngÆ°á»i chá»‰ cÃ³ thá»ƒ rÃºt ra Ä‘Ãºng má»™t thÃ´ng tin duy nháº¥t.`,
+        `Dá»¯ liá»‡u cÃ³ tÃ­nh Ä‘á»™c láº­p tÆ°Æ¡ng Ä‘á»‘i vá»›i thÃ´ng tin vÃ  cÃ³ thá»ƒ thá»ƒ hiá»‡n dÆ°á»›i nhiá»u dáº¡ng.`
+      ],[true,true,false,true],`a) ÄÃºng theo Ä‘á»‹nh nghÄ©a. b) ÄÃºng. c) Sai vÃ¬ tÃ¹y gÃ³c nhÃ¬n vÃ  má»¥c Ä‘Ã­ch xá»­ lÃ½, tá»« má»™t dá»¯ liá»‡u cÃ³ thá»ƒ rÃºt ra nhiá»u thÃ´ng tin khÃ¡c nhau. d) ÄÃºng.`],
+      [2,1,`Khi nghiÃªn cá»©u vá» cÃ¡c Ä‘Æ¡n vá»‹ Ä‘o lÆ°á»£ng dá»¯ liá»‡u trong mÃ¡y tÃ­nh:`,[
+        `Bit lÃ  Ä‘Æ¡n vá»‹ nhá» nháº¥t lÆ°u trá»¯ má»™t trong hai tráº¡ng thÃ¡i 0 hoáº·c 1.`,
+        `Má»™t Byte báº±ng 10 bit.`,
+        `CÃ¡c Ä‘Æ¡n vá»‹ Ä‘o dung lÆ°á»£ng lá»›n hÆ¡n nhÆ° KB, MB, GB liÃªn tiáº¿p hÆ¡n kÃ©m nhau 1024 láº§n (2^10).`,
+        `1 Terabyte (TB) báº±ng 1024 Gigabyte (GB).`
+      ],[true,false,true,true],`a) ÄÃºng. b) Sai vÃ¬ 1 Byte = 8 bit. c) ÄÃºng (2^10 = 1024). d) ÄÃºng (TB Ä‘á»©ng ngay sau GB).`],
+      [3,1,`XÃ©t cÃ¡c Ä‘áº·c Ä‘iá»ƒm Æ°u viá»‡t cá»§a thiáº¿t bá»‹ sá»‘ trong lÆ°u trá»¯, xá»­ lÃ½ vÃ  truyá»n thÃ´ng tin:`,[
+        `Thiáº¿t bá»‹ sá»‘ cÃ³ kháº£ nÄƒng xá»­ lÃ½ thÃ´ng tin vá»›i tá»‘c Ä‘á»™ hÃ ng tá»· phÃ©p tÃ­nh má»—i giÃ¢y.`,
+        `Dung lÆ°á»£ng lÆ°u trá»¯ cá»§a cÃ¡c thiáº¿t bá»‹ sá»‘ ngÃ y cÃ ng lá»›n vá»›i giÃ¡ thÃ nh ngÃ y cÃ ng ráº».`,
+        `ThÃ´ng tin sá»‘ khÃ´ng thá»ƒ truyá»n Ä‘i xa quÃ¡ 10 mÃ©t.`,
+        `Viá»‡c xá»­ lÃ½ thÃ´ng tin báº±ng thiáº¿t bá»‹ sá»‘ giÃºp tá»± Ä‘á»™ng hÃ³a nhiá»u quy trÃ¬nh sáº£n xuáº¥t.`
+      ],[true,true,false,true],`a, b, d) ÄÃºng vá»›i Æ°u Ä‘iá»ƒm cá»§a thiáº¿t bá»‹ sá»‘. c) Sai vÃ¬ dá»¯ liá»‡u sá»‘ cÃ³ thá»ƒ truyá»n xuyÃªn lá»¥c Ä‘á»‹a vá»›i tá»‘c Ä‘á»™ gáº§n báº±ng tá»‘c Ä‘á»™ Ã¡nh sÃ¡ng qua cÃ¡p quang vÃ  máº¡ng toÃ n cáº§u.`],
+      [4,1,`Cho cÃ¡c phÃ¡t biá»ƒu vá» Thiáº¿t bá»‹ thÃ´ng minh vÃ  máº¡ng IoT:`,[
+        `Thiáº¿t bá»‹ thÃ´ng minh lÃ  thiáº¿t bá»‹ Ä‘iá»‡n tá»­ cÃ³ thá»ƒ hoáº¡t Ä‘á»™ng tá»± chá»§ vÃ  káº¿t ná»‘i trao Ä‘á»•i dá»¯ liá»‡u qua máº¡ng.`,
+        `MÃ¡y tÃ­nh bá» tÃºi há»c sinh FX-570VN lÃ  má»™t thiáº¿t bá»‹ thÃ´ng minh Ä‘iá»ƒn hÃ¬nh.`,
+        `IoT lÃ  máº¡ng káº¿t ná»‘i cÃ¡c thiáº¿t bá»‹ thÃ´ng minh nháº±m thu tháº­p vÃ  xá»­ lÃ½ dá»¯ liá»‡u tá»± Ä‘á»™ng trÃªn diá»‡n rá»™ng.`,
+        `CÃ¡c thiáº¿t bá»‹ thÃ´ng minh chÃ­nh lÃ  nhá»¯ng há»‡ thá»‘ng xá»­ lÃ½ thÃ´ng tin thu nhá».`
+      ],[true,false,true,true],`a, c, d) ÄÃºng. b) Sai vÃ¬ mÃ¡y tÃ­nh bá» tÃºi FX-570VN khÃ´ng cÃ³ kháº£ nÄƒng káº¿t ná»‘i máº¡ng hay tá»± chá»§ thÃ­ch á»©ng.`],
+      [5,1,`Khi Ä‘Ã¡nh giÃ¡ vá» cÃ¡c má»‘c thÃ nh tá»±u phÃ¡t triá»ƒn cá»§a ngÃ nh Tin há»c:`,[
+        `Há»‡ Ä‘iá»u hÃ nh OS/360 (1964) lÃ  bÆ°á»›c ngoáº·t Ä‘áº·t ná»n mÃ³ng cho cÃ¡c há»‡ Ä‘iá»u hÃ nh hiá»‡n Ä‘áº¡i.`,
+        `Máº¡ng Internet chÃ­nh thá»©c sá»­ dá»¥ng giao thá»©c TCP/IP tá»« nÄƒm 1983.`,
+        `Dá»‹ch vá»¥ World Wide Web (WWW) Ä‘Æ°á»£c phÃ¡t minh vÃ o nÄƒm 2010.`,
+        `FORTRAN lÃ  ngÃ´n ngá»¯ láº­p trÃ¬nh báº­c cao Ä‘áº§u tiÃªn Ä‘Æ°á»£c cÃ´ng bá»‘ nÄƒm 1957.`
+      ],[true,true,false,true],`a, b, d) ÄÃºng theo cÃ¡c má»‘c lá»‹ch sá»­ SGK Tin há»c 10. c) Sai vÃ¬ WWW ra Ä‘á»i Ä‘áº§u tháº­p niÃªn 1990 (má»‘c 1992).`],
+      [6,1,`XÃ©t vá» viá»‡c biá»ƒu diá»…n dá»¯ liá»‡u vÄƒn báº£n vÃ  cÃ¡c báº£ng mÃ£ kÃ½ tá»±:`,[
+        `Báº£ng mÃ£ ASCII 7-bit ban Ä‘áº§u chá»‰ biá»ƒu diá»…n Ä‘Æ°á»£c 128 kÃ½ tá»±.`,
+        `Báº£ng mÃ£ ASCII má»Ÿ rá»™ng 8-bit chá»©a Ä‘á»§ táº¥t cáº£ cÃ¡c nguyÃªn Ã¢m cÃ³ dáº¥u cá»§a tiáº¿ng Viá»‡t.`,
+        `Unicode lÃ  báº£ng mÃ£ há»£p nháº¥t quá»‘c táº¿ thiáº¿t káº¿ Ä‘á»ƒ mÃ£ hÃ³a kÃ½ tá»± cá»§a má»i ngÃ´n ngá»¯ trÃªn tháº¿ giá»›i.`,
+        `Trong chuáº©n UTF-8, cÃ¡c kÃ½ tá»± tiáº¿ng Viá»‡t cÃ³ dáº¥u luÃ´n luÃ´n chiáº¿m Ä‘Ãºng 1 byte.`
+      ],[true,false,true,false],`a, c) ÄÃºng. b) Sai vÃ¬ ASCII má»Ÿ rá»™ng khÃ´ng thiáº¿t káº¿ cho há»‡ dáº¥u thanh tiáº¿ng Viá»‡t Ä‘áº§y Ä‘á»§. d) Sai vÃ¬ chá»¯ tiáº¿ng Viá»‡t cÃ³ dáº¥u trong UTF-8 thÆ°á»ng chiáº¿m 2â€“3 byte.`],
+      [7,1,`Cho cÃ¡c phÃ©p tÃ­nh vÃ  Ä‘áº·c Ä‘iá»ƒm trong há»‡ Ä‘áº¿m nhá»‹ phÃ¢n:`,[
+        `Há»‡ nhá»‹ phÃ¢n chá»‰ sá»­ dá»¥ng hai chá»¯ sá»‘ 0 vÃ  1.`,
+        `Sá»‘ nhá»‹ phÃ¢n 1101_2 Ä‘á»•i sang há»‡ tháº­p phÃ¢n cÃ³ giÃ¡ trá»‹ báº±ng 13.`,
+        `Káº¿t quáº£ phÃ©p cá»™ng nhá»‹ phÃ¢n 1_2 + 1_2 báº±ng 10_2 (viáº¿t 0 nhá»› 1).`,
+        `Káº¿t quáº£ phÃ©p nhÃ¢n nhá»‹ phÃ¢n 10_2 x 11_2 báº±ng 100_2.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng (8+4+1=13; 1+1=10_2). d) Sai vÃ¬ 10_2 (2) Ã— 11_2 (3) = 110_2 (6), khÃ´ng pháº£i 100_2 (4).`],
+      [8,1,`Khi xÃ©t cÃ¡c phÃ©p toÃ¡n lÃ´gic cÆ¡ báº£n (AND, OR, NOT, XOR):`,[
+        `PhÃ©p p AND q chá»‰ cho giÃ¡ trá»‹ True khi cáº£ p vÃ  q Ä‘á»u True.`,
+        `PhÃ©p p OR q cho giÃ¡ trá»‹ False khi cÃ³ Ã­t nháº¥t má»™t má»‡nh Ä‘á» True.`,
+        `PhÃ©p NOT p tráº£ vá» giÃ¡ trá»‹ Ä‘áº£o ngÆ°á»£c cá»§a má»‡nh Ä‘á» p.`,
+        `PhÃ©p p XOR q cho giÃ¡ trá»‹ True khi p vÃ  q cÃ³ cÃ¹ng giÃ¡ trá»‹ logic.`
+      ],[true,false,true,false],`a, c) ÄÃºng. b) Sai vÃ¬ p OR q cho True khi cÃ³ Ã­t nháº¥t 1 má»‡nh Ä‘á» True. d) Sai vÃ¬ p XOR q chá»‰ True khi p vÃ  q khÃ¡c giÃ¡ trá»‹.`],
+      [9,1,`XÃ©t quÃ¡ trÃ¬nh sá»‘ hÃ³a Ã¢m thanh vÃ  hÃ¬nh áº£nh trong mÃ¡y tÃ­nh:`,[
+        `Ã‚m thanh Ä‘Æ°á»£c sá»‘ hÃ³a báº±ng cÃ¡ch láº¥y máº«u tÃ­n hiá»‡u theo thá»i gian (PCM).`,
+        `áº¢nh Bitmap Ä‘Æ°á»£c táº¡o thÃ nh tá»« lÆ°á»›i cÃ¡c Ä‘iá»ƒm áº£nh (Pixel).`,
+        `áº¢nh Vector bá»‹ vá»¡ nÃ©t vÃ  giáº£m cháº¥t lÆ°á»£ng nghiÃªm trá»ng khi phÃ³ng to.`,
+        `Äá»‹nh dáº¡ng áº£nh .JPEG sá»­ dá»¥ng phÆ°Æ¡ng phÃ¡p nÃ©n cÃ³ máº¥t mÃ¡t dá»¯ liá»‡u Ä‘á»ƒ giáº£m dung lÆ°á»£ng tá»‡p.`
+      ],[true,true,false,true],`a, b, d) ÄÃºng. c) Sai vÃ¬ áº£nh Bitmap má»›i bá»‹ vá»¡ nÃ©t khi phÃ³ng to, cÃ²n áº£nh Vector giá»¯ nguyÃªn Ä‘á»™ sáº¯c nÃ©t.`],
+      [10,1,`Khi thá»±c hÃ nh quáº£n lÃ½ tá»‡p vÃ  thao tÃ¡c trÃªn thiáº¿t bá»‹ sá»‘:`,[
+        `Thao tÃ¡c Cut (Cáº¯t) tá»‡p sáº½ xÃ³a tá»‡p á»Ÿ vá»‹ trÃ­ cÅ© sau khi Paste (DÃ¡n) vÃ o vá»‹ trÃ­ má»›i.`,
+        `CÃ¡c tá»‡p xÃ³a táº¡m thá»i sáº½ náº±m trong Recycle Bin vÃ  cÃ³ thá»ƒ khÃ´i phá»¥c láº¡i.`,
+        `Dá»‹ch vá»¥ lÆ°u trá»¯ Ä‘Ã¡m mÃ¢y Google Drive yÃªu cáº§u mÃ¡y tÃ­nh pháº£i cáº¯m cÃ¡p USB má»›i lÆ°u Ä‘Æ°á»£c tá»‡p.`,
+        `CÃ³ thá»ƒ chia sáº» tá»‡p trÃªn Google Drive cho ngÆ°á»i khÃ¡c xem báº±ng cÃ¡ch cáº¥p quyá»n qua liÃªn káº¿t.`
+      ],[true,true,false,true],`a, b, d) ÄÃºng. c) Sai vÃ¬ Google Drive hoáº¡t Ä‘á»™ng qua káº¿t ná»‘i máº¡ng Internet, khÃ´ng cáº§n cÃ¡p USB.`],
+      [11,1,`XÃ©t tÃ­nh toÃ¡n dung lÆ°á»£ng lÆ°u trá»¯ trong thá»±c táº¿:`,[
+        `Má»™t tháº» nhá»› 16 GB cÃ³ dung lÆ°á»£ng báº±ng 16384 MB.`,
+        `Náº¿u trung bÃ¬nh má»—i bá»©c áº£nh chá»¥p cÃ³ dung lÆ°á»£ng 8 MB, tháº» nhá»› 16 GB chá»©a Ä‘Æ°á»£c tá»‘i Ä‘a 2048 bá»©c áº£nh.`,
+        `Má»™t cuá»‘n sÃ¡ch dung lÆ°á»£ng 50 MB thÃ¬ má»™t Ä‘Ä©a cá»©ng 2 TB chá»©a Ä‘Æ°á»£c tá»‘i Ä‘a khoáº£ng 40 000 cuá»‘n sÃ¡ch.`,
+        `Dung lÆ°á»£ng 1 Gigabyte nhá» hÆ¡n 1 Megabyte.`
+      ],[true,true,true,false],`a) 16Ã—1024 = 16384 MB (ÄÃºng). b) 16384 / 8 = 2048 áº£nh (ÄÃºng). c) 2 TB = 2Ã—1024Ã—1024 â‰ˆ 2.097.152 MB, chia 50 â‰ˆ 41.943 cuá»‘n â‰ˆ 40.000 cuá»‘n (ÄÃºng). d) Sai vÃ¬ 1 GB = 1024 MB > 1 MB.`],
+      [12,1,`Khi biá»ƒu diá»…n sá»‘ nguyÃªn cÃ³ dáº¥u trong mÃ¡y tÃ­nh:`,[
+        `Bit Ä‘áº§u tiÃªn bÃªn trÃ¡i (bit dáº¥u) quy Æ°á»›c 0 lÃ  sá»‘ dÆ°Æ¡ng, 1 lÃ  sá»‘ Ã¢m.`,
+        `MÃ£ bÃ¹ 1 cá»§a sá»‘ Ã¢m Ä‘Æ°á»£c táº¡o báº±ng cÃ¡ch Ä‘áº£o táº¥t cáº£ cÃ¡c bit cá»§a mÃ£ thuáº­n trá»« bit dáº¥u.`,
+        `MÃ£ bÃ¹ 2 Ä‘Æ°á»£c tÃ­nh báº±ng cÃ¡ch láº¥y mÃ£ bÃ¹ 1 cá»™ng thÃªm 1.`,
+        `Sá»‘ dÆ°Æ¡ng vÃ  sá»‘ Ã¢m cÃ³ mÃ£ thuáº­n giá»‘ng há»‡t nhau á»Ÿ táº¥t cáº£ cÃ¡c bit.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng theo quy táº¯c mÃ£ thuáº­n, bÃ¹ 1, bÃ¹ 2. d) Sai vÃ¬ Ã­t nháº¥t bit dáº¥u Ä‘Ã£ khÃ¡c nhau (0 vá»›i 1).`],
+      [13,1,`XÃ©t chuáº©n mÃ£ hÃ³a UTF-8 vÃ  TCVN 6909:2001:`,[
+        `TCVN 6909:2001 quy Ä‘á»‹nh bá»™ mÃ£ kÃ½ tá»± tiáº¿ng Viá»‡t 16-bit.`,
+        `UTF-8 lÃ  Ä‘á»‹nh dáº¡ng mÃ£ hÃ³a Ä‘á»™ dÃ i biáº¿n Ä‘á»•i tá»« 1 Ä‘áº¿n 4 byte dÃ nh cho Unicode.`,
+        `CÃ¡c kÃ½ tá»± chá»¯ cÃ¡i La-tinh khÃ´ng dáº¥u trong UTF-8 chiáº¿m Ä‘Ãºng 1 byte.`,
+        `Trong UTF-8, kÃ½ tá»± tiáº¿ng Viá»‡t cÃ³ dáº¥u chiáº¿m Ä‘Ãºng 8 byte.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ UTF-8 chá»‰ dÃ¹ng tá»‘i Ä‘a 4 byte cho 1 kÃ½ tá»± (tiáº¿ng Viá»‡t cÃ³ dáº¥u thÆ°á»ng 2â€“3 byte).`],
+      [14,1,`XÃ©t cÃ¡c cá»•ng káº¿t ná»‘i vÃ  lÆ°u trá»¯ trÃªn thiáº¿t bá»‹ di Ä‘á»™ng:`,[
+        `áº¢nh chá»¥p trÃªn Ä‘iá»‡n thoáº¡i thÃ´ng minh thÆ°á»ng Ä‘Æ°á»£c lÆ°u vÃ o bá»™ nhá»› trong hoáº·c tháº» nhá»› SD.`,
+        `CÃ¡p USB dÃ¹ng Ä‘á»ƒ káº¿t ná»‘i trao Ä‘á»•i dá»¯ liá»‡u giá»¯a Ä‘iá»‡n thoáº¡i vÃ  mÃ¡y tÃ­nh.`,
+        `Thao tÃ¡c sao chÃ©p áº£nh tá»« Ä‘iá»‡n thoáº¡i sang mÃ¡y tÃ­nh lÃ m xÃ³a áº£nh gá»‘c trÃªn Ä‘iá»‡n thoáº¡i.`,
+        `á»¨ng dá»¥ng Quáº£n lÃ½ tá»‡p (Files) giÃºp sáº¯p xáº¿p, di chuyá»ƒn vÃ  xÃ³a tá»‡p trÃªn Ä‘iá»‡n thoáº¡i.`
+      ],[true,true,false,true],`a, b, d) ÄÃºng. c) Sai vÃ¬ thao tÃ¡c sao chÃ©p (Copy) giá»¯ nguyÃªn tá»‡p gá»‘c trÃªn Ä‘iá»‡n thoáº¡i.`],
+      [15,1,`Khi tÃ¬m hiá»ƒu vá» cuá»™c CÃ¡ch máº¡ng cÃ´ng nghiá»‡p láº§n thá»© tÆ° (4.0):`,[
+        `CÃ¡ch máº¡ng 4.0 gáº¯n liá»n vá»›i sá»± phÃ¡t triá»ƒn cá»§a TrÃ­ tuá»‡ nhÃ¢n táº¡o (AI), IoT vÃ  Dá»¯ liá»‡u lá»›n (Big Data).`,
+        `Xe tá»± hÃ nh lÃ  má»™t á»©ng dá»¥ng Ä‘iá»ƒn hÃ¬nh káº¿t ná»‘i cáº£m biáº¿n IoT vÃ  trÃ­ tuá»‡ nhÃ¢n táº¡o.`,
+        `CÃ¡ch máº¡ng 3.0 lÃ  cuá»™c cÃ¡ch máº¡ng Ä‘á»™ng cÆ¡ hÆ¡i nÆ°á»›c.`,
+        `Tin há»c giÃºp tá»± Ä‘á»™ng hÃ³a vÃ  thÃ´ng minh hÃ³a cÃ¡c quy trÃ¬nh sáº£n xuáº¥t trong xÃ£ há»™i.`
+      ],[true,true,false,true],`a, b, d) ÄÃºng. c) Sai vÃ¬ Ä‘á»™ng cÆ¡ hÆ¡i nÆ°á»›c thuá»™c CÃ¡ch máº¡ng cÃ´ng nghiá»‡p 1.0 (3.0 lÃ  mÃ¡y tÃ­nh vÃ  tá»± Ä‘á»™ng hÃ³a).`],
 
-function switchFilter(mode, btn) {
-  currentFilter = mode;
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  restartQuiz();
-}
+      // CHá»¦ Äá»€ 2 (16 - 25)
+      [16,2,`Khi phÃ¢n biá»‡t giá»¯a máº¡ng LAN vÃ  máº¡ng Internet:`,[
+        `Máº¡ng LAN lÃ  máº¡ng cá»¥c bá»™ pháº¡m vi Ä‘á»‹a lÃ½ nhá» nhÆ° cÆ¡ quan, trÆ°á»ng há»c.`,
+        `Máº¡ng Internet lÃ  máº¡ng toÃ n cáº§u káº¿t ná»‘i cÃ¡c máº¡ng LAN vÃ  WAN.`,
+        `Máº¡ng LAN do má»™t cÃ¡ nhÃ¢n hay tá»• chá»©c cá»¥ thá»ƒ lÃ m chá»§ sá»Ÿ há»¯u.`,
+        `Máº¡ng Internet thuá»™c sá»Ÿ há»¯u riÃªng cá»§a Táº­p Ä‘oÃ n cÃ´ng nghá»‡.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ Internet lÃ  tÃ i sáº£n chung toÃ n cáº§u, khÃ´ng thuá»™c sá»Ÿ há»¯u riÃªng cá»§a báº¥t ká»³ táº­p Ä‘oÃ n nÃ o.`],
+      [17,2,`XÃ©t cÃ¡c mÃ´ hÃ¬nh dá»‹ch vá»¥ cá»§a Äiá»‡n toÃ¡n Ä‘Ã¡m mÃ¢y (Cloud Computing):`,[
+        `SaaS (Pháº§n má»m nhÆ° má»™t dá»‹ch vá»¥) cho phÃ©p ngÆ°á»i dÃ¹ng sá»­ dá»¥ng pháº§n má»m trá»±c tiáº¿p qua web nhÆ° Google Docs, Zoom.`,
+        `IaaS (Háº¡ táº§ng nhÆ° má»™t dá»‹ch vá»¥) cung cáº¥p tÃ i nguyÃªn pháº§n cá»©ng, mÃ¡y chá»§ áº£o vÃ  khÃ´ng gian lÆ°u trá»¯ nhÆ° Google Drive, Dropbox.`,
+        `SaaS yÃªu cáº§u ngÆ°á»i dÃ¹ng pháº£i tá»± cÃ i Ä‘áº·t há»‡ Ä‘iá»u hÃ nh vÃ  viáº¿t code pháº§n má»m.`,
+        `Sá»­ dá»¥ng Ä‘iá»‡n toÃ¡n Ä‘Ã¡m mÃ¢y giÃºp cÃ¡ nhÃ¢n vÃ  doanh nghiá»‡p tiáº¿t kiá»‡m chi phÃ­ mua sáº¯m pháº§n cá»©ng Ä‘áº¯t tiá»n.`
+      ],[true,true,false,true],`a, b, d) ÄÃºng theo phÃ¢n loáº¡i SGK Tin 10 KNTT. c) Sai vÃ¬ ngÆ°á»i dÃ¹ng SaaS dÃ¹ng ngay á»©ng dá»¥ng sáºµn cÃ³ qua trÃ¬nh duyá»‡t mÃ  khÃ´ng cáº§n tá»± quáº£n trá»‹ há»‡ Ä‘iá»u hÃ nh.`],
+      [18,2,`Cho cÃ¡c phÃ¡t biá»ƒu vá» á»©ng dá»¥ng cá»§a Internet vÃ  IoT trong cuá»™c sá»‘ng:`,[
+        `IoT cho phÃ©p cÃ¡c thiáº¿t bá»‹ thu tháº­p vÃ  tá»± Ä‘á»™ng xá»­ lÃ½ dá»¯ liá»‡u mÃ  khÃ´ng cáº§n sá»± can thiá»‡p trá»±c tiáº¿p cá»§a con ngÆ°á»i.`,
+        `MÃ´ hÃ¬nh NhÃ  thÃ´ng minh (Smart Home) lÃ  má»™t á»©ng dá»¥ng Ä‘iá»ƒn hÃ¬nh cá»§a IoT.`,
+        `Internet Ä‘Ã£ thay Ä‘á»•i hoÃ n toÃ n phÆ°Æ¡ng thá»©c há»c táº­p, lÃ m viá»‡c vÃ  giao tiáº¿p cá»™ng Ä‘á»“ng.`,
+        `Trong máº¡ng IoT, cÃ¡c thiáº¿t bá»‹ báº¯t buá»™c pháº£i ná»‘i vá»›i nhau báº±ng dÃ¢y cÃ¡p Ä‘á»“ng.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ thiáº¿t bá»‹ IoT káº¿t ná»‘i chá»§ yáº¿u qua cÃ´ng nghá»‡ khÃ´ng dÃ¢y (Wi-Fi, Bluetooth, Zigbee, 4G/5G...).`],
+      [19,2,`XÃ©t cÃ¡c loáº¡i pháº§n má»m Ä‘á»™c háº¡i (Malware) gÃ¢y nguy cÆ¡ máº¥t an toÃ n thÃ´ng tin:`,[
+        `Virus mÃ¡y tÃ­nh lÃ  Ä‘oáº¡n mÃ£ gáº¯n vÃ o tá»‡p khÃ¡c vÃ  lÃ¢y lan khi tá»‡p Ä‘Æ°á»£c thá»±c thi.`,
+        `MÃ£ Ä‘á»™c Trojan lÃ  chÆ°Æ¡ng trÃ¬nh tá»± nhÃ¢n báº£n lÃ¢y qua máº¡ng mÃ  khÃ´ng cáº§n áº©n náº¥p trong tá»‡p khÃ¡c.`,
+        `SÃ¢u mÃ¡y tÃ­nh (Worm) lÃ  pháº§n má»m Ä‘á»™c láº­p tá»± Ä‘á»™ng lÃ¢y lan qua máº¡ng internet.`,
+        `CÃ i Ä‘áº·t pháº§n má»m báº£o vá»‡ giÃºp ngÄƒn ngá»«a vÃ  loáº¡i bá» mÃ£ Ä‘á»™c khá»i mÃ¡y tÃ­nh.`
+      ],[true,false,true,true],`a, c, d) ÄÃºng. b) Sai vÃ¬ Ä‘áº·c Ä‘iá»ƒm Ä‘Ã³ thuá»™c vá» SÃ¢u mÃ¡y tÃ­nh (Worm); Trojan áº©n mÃ¬nh trong á»©ng dá»¥ng há»£p phÃ¡p.`],
+      [20,2,`Cho cÃ¡c tÃ¬nh huá»‘ng vá» an toÃ n vÃ  báº£o máº­t thÃ´ng tin cÃ¡ nhÃ¢n trÃªn máº¡ng:`,[
+        `Khi nháº­n email chá»©a Ä‘Æ°á»ng link láº¡ yÃªu cáº§u nháº­p máº­t kháº©u cÃ¡ nhÃ¢n, ta nÃªn báº¥m vÃ o ngay Ä‘á»ƒ kiá»ƒm tra.`,
+        `Äá»“ng Ã½ káº¿t báº¡n vÃ  chia sáº» thÃ´ng tin cÃ¡ nhÃ¢n cho ngÆ°á»i láº¡ trÃªn máº¡ng lÃ  hÃ nh vi an toÃ n.`,
+        `Khi gáº·p ná»™i dung khÃ´ng phÃ¹ há»£p trÃªn máº¡ng, há»c sinh nÃªn lÆ°u báº±ng chá»©ng vÃ  bÃ¡o cho cha máº¹ hay tháº§y cÃ´.`,
+        `Sá»­ dá»¥ng máº­t kháº©u máº¡nh káº¿t há»£p xÃ¡c thá»±c 2 bÆ°á»›c giÃºp báº£o vá»‡ tÃ i khoáº£n cÃ¡ nhÃ¢n hiá»‡u quáº£.`
+      ],[false,false,true,true],`a) Sai vÃ¬ Ä‘Ã¢y lÃ  dáº¥u hiá»‡u lá»«a Ä‘áº£o Phishing. b) Sai vÃ¬ dá»… bá»‹ lá»™ thÃ´ng tin cÃ¡ nhÃ¢n. c, d) ÄÃºng.`],
+      [21,2,`Khi sá»­ dá»¥ng dá»‹ch vá»¥ Google Translate vÃ  Kho há»c liá»‡u má»Ÿ igiaoduc.vn:`,[
+        `Google Translate chá»‰ há»— trá»£ dá»‹ch vÄƒn báº£n ngáº¯n, khÃ´ng thá»ƒ dá»‹ch tá»‡p tÃ i liá»‡u Word hay PDF.`,
+        `Kho há»c liá»‡u má»Ÿ igiaoduc.vn do Bá»™ GiÃ¡o dá»¥c vÃ  ÄÃ o táº¡o quáº£n lÃ½ cung cáº¥p bÃ i giáº£ng miá»…n phÃ­ cho há»c sinh.`,
+        `Há»c viá»‡n CÃ´ng nghá»‡ Massachusetts (MIT) lÃ  Ä‘Æ¡n vá»‹ khá»Ÿi xÆ°á»›ng phong trÃ o há»c liá»‡u má»Ÿ tá»« nÄƒm 2002.`,
+        `Káº¿t quáº£ dá»‹ch tá»± Ä‘á»™ng tá»« mÃ¡y luÃ´n chÃ­nh xÃ¡c 100% khÃ´ng cáº§n ngÆ°á»i dÃ¹ng kiá»ƒm tra láº¡i.`
+      ],[false,true,true,false],`a) Sai vÃ¬ Google Translate cÃ³ tÃ­nh nÄƒng TÃ i liá»‡u dá»‹ch cáº£ .docx, .pdf, .xlsx, .pptx. b, c) ÄÃºng. d) Sai vÃ¬ báº£n dá»‹ch mÃ¡y váº«n cÃ³ thá»ƒ sai ngá»¯ cáº£nh.`],
+      [22,2,`XÃ©t vai trÃ² cá»§a cÃ¡c thiáº¿t bá»‹ máº¡ng cÆ¡ báº£n:`,[
+        `Switch dÃ¹ng Ä‘á»ƒ káº¿t ná»‘i cÃ¡c mÃ¡y tÃ­nh trong cÃ¹ng má»™t máº¡ng LAN.`,
+        `Router cÃ³ chá»©c nÄƒng Ä‘á»‹nh tuyáº¿n dá»¯ liá»‡u giá»¯a cÃ¡c máº¡ng LAN khÃ¡c nhau hoáº·c káº¿t ná»‘i LAN vá»›i Internet.`,
+        `Modem chuyá»ƒn Ä‘á»•i tÃ­n hiá»‡u giá»¯a Ä‘Æ°á»ng truyá»n viá»…n thÃ´ng vÃ  máº¡ng mÃ¡y tÃ­nh.`,
+        `Router khÃ´ng thá»ƒ phÃ¡t sÃ³ng Wifi.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ háº§u háº¿t Router gia Ä‘Ã¬nh hiá»‡n nay Ä‘á»u tÃ­ch há»£p bá»™ phÃ¡t sÃ³ng khÃ´ng dÃ¢y Wi-Fi.`],
+      [23,2,`XÃ©t nguy cÆ¡ Phishing vÃ  tin giáº£ trÃªn khÃ´ng gian máº¡ng:`,[
+        `Phishing lÃ  thá»§ Ä‘oáº¡n giáº£ máº¡o thÆ°Æ¡ng hiá»‡u uy tÃ­n Ä‘á»ƒ dá»¥ náº¡n nhÃ¢n nháº­p thÃ´ng tin Ä‘Äƒng nháº­p/OTP.`,
+        `Tin giáº£ (Fake news) gÃ¢y hoang mang dÆ° luáº­n vÃ  vi pháº¡m quy Ä‘á»‹nh phÃ¡p luáº­t.`,
+        `Chia sáº» tin giáº£ lÃªn máº¡ng xÃ£ há»™i khÃ´ng bá»‹ xá»­ lÃ½ náº¿u ghi chÃº 'chá»‰ chia sáº» láº¡i'.`,
+        `Kiá»ƒm tra thÃ´ng tin tá»« bÃ¡o chÃ­ chÃ­nh thá»‘ng giÃºp phÃ²ng trÃ¡nh tin giáº£.`
+      ],[true,true,false,true],`a, b, d) ÄÃºng. c) Sai vÃ¬ hÃ nh vi phÃ¡t tÃ¡n, chia sáº» láº¡i thÃ´ng tin sai sá»± tháº­t váº«n bá»‹ xá»­ pháº¡t theo Nghá»‹ Ä‘á»‹nh 15/2020/NÄ-CP.`],
+      [24,2,`Khi truy cáº­p máº¡ng Wifi cÃ´ng cá»™ng khÃ´ng cÃ³ máº­t kháº©u:`,[
+        `Káº» xáº¥u cÃ³ thá»ƒ cháº·n báº¯t dá»¯ liá»‡u chÆ°a mÃ£ hÃ³a truyá»n qua Wifi cÃ´ng cá»™ng.`,
+        `KhÃ´ng nÃªn truy cáº­p cÃ¡c á»©ng dá»¥ng ngÃ¢n hÃ ng hay thÃ´ng tin quan trá»ng trÃªn Wifi cÃ´ng cá»™ng.`,
+        `Wifi cÃ´ng cá»™ng tá»± Ä‘á»™ng báº£o máº­t dá»¯ liá»‡u 100%.`,
+        `Máº¡ng Wifi cÃ´ng cá»™ng lÃ m há»ng pháº§n cá»©ng Ä‘iá»‡n thoáº¡i.`
+      ],[true,true,false,false],`a, b) ÄÃºng. c) Sai vÃ¬ Wifi má»Ÿ thÆ°á»ng khÃ´ng mÃ£ hÃ³a. d) Sai vÃ¬ Wifi cÃ´ng cá»™ng chá»‰ tiá»m áº©n rá»§i ro an toÃ n dá»¯ liá»‡u, khÃ´ng lÃ m há»ng pháº§n cá»©ng.`],
+      [25,2,`XÃ©t vá» khai thÃ¡c kho há»c liá»‡u má»Ÿ (OER):`,[
+        `OER cung cáº¥p tÃ i nguyÃªn giÃ¡o dá»¥c miá»…n phÃ­ cho cá»™ng Ä‘á»“ng.`,
+        `Trang igiaoduc.vn phÃ¢n loáº¡i bÃ i giáº£ng theo cáº¥p há»c vÃ  mÃ´n há»c.`,
+        `Há»c sinh cÃ³ thá»ƒ tá»± há»c qua cÃ¡c bÃ i giáº£ng Ä‘iá»‡n tá»­ trÃªn igiaoduc.vn.`,
+        `Táº¥t cáº£ ná»™i dung trÃªn kho há»c liá»‡u má»Ÿ Ä‘á»u pháº£i tráº£ phÃ­ báº£n quyá»n.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ báº£n cháº¥t cá»§a Há»c liá»‡u má»Ÿ (OER) lÃ  má»Ÿ vÃ  miá»…n phÃ­ tiáº¿p cáº­n.`],
 
-function initQuiz() {
-  let filtered = tin10Bank;
-  if (currentFilter === 'MC') filtered = tin10Bank.filter(q => q.type === 'MC');
-  else if (currentFilter === 'TF') filtered = tin10Bank.filter(q => q.type === 'TF');
+      // CHá»¦ Äá»€ 3 (26 - 30)
+      [26,3,`XÃ©t cÃ¡c quy Ä‘á»‹nh phÃ¡p luáº­t liÃªn quan Ä‘áº¿n á»©ng xá»­ trÃªn mÃ´i trÆ°á»ng sá»‘:`,[
+        `Luáº­t An ninh máº¡ng (2018) quy Ä‘á»‹nh cÃ¡c hÃ nh vi cáº¥m trÃªn khÃ´ng gian máº¡ng.`,
+        `Theo Nghá»‹ Ä‘á»‹nh 15/2020/NÄ-CP (Äiá»u 101), hÃ nh vi Ä‘Äƒng táº£i hay chia sáº» thÃ´ng tin khÃ´ng Ä‘Ãºng sá»± tháº­t sáº½ bá»‹ xá»­ lÃ½.`,
+        `ÄÄƒng táº£i thÃ´ng tin khÃ´ng Ä‘Ãºng sá»± tháº­t trÃªn máº¡ng xÃ£ há»™i lÃ  hÃ nh vi vi pháº¡m quy Ä‘á»‹nh phÃ¡p luáº­t.`,
+        `MÃ´i trÆ°á»ng máº¡ng lÃ  mÃ´i trÆ°á»ng áº£o nÃªn ngÆ°á»i dÃ¹ng cÃ³ thá»ƒ tá»± do Ä‘Äƒng táº£i thÃ´ng tin chÆ°a kiá»ƒm chá»©ng.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ khÃ´ng gian máº¡ng váº«n chá»‹u sá»± Ä‘iá»u chá»‰nh cá»§a phÃ¡p luáº­t nhÆ° Ä‘á»i thá»±c.`],
+      [27,3,`Khi tÃ¬m hiá»ƒu vá» Quyá»n tÃ¡c giáº£ Ä‘á»‘i vá»›i tÃ¡c pháº©m sá»‘ theo Luáº­t Sá»Ÿ há»¯u trÃ­ tuá»‡:`,[
+        `Quyá»n tÃ¡c giáº£ bao gá»“m Quyá»n nhÃ¢n thÃ¢n vÃ  Quyá»n tÃ i sáº£n.`,
+        `Quyá»n nhÃ¢n thÃ¢n bao gá»“m quyá»n Ä‘áº·t tÃªn cho tÃ¡c pháº©m, Ä‘á»©ng tÃªn tÃ¡c giáº£ vÃ  báº£o vá»‡ sá»± toÃ n váº¹n cá»§a tÃ¡c pháº©m.`,
+        `TÃ¡c giáº£ cÃ³ thá»ƒ bÃ¡n hoáº·c chuyá»ƒn nhÆ°á»£ng quyá»n Ä‘á»©ng tÃªn tÃ¡c giáº£ cho ngÆ°á»i khÃ¡c Ä‘á»ƒ láº¥y tiá»n.`,
+        `Quyá»n tÃ i sáº£n cho phÃ©p chá»§ sá»Ÿ há»¯u nháº­n tiá»n báº£n quyá»n khi tÃ¡c pháº©m Ä‘Æ°á»£c sao chÃ©p hoáº·c phÃ¢n phá»‘i.`
+      ],[true,true,false,true],`a, b, d) ÄÃºng. c) Sai vÃ¬ quyá»n nhÃ¢n thÃ¢n gáº¯n liá»n vÄ©nh viá»…n vá»›i tÃ¡c giáº£ vÃ  khÃ´ng thá»ƒ chuyá»ƒn nhÆ°á»£ng (trá»« quyá»n cÃ´ng bá»‘).`],
+      [28,3,`Cho cÃ¡c hÃ nh vi liÃªn quan Ä‘áº¿n báº£n quyá»n sáº£n pháº©m sá»‘:`,[
+        `Tá»± Ã½ can thiá»‡p mÃ£ pháº§n má»m tráº£ phÃ­ Ä‘á»ƒ sá»­ dá»¥ng miá»…n phÃ­ lÃ  hÃ nh vi vi pháº¡m báº£n quyá»n.`,
+        `TrÃ­ch dáº«n má»™t Ä‘oáº¡n ngáº¯n vÄƒn báº£n vÃ  ghi rÃµ nguá»“n gá»‘c, tÃªn tÃ¡c giáº£ trong bÃ i nghiÃªn cá»©u lÃ  há»£p phÃ¡p.`,
+        `Sao chÃ©p bÃ i viáº¿t cá»§a ngÆ°á»i khÃ¡c rá»“i ghi tÃªn mÃ¬nh lÃ m tÃ¡c giáº£ lÃ  vi pháº¡m quyá»n nhÃ¢n thÃ¢n.`,
+        `Sá»­ dá»¥ng cÃ¡c pháº§n má»m mÃ£ nguá»“n má»Ÿ miá»…n phÃ­ theo Ä‘Ãºng giáº¥y phÃ©p phÃ¡t hÃ nh lÃ  vi pháº¡m phÃ¡p luáº­t.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ sá»­ dá»¥ng pháº§n má»m mÃ£ nguá»“n má»Ÿ tuÃ¢n thá»§ giáº¥y phÃ©p Ä‘i kÃ¨m lÃ  hoÃ n toÃ n há»£p phÃ¡p.`],
+      [29,3,`XÃ©t cÃ¡c biá»‡n phÃ¡p nÃ¢ng cao tÃ­nh an toÃ n vÃ  vÄƒn hÃ³a khi chia sáº» thÃ´ng tin trÃªn máº¡ng xÃ£ há»™i:`,[
+        `LuÃ´n kiá»ƒm chá»©ng tÃ­nh xÃ¡c thá»±c cá»§a thÃ´ng tin trÆ°á»›c khi chia sáº».`,
+        `TÃ´n trá»ng quyá»n sá»Ÿ há»¯u trÃ­ tuá»‡ vÃ  khÃ´ng phÃ¡t tÃ¡n cÃ¡c sáº£n pháº©m vi pháº¡m báº£n quyá»n.`,
+        `Sá»­ dá»¥ng Bá»™ quy táº¯c á»©ng xá»­ trÃªn máº¡ng xÃ£ há»™i (Quyáº¿t Ä‘á»‹nh 874/QÄ-BTTTT) lÃ m chuáº©n má»±c giao tiáº¿p.`,
+        `NÃªn chia sáº» cÃ¡c tin Ä‘á»“n chÆ°a kiá»ƒm chá»©ng Ä‘á»ƒ tÄƒng lÆ°á»£t tÆ°Æ¡ng tÃ¡c trÃªn trang cÃ¡ nhÃ¢n.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ lan truyá»n tin Ä‘á»“n chÆ°a kiá»ƒm chá»©ng lÃ  thiáº¿u vÄƒn hÃ³a vÃ  cÃ³ thá»ƒ vi pháº¡m phÃ¡p luáº­t.`],
+      [30,3,`Khi phÃ¢n biá»‡t giá»¯a mua báº£n quyá»n pháº§n má»m vÃ  mua quyá»n sá»­ dá»¥ng pháº§n má»m:`,[
+        `Mua quyá»n sá»­ dá»¥ng (license) chá»‰ cho phÃ©p ngÆ°á»i dÃ¹ng cháº¡y pháº§n má»m theo sá»‘ lÆ°á»£ng mÃ¡y quy Ä‘á»‹nh.`,
+        `Mua báº£n quyá»n pháº§n má»m (nhÆ° Google mua YouTube) cho phÃ©p sá»Ÿ há»¯u toÃ n bá»™ sáº£n pháº©m.`,
+        `Mua giáº¥y phÃ©p cho 1 mÃ¡y tÃ­nh rá»“i tá»± Ã½ cÃ i cho 10 mÃ¡y tÃ­nh khÃ¡c lÃ  há»£p phÃ¡p.`,
+        `Pháº§n má»m mÃ£ nguá»“n má»Ÿ (Freeware/Open source) Ä‘Æ°á»£c phÃ©p sá»­ dá»¥ng miá»…n phÃ­ theo Ä‘iá»u khoáº£n.`
+      ],[true,true,false,true],`a, b, d) ÄÃºng. c) Sai vÃ¬ cÃ i vÆ°á»£t sá»‘ lÆ°á»£ng mÃ¡y Ä‘Æ°á»£c cáº¥p phÃ©p lÃ  vi pháº¡m Ä‘iá»u khoáº£n báº£n quyá»n.`],
 
-  questions = JSON.parse(JSON.stringify(filtered));
-  shuffleArray(questions);
+      // CHá»¦ Äá»€ 5 (31 - 50)
+      [31,5,`Khi tÃ¬m hiá»ƒu vá» ngÃ´n ngá»¯ láº­p trÃ¬nh Python vÃ  mÃ´i trÆ°á»ng lÃ m viá»‡c IDLE:`,[
+        `Python lÃ  ngÃ´n ngá»¯ láº­p trÃ¬nh báº­c cao cÃº phÃ¡p Ä‘Æ¡n giáº£n, dá»… Ä‘á»c.`,
+        `Cá»­a sá»• gÃµ lá»‡nh trá»±c tiáº¿p cÃ³ dáº¥u nháº¯c >>> dÃ¹ng Ä‘á»ƒ cháº¡y thá»­ tá»«ng cÃ¢u lá»‡nh ngáº¯n.`,
+        `Cháº¿ Ä‘á»™ soáº¡n tháº£o cho phÃ©p viáº¿t chÆ°Æ¡ng trÃ¬nh gá»“m nhiá»u dÃ²ng vÃ  lÆ°u thÃ nh tá»‡p .py.`,
+        `MÃ£ nguá»“n Python báº¯t buá»™c pháº£i biÃªn dá»‹ch ra tá»‡p .exe trÆ°á»›c khi cháº¡y.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ Python lÃ  ngÃ´n ngá»¯ thÃ´ng dá»‹ch, thá»±c thi trá»±c tiáº¿p tá»‡p .py qua trÃ¬nh thÃ´ng dá»‹ch.`],
+      [32,5,`XÃ©t vá» quy táº¯c Ä‘áº·t tÃªn biáº¿n vÃ  gÃ¡n giÃ¡ trá»‹ trong Python:`,[
+        `TÃªn biáº¿n chá»‰ chá»©a chá»¯ cÃ¡i, chá»¯ sá»‘ vÃ  dáº¥u gáº¡ch dÆ°á»›i _, khÃ´ng báº¯t Ä‘áº§u báº±ng chá»¯ sá»‘.`,
+        `Python phÃ¢n biá»‡t chá»¯ hoa vÃ  chá»¯ thÆ°á»ng trong tÃªn biáº¿n (vÃ­ dá»¥ Hovaten khÃ¡c hovaten).`,
+        `CÃ³ thá»ƒ dÃ¹ng tá»« khÃ³a 'if' hoáº·c 'for' Ä‘á»ƒ Ä‘áº·t tÃªn biáº¿n.`,
+        `Lá»‡nh x = 5 gÃ¡n giÃ¡ trá»‹ sá»‘ nguyÃªn 5 cho biáº¿n x.`
+      ],[true,true,false,true],`a, b, d) ÄÃºng. c) Sai vÃ¬ tá»« khÃ³a (if, for, while...) khÃ´ng Ä‘Æ°á»£c dÃ¹ng lÃ m tÃªn biáº¿n.`],
+      [33,5,`Cho cÃ¡c phÃ©p toÃ¡n sá»‘ há»c trÃªn sá»‘ nguyÃªn vÃ  sá»‘ thá»±c trong Python:`,[
+        `PhÃ©p chia / luÃ´n tráº£ vá» káº¿t quáº£ kiá»ƒu sá»‘ thá»±c (float).`,
+        `PhÃ©p // láº¥y pháº§n nguyÃªn cá»§a phÃ©p chia sá»‘ nguyÃªn.`,
+        `PhÃ©p % láº¥y pháº§n dÆ° cá»§a phÃ©p chia.`,
+        `PhÃ©p toÃ¡n 2 ** 3 cho káº¿t quáº£ báº±ng 6.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ 2 ** 3 lÃ  lÅ©y thá»«a (2^3 = 8), khÃ´ng pháº£i 2 * 3 = 6.`],
+      [34,5,`Cho cÃ¡c phÃ©p toÃ¡n trÃªn xÃ¢u kÃ½ tá»± trong Python:`,[
+        `PhÃ©p + giá»¯a hai xÃ¢u kÃ½ tá»± lÃ  phÃ©p ná»‘i xÃ¢u.`,
+        `PhÃ©p * giá»¯a xÃ¢u kÃ½ tá»± vÃ  sá»‘ nguyÃªn n lÃ  phÃ©p láº·p xÃ¢u n láº§n.`,
+        `Biá»ƒu thá»©c 'AB' + 'CD' cho káº¿t quáº£ 'ABCD'.`,
+        `Biá»ƒu thá»©c 'A' * 3 cho káº¿t quáº£ 'AAA'.`
+      ],[true,true,true,true],`Cáº£ 4 má»‡nh Ä‘á» a, b, c, d Ä‘á»u Ä‘Ãºng theo quy táº¯c xá»­ lÃ½ chuá»—i (str) trong Python.`],
+      [35,5,`XÃ©t cÃ¡c lá»‡nh nháº­p/xuáº¥t vÃ  chuyá»ƒn Ä‘á»•i kiá»ƒu dá»¯ liá»‡u trong Python:`,[
+        `Lá»‡nh input('Nháº­p n: ') luÃ´n tráº£ vá» kiá»ƒu xÃ¢u kÃ½ tá»± (str).`,
+        `Äá»ƒ nháº­p sá»‘ nguyÃªn tá»« bÃ n phÃ­m, ta dÃ¹ng n = int(input()).`,
+        `Lá»‡nh int('12.5') cháº¡y bÃ¬nh thÆ°á»ng khÃ´ng bÃ¡o lá»—i.`,
+        `Lá»‡nh print(1, 2, 3) sáº½ in ra 1 2 3 trÃªn cÃ¹ng má»™t dÃ²ng phÃ¢n cÃ¡ch báº±ng dáº¥u cÃ¡ch.`
+      ],[true,true,false,true],`a, b, d) ÄÃºng. c) Sai vÃ¬ int('12.5') gÃ¢y lá»—i ValueError do '12.5' lÃ  dáº¡ng sá»‘ thá»±c.`],
+      [36,5,`Khi lÃ m viá»‡c vá»›i kiá»ƒu dá»¯ liá»‡u logic (bool) vÃ  phÃ©p so sÃ¡nh trong Python:`,[
+        `Kiá»ƒu bool chá»‰ nháº­n hai giÃ¡ trá»‹ True hoáº·c False.`,
+        `PhÃ©p so sÃ¡nh báº±ng nhau sá»­ dá»¥ng hai dáº¥u báº±ng ==.`,
+        `PhÃ©p so sÃ¡nh khÃ¡c nhau sá»­ dá»¥ng kÃ½ hiá»‡u !=.`,
+        `Biá»ƒu thá»©c 5 > 3 or 2 > 10 tráº£ vá» giÃ¡ trá»‹ False.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ 5 > 3 lÃ  True nÃªn True or False tráº£ vá» True.`],
+      [37,5,`XÃ©t cáº¥u trÃºc ráº½ nhÃ¡nh if / if-else trong Python:`,[
+        `Sau Ä‘iá»u kiá»‡n cá»§a lá»‡nh if hoáº·c else báº¯t buá»™c pháº£i cÃ³ dáº¥u hai cháº¥m :.`,
+        `CÃ¡c cÃ¢u lá»‡nh thuá»™c khá»‘i lá»‡nh cá»§a if báº¯t buá»™c pháº£i thá»¥t lá» tháº³ng hÃ ng.`,
+        `Náº¿u Ä‘iá»u kiá»‡n cá»§a lá»‡nh if Ä‘Ãºng thÃ¬ khá»‘i lá»‡nh sau if Ä‘Æ°á»£c thá»±c thi.`,
+        `Cáº¥u trÃºc if-else dáº¡ng thiáº¿u cÃ³ chá»©a tá»« khÃ³a else.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ ráº½ nhÃ¡nh dáº¡ng thiáº¿u chá»‰ cÃ³ nhÃ¡nh if, khÃ´ng cÃ³ tá»« khÃ³a else.`],
+      [38,5,`XÃ©t Ä‘oáº¡n chÆ°Æ¡ng trÃ¬nh Python sau:\nx = 8\nif x % 2 == 0:\n    y = x * 2\nelse:\n    y = x + 1`,[
+        `Biá»ƒu thá»©c x % 2 == 0 kiá»ƒm tra x lÃ  sá»‘ cháºµn.`,
+        `Do x = 8 lÃ  sá»‘ cháºµn nÃªn khá»‘i lá»‡nh sau if Ä‘Æ°á»£c thá»±c hiá»‡n.`,
+        `Sau khi cháº¡y Ä‘oáº¡n chÆ°Æ¡ng trÃ¬nh, biáº¿n y nháº­n giÃ¡ trá»‹ báº±ng 16.`,
+        `Náº¿u thay x = 7 thÃ¬ biáº¿n y sáº½ cÃ³ giÃ¡ trá»‹ báº±ng 14.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng (8Ã—2 = 16). d) Sai vÃ¬ náº¿u x = 7 (sá»‘ láº»), nhÃ¡nh else cháº¡y vÃ  y = 7 + 1 = 8.`],
+      [39,5,`Khi tÃ¬m hiá»ƒu vá» hÃ m range() trong Python:`,[
+        `HÃ m range(5) sinh ra dÃ£y sá»‘ gá»“m 0, 1, 2, 3, 4.`,
+        `HÃ m range(2, 6) sinh ra dÃ£y sá»‘ gá»“m 2, 3, 4, 5.`,
+        `HÃ m range(stop) báº¯t Ä‘áº§u tá»« sá»‘ 1.`,
+        `HÃ m range(1, 1) sinh ra dÃ£y gá»“m Ä‘Ãºng 1 pháº§n tá»­ lÃ  sá»‘ 1.`
+      ],[true,true,false,false],`a, b) ÄÃºng. c) Sai vÃ¬ range(stop) máº·c Ä‘á»‹nh báº¯t Ä‘áº§u tá»« 0. d) Sai vÃ¬ range(1, 1) cÃ³ start == stop nÃªn sinh dÃ£y rá»—ng.`],
+      [40,5,`XÃ©t cÃ¢u lá»‡nh láº·p for trong Python:\ns = 0\nfor i in range(1, 5):\n    s = s + i`,[
+        `VÃ²ng láº·p for trÃªn thá»±c hiá»‡n láº·p Ä‘Ãºng 4 láº§n vá»›i i nháº­n giÃ¡ trá»‹ 1, 2, 3, 4.`,
+        `Trong má»—i láº§n láº·p, giÃ¡ trá»‹ cá»§a biáº¿n i Ä‘Æ°á»£c cá»™ng tÃ­ch lÅ©y vÃ o biáº¿n s.`,
+        `Sau khi káº¿t thÃºc vÃ²ng láº·p, giÃ¡ trá»‹ cuá»‘i cÃ¹ng cá»§a biáº¿n s báº±ng 10.`,
+        `Náº¿u thay range(1, 5) thÃ nh range(5) thÃ¬ biáº¿n s cuá»‘i cÃ¹ng sáº½ báº±ng 15.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng (1+2+3+4=10). d) Sai vÃ¬ range(5) lÃ  0+1+2+3+4 = 10, khÃ´ng pháº£i 15.`],
+      [41,5,`XÃ©t cÃ¡c toÃ¡n tá»­ logic and, or, not trong Python:`,[
+        `Biá»ƒu thá»©c (A and B) chá»‰ Ä‘Ãºng khi cáº£ A vÃ  B Ä‘á»u Ä‘Ãºng.`,
+        `Biá»ƒu thá»©c (A or B) Ä‘Ãºng khi cÃ³ Ã­t nháº¥t má»™t trong hai A hoáº·c B Ä‘Ãºng.`,
+        `ToÃ¡n tá»­ not A Ä‘áº£o ngÆ°á»£c giÃ¡ trá»‹ logic cá»§a A.`,
+        `Biá»ƒu thá»©c not (5 > 2) tráº£ vá» giÃ¡ trá»‹ True.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ 5 > 2 lÃ  True nÃªn not True tráº£ vá» False.`],
+      [42,5,`XÃ©t Ä‘oáº¡n mÃ£ nháº­p sá»‘ tá»± nhiÃªn n vÃ  tÃ­nh tá»•ng cÃ¡c sá»‘ láº» tá»« 1 Ä‘áº¿n n:\nn = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    if i % 2 != 0:\n        tong = tong + i`,[
+        `HÃ m range(1, n + 1) Ä‘áº£m báº£o biáº¿n i xÃ©t Ä‘á»§ cÃ¡c sá»‘ tá»« 1 Ä‘áº¿n n.`,
+        `Äiá»u kiá»‡n i % 2 != 0 kiá»ƒm tra i lÃ  sá»‘ láº».`,
+        `Náº¿u nháº­p n = 5, biáº¿n tong cuá»‘i cÃ¹ng sáº½ cÃ³ giÃ¡ trá»‹ báº±ng 9 (1 + 3 + 5).`,
+        `Náº¿u nháº­p n = 4, biáº¿n tong cuá»‘i cÃ¹ng sáº½ báº±ng 10.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ vá»›i n = 4 cÃ¡c sá»‘ láº» lÃ  1 vÃ  3, nÃªn tong = 1 + 3 = 4.`],
+      [43,5,`Cho cÃ¡c vÃ­ dá»¥ vá» Ã©p kiá»ƒu dá»¯ liá»‡u trong Python:`,[
+        `Lá»‡nh float(5) tráº£ vá» káº¿t quáº£ 5.0.`,
+        `Lá»‡nh str(100) tráº£ vá» xÃ¢u kÃ½ tá»± '100'.`,
+        `Lá»‡nh int(3.99) tráº£ vá» sá»‘ nguyÃªn 3 (bá» pháº§n tháº­p phÃ¢n).`,
+        `Lá»‡nh int('abc') gÃ¡n giÃ¡ trá»‹ 0 cho biáº¿n.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ 'abc' khÃ´ng pháº£i chá»¯ sá»‘ nÃªn int('abc') bÃ¡o lá»—i ValueError.`],
+      [44,5,`XÃ©t quy táº¯c thá»¥t lá» trong Python:`,[
+        `Thá»¥t lá» dÃ¹ng Ä‘á»ƒ xÃ¡c Ä‘á»‹nh pháº¡m vi khá»‘i lá»‡nh trong Python.`,
+        `Má»—i cáº¥p thá»¥t lá» thÆ°á»ng dÃ¹ng 4 dáº¥u cÃ¡ch hoáº·c 1 phÃ­m Tab.`,
+        `Náº¿u cÃ¡c cÃ¢u lá»‡nh trong cÃ¹ng khá»‘i lá»‡nh thá»¥t lá» khÃ´ng tháº³ng hÃ ng, Python sáº½ bÃ¡o lá»—i IndentationError.`,
+        `Python sá»­ dá»¥ng cáº·p tá»« khÃ³a begin...end Ä‘á»ƒ Ä‘Ã¡nh dáº¥u khá»‘i lá»‡nh.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ Python khÃ´ng dÃ¹ng begin...end (Pascal) hay {} (C++), mÃ  dÃ¹ng thá»¥t lá».`],
+      [45,5,`XÃ©t bÃ i toÃ¡n Ä‘áº¿m cÃ¡c sá»‘ chia háº¿t cho 3 trong khoáº£ng tá»« 1 Ä‘áº¿n n:\ncount = 0\nfor k in range(1, n + 1):\n    if k % 3 == 0:\n        count = count + 1`,[
+        `Biáº¿n count Ä‘Æ°á»£c khá»Ÿi táº¡o báº±ng 0 Ä‘á»ƒ Ä‘áº¿m sá»‘ lÆ°á»£ng.`,
+        `PhÃ©p toÃ¡n k % 3 == 0 kiá»ƒm tra k lÃ  bá»™i cá»§a 3.`,
+        `Náº¿u n = 10, biáº¿n count sau khi láº·p sáº½ cÃ³ giÃ¡ trá»‹ báº±ng 3 (cÃ¡c sá»‘ 3, 6, 9).`,
+        `Náº¿u n = 12, biáº¿n count sáº½ báº±ng 3.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ khi n = 12 cÃ³ 4 sá»‘ chia háº¿t cho 3 lÃ  3, 6, 9, 12 nÃªn count = 4.`],
+      [46,5,`XÃ©t káº¿t quáº£ cÃ¡c lá»‡nh xuáº¥t dá»¯ liá»‡u báº±ng print():`,[
+        `Lá»‡nh print('A', 'B') xuáº¥t ra 'A B' (cÃ³ khoáº£ng tráº¯ng á»Ÿ giá»¯a).`,
+        `Lá»‡nh print('A' + 'B') xuáº¥t ra 'AB' (khÃ´ng cÃ³ khoáº£ng tráº¯ng).`,
+        `Lá»‡nh print('x =', 5) xuáº¥t ra 'x = 5'.`,
+        `Lá»‡nh print('Hello' * 0) in ra chá»¯ 'Hello'.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ nhÃ¢n xÃ¢u vá»›i 0 táº¡o ra xÃ¢u rá»—ng '', khÃ´ng in ra chá»¯ 'Hello'.`],
+      [47,5,`XÃ©t chÆ°Æ¡ng trÃ¬nh tÃ¬m sá»‘ lá»›n hÆ¡n trong hai sá»‘ a vÃ  b nháº­p tá»« bÃ n phÃ­m:\na = float(input('Nháº­p a: '))\nb = float(input('Nháº­p b: '))\nif a > b:\n    max_val = a\nelse:\n    max_val = b`,[
+        `HÃ m float(input()) giÃºp nháº­p sá»‘ thá»±c tá»« bÃ n phÃ­m.`,
+        `Náº¿u a = 7.5 vÃ  b = 9.2, biáº¿n max_val nháº­n giÃ¡ trá»‹ 9.2.`,
+        `Náº¿u a = b = 5.0, biáº¿n max_val nháº­n giÃ¡ trá»‹ 5.0.`,
+        `ChÆ°Æ¡ng trÃ¬nh bá»‹ lá»—i náº¿u nháº­p hai sá»‘ báº±ng nhau.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ náº¿u a == b, Ä‘iá»u kiá»‡n a > b lÃ  False, nhÃ¡nh else cháº¡y bÃ¬nh thÆ°á»ng vÃ  gÃ¡n max_val = b.`],
+      [48,5,`Cho Ä‘oáº¡n mÃ£ tÃ­nh tÃ­ch p = 1 * 2 * ... * n:\np = 1\nfor i in range(1, n + 1):\n    p = p * i`,[
+        `Biáº¿n p báº¯t buá»™c pháº£i khá»Ÿi táº¡o báº±ng 1 (khÃ´ng khá»Ÿi táº¡o báº±ng 0 vÃ¬ 0 nhÃ¢n máº¥y cÅ©ng báº±ng 0).`,
+        `Náº¿u n = 4, giÃ¡ trá»‹ p cuá»‘i cÃ¹ng báº±ng 24 (1 * 2 * 3 * 4).`,
+        `Náº¿u n = 5, giÃ¡ trá»‹ p cuá»‘i cÃ¹ng báº±ng 120.`,
+        `HÃ m range(1, n + 1) chá»‰ cháº¡y Ä‘áº¿n n - 1.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ range(1, n + 1) cháº¡y tá»« 1 Ä‘áº¿n (n + 1) - 1 = n.`],
+      [49,5,`XÃ©t cÃ¡c cÃ¢u lá»‡nh Ä‘iá»u khiá»ƒn luá»“ng trong Python:`,[
+        `CÃ¢u lá»‡nh if cho phÃ©p thá»±c thi cÃ¢u lá»‡nh cÃ³ Ä‘iá»u kiá»‡n.`,
+        `CÃ¢u lá»‡nh for thá»±c hiá»‡n láº·p vá»›i sá»‘ láº§n biáº¿t trÆ°á»›c.`,
+        `CÃ³ thá»ƒ lá»“ng cÃ¢u lá»‡nh if bÃªn trong cÃ¢u lá»‡nh for.`,
+        `Khá»‘i lá»‡nh else trong if-else luÃ´n luÃ´n Ä‘Æ°á»£c thá»±c hiá»‡n báº¥t ká»ƒ Ä‘iá»u kiá»‡n if Ä‘Ãºng hay sai.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ nhÃ¡nh else chá»‰ cháº¡y khi Ä‘iá»u kiá»‡n if cÃ³ giÃ¡ trá»‹ False.`],
+      [50,5,`XÃ©t tÃ­nh Ä‘Ãºng Ä‘áº¯n cá»§a cÃ¡c biá»ƒu thá»©c toÃ¡n há»c chuyá»ƒn sang Python:`,[
+        `Biá»ƒu thá»©c toÃ¡n há»c 3x + 5 chuyá»ƒn sang Python lÃ  3 * x + 5.`,
+        `Biá»ƒu thá»©c x^2 trong toÃ¡n há»c chuyá»ƒn sang Python lÃ  x ** 2.`,
+        `Biá»ƒu thá»©c |a - b| chuyá»ƒn sang Python cÃ³ thá»ƒ dÃ¹ng hÃ m abs(a - b).`,
+        `Biá»ƒu thá»©c 3x trong Python cÃ³ thá»ƒ viáº¿t nguyÃªn lÃ  3x mÃ  khÃ´ng cáº§n dáº¥u *.`
+      ],[true,true,true,false],`a, b, c) ÄÃºng. d) Sai vÃ¬ Python báº¯t buá»™c viáº¿t tÆ°á»ng minh dáº¥u nhÃ¢n *, náº¿u viáº¿t 3x sáº½ bÃ¡o lá»—i SyntaxError.`]
+    ];
 
-  userAnswers = questions.map(q => q.type === 'MC' ? null : [null, null, null, null]);
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const BANK = [
+      ...P1_RAW.map(q => ({
+        uid: `P1-${q[0]}`,
+        part: `P1`,
+        num: q[0],
+        topic: q[1],
+        stem: q[2],
+        options: q[3],
+        correct: q[4],
+        explain: q[5]
+      })),
+      ...P2_RAW.map(q => ({
+        uid: `P2-${q[0]}`,
+        part: `P2`,
+        num: q[0],
+        topic: q[1],
+        stem: q[2],
+        statements: q[3],
+        correctArr: q[4],
+        explain: q[5]
+      }))
+    ];
 
-  document.getElementById("qTotal").innerText = questions.length;
-  renderGrid();
-  renderQuestion(0);
-  startTimer();
-}
+    const LETTERS = [`A`, `B`, `C`, `D`];
+    const TF_LETTERS = [`a`, `b`, `c`, `d`];
 
-function startTimer() {
-  clearInterval(timerInterval);
-  timerInterval = setInterval(() => {
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      alert("Đã hết thời gian làm bài!");
-      submitQuiz();
-      return;
+    let appState = {
+      partFilter: `ALL`,
+      topicFilter: `ALL`,
+      studyMode: `practice`,
+      shuffleQ: false,
+      shuffleOpt: false,
+      durationSec: 2700,
+      remainingSec: 2700,
+      timerRunning: false,
+      submitted: false,
+      viewLayout: `single`,
+      statusFilter: `all`,
+      currentIdx: 0,
+      listPage: 0,
+      deckUids: [],
+      optPerm: {},      // uid -> [origIdx0, origIdx1, origIdx2, origIdx3]
+      answersP1: {},    // uid -> chosenOrigIdx (0..3)
+      answersP2: {},    // uid -> [true|false|null, ...]
+      bookmarks: {}     // uid -> true
+    };
+
+    let timerHandle = null;
+    let saveDebounce = null;
+
+    function seededShuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
     }
-    timeLeft--;
-    const mins = Math.floor(timeLeft / 60);
-    const secs = timeLeft % 60;
-    document.getElementById("timerDisplay").innerText = 
-      `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  }, 1000);
-}
 
-function renderQuestion(index) {
-  currentIndex = index;
-  document.getElementById("qIndex").innerText = index + 1;
-  const q = questions[index];
-
-  document.getElementById("qBadge").innerText = q.type === 'MC' ? "Phần I: Trắc nghiệm 4 lựa chọn" : "Phần II: Đúng / Sai";
-  document.getElementById("qTitle").innerText = `Câu ${index + 1}: ${q.q}`;
-
-  const mcBlock = document.getElementById("mcOptionsBlock");
-  const tfBlock = document.getElementById("tfTableBlock");
-  const explainBox = document.getElementById("explainBox");
-
-  if (q.type === 'MC') {
-    mcBlock.style.display = "block";
-    tfBlock.style.display = "none";
-    renderMCOptions(q, index);
-  } else {
-    mcBlock.style.display = "none";
-    tfBlock.style.display = "table";
-    renderTFRows(q, index);
-  }
-
-  if (isSubmitted) {
-    explainBox.style.display = "block";
-    explainBox.innerHTML = q.type === 'MC' ? 
-      `<strong>💡 Giải thích:</strong> ${q.explain}` : 
-      `<strong>💡 Giải thích chi tiết các ý:</strong><br>` + q.items.map((it, i) => `${['a','b','c','d'][i]}) ${it.explain}`).join('<br>');
-  } else {
-    explainBox.style.display = "none";
-  }
-
-  updateGridHighlight();
-}
-
-function renderMCOptions(q, index) {
-  const container = document.getElementById("mcOptionsBlock");
-  container.innerHTML = "";
-  const prefixes = ["A", "B", "C", "D"];
-
-  q.options.forEach((opt, i) => {
-    const li = document.createElement("li");
-    li.className = "option-item";
-    if (userAnswers[index] === i) li.classList.add("selected");
-
-    if (isSubmitted) {
-      if (i === q.answer) li.classList.add("correct");
-      else if (userAnswers[index] === i) li.classList.add("wrong");
+    function getByUid(uid) {
+      return BANK.find(item => item.uid === uid) || null;
     }
 
-    li.innerHTML = `<span class="prefix">${prefixes[i]}</span><span>${opt}</span>`;
-    if (!isSubmitted) {
-      li.onclick = () => {
-        userAnswers[index] = i;
-        renderQuestion(index);
-        updateGridStatus(index);
-      };
-    }
-    container.appendChild(li);
-  });
-}
-
-function renderTFRows(q, index) {
-  const tbody = document.getElementById("tfTableBody");
-  tbody.innerHTML = "";
-  const prefixes = ["a)", "b)", "c)", "d)"];
-
-  q.items.forEach((item, i) => {
-    const tr = document.createElement("tr");
-    const userVal = userAnswers[index][i];
-
-    let btnTrueClass = "tf-btn";
-    let btnFalseClass = "tf-btn";
-
-    if (userVal === true) btnTrueClass += " selected-true";
-    if (userVal === false) btnFalseClass += " selected-false";
-
-    if (isSubmitted) {
-      if (item.correct === true) btnTrueClass += " status-correct";
-      else if (userVal === true) btnTrueClass += " status-wrong";
-
-      if (item.correct === false) btnFalseClass += " status-correct";
-      else if (userVal === false) btnFalseClass += " status-wrong";
-    }
-
-    tr.innerHTML = `
-      <td><strong>${prefixes[i]}</strong> ${item.text}</td>
-      <td>
-        <div class="tf-btn-group">
-          <button class="${btnTrueClass}" ${isSubmitted ? 'disabled' : ''} onclick="selectTF(${index}, ${i}, true)">Đúng</button>
-          <button class="${btnFalseClass}" ${isSubmitted ? 'disabled' : ''} onclick="selectTF(${index}, ${i}, false)">Sai</button>
-        </div>
-      </td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
-
-function selectTF(qIdx, itemIdx, val) {
-  userAnswers[qIdx][itemIdx] = val;
-  renderQuestion(qIdx);
-  updateGridStatus(qIdx);
-}
-
-function renderGrid() {
-  const grid = document.getElementById("gridNav");
-  grid.innerHTML = "";
-  for (let i = 0; i < questions.length; i++) {
-    const btn = document.createElement("div");
-    btn.className = "grid-btn";
-    btn.id = `grid-btn-${i}`;
-    btn.innerText = i + 1;
-    btn.onclick = () => renderQuestion(i);
-    grid.appendChild(btn);
-  }
-}
-
-function updateGridStatus(idx) {
-  const btn = document.getElementById(`grid-btn-${idx}`);
-  const ans = userAnswers[idx];
-  let isAnswered = Array.isArray(ans) ? ans.some(v => v !== null) : ans !== null;
-  if (isAnswered) btn.classList.add("answered");
-  else btn.classList.remove("answered");
-}
-
-function updateGridHighlight() {
-  for (let i = 0; i < questions.length; i++) {
-    const btn = document.getElementById(`grid-btn-${i}`);
-    if (i === currentIndex) btn.classList.add("active");
-    else btn.classList.remove("active");
-  }
-}
-
-function changeQuestion(dir) {
-  const newIdx = currentIndex + dir;
-  if (newIdx >= 0 && newIdx < questions.length) {
-    renderQuestion(newIdx);
-  }
-}
-
-function confirmSubmit() {
-  if (confirm("Bạn có chắc chắn muốn nộp bài không?")) {
-    submitQuiz();
-  }
-}
-
-function submitQuiz() {
-  isSubmitted = true;
-  clearInterval(timerInterval);
-
-  let totalScore = 0;
-  let maxScore = questions.length;
-
-  questions.forEach((q, i) => {
-    if (q.type === 'MC') {
-      if (userAnswers[i] === q.answer) totalScore += 1;
-    } else {
-      let subCorrect = 0;
-      q.items.forEach((it, idx) => {
-        if (userAnswers[i][idx] === it.correct) subCorrect++;
+    function buildDeck(keepExistingOrder) {
+      let pool = BANK.filter(q => {
+        if (appState.partFilter === `P1` && q.part !== `P1`) return false;
+        if (appState.partFilter === `P2` && q.part !== `P2`) return false;
+        if (appState.topicFilter !== `ALL` && String(q.topic) !== appState.topicFilter) return false;
+        return true;
       });
-      if (subCorrect === 1) totalScore += 0.1;
-      else if (subCorrect === 2) totalScore += 0.25;
-      else if (subCorrect === 3) totalScore += 0.5;
-      else if (subCorrect === 4) totalScore += 1.0;
+
+      if (appState.partFilter === `MOCK45`) {
+        const p1Pool = pool.filter(q => q.part === `P1`);
+        const p2Pool = pool.filter(q => q.part === `P2`);
+        const pickedP1 = seededShuffle(p1Pool).slice(0, Math.min(24, p1Pool.length));
+        const pickedP2 = seededShuffle(p2Pool).slice(0, Math.min(4, p2Pool.length));
+        pool = [...pickedP1, ...pickedP2];
+      } else if (appState.shuffleQ && !keepExistingOrder) {
+        pool = seededShuffle(pool);
+      }
+
+      if (!keepExistingOrder || !appState.deckUids.length) {
+        appState.deckUids = pool.map(q => q.uid);
+      }
+      buildOptionPermutations(keepExistingOrder);
     }
-  });
 
-  const finalScore = ((totalScore / maxScore) * 10).toFixed(1);
-  document.getElementById("scoreBox").style.display = "block";
-  document.getElementById("scoreText").innerText = `Kết quả: ${finalScore} / 10 Điểm`;
-  document.getElementById("scoreDetail").innerText = `Bạn đạt ${totalScore.toFixed(2)} / ${maxScore} điểm thành phần.`;
+    function buildOptionPermutations(keepExisting) {
+      if (!keepExisting) appState.optPerm = {};
+      BANK.forEach(q => {
+        if (q.part !== `P1`) return;
+        if (keepExisting && appState.optPerm[q.uid]) return;
+        appState.optPerm[q.uid] = appState.shuffleOpt
+          ? seededShuffle([0, 1, 2, 3])
+          : [0, 1, 2, 3];
+      });
+    }
 
-  document.getElementById("btnSubmit").style.display = "none";
-  document.getElementById("btnRestart").style.display = "inline-block";
+    function getFilteredDeck() {
+      const base = appState.deckUids.map(getByUid).filter(Boolean);
+      if (appState.statusFilter === `marked`) {
+        return base.filter(q => !!appState.bookmarks[q.uid]);
+      }
+      if (appState.statusFilter === `wrong`) {
+        return base.filter(q => isQuestionWrong(q));
+      }
+      return base;
+    }
 
-  renderQuestion(currentIndex);
-}
+    function isQuestionAnswered(q) {
+      if (q.part === `P1`) return appState.answersP1[q.uid] !== undefined;
+      const ans = appState.answersP2[q.uid];
+      return Array.isArray(ans) && ans.some(v => v === true || v === false);
+    }
 
-function restartQuiz() {
-  isSubmitted = false;
-  currentIndex = 0;
-  timeLeft = 45 * 60;
-  document.getElementById("scoreBox").style.display = "none";
-  document.getElementById("btnSubmit").style.display = "inline-block";
-  document.getElementById("btnRestart").style.display = "none";
-  initQuiz();
-}
+    function isQuestionFullyAnswered(q) {
+      if (q.part === `P1`) return appState.answersP1[q.uid] !== undefined;
+      const ans = appState.answersP2[q.uid];
+      return Array.isArray(ans) && ans.length === 4 && ans.every(v => v === true || v === false);
+    }
 
-window.onload = initQuiz;
-</script>
+    function scoreQuestionMatrix(q) {
+      if (q.part === `P1`) {
+        const chosen = appState.answersP1[q.uid];
+        if (chosen === undefined) return { earned: 0, max: 0.25, correctCount: 0, totalCount: 1, state: `unanswered` };
+        const ok = chosen === q.correct;
+        return { earned: ok ? 0.25 : 0, max: 0.25, correctCount: ok ? 1 : 0, totalCount: 1, state: ok ? `correct` : `wrong` };
+      } else {
+        const ans = appState.answersP2[q.uid];
+        if (!Array.isArray(ans) || ans.every(v => v === null || v === undefined)) {
+          return { earned: 0, max: 1.0, correctCount: 0, totalCount: 4, state: `unanswered` };
+        }
+        let hits = 0;
+        for (let i = 0; i < 4; i++) {
+          if (ans[i] === q.correctArr[i]) hits++;
+        }
+        const table = [0, 0.1, 0.25, 0.5, 1.0];
+        const earned = table[hits];
+        const state = hits === 4 ? `correct` : (hits === 0 ? `wrong` : `partial`);
+        return { earned, max: 1.0, correctCount: hits, totalCount: 4, state };
+      }
+    }
+
+    function isQuestionWrong(q) {
+      if (!isQuestionAnswered(q)) return false;
+      const res = scoreQuestionMatrix(q);
+      return res.earned < res.max;
+    }
+
+    function showNotice(msg, isWarn) {
+      const banner = document.getElementById(`notice-banner`);
+      const text = document.getElementById(`notice-text`);
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove(`is-hidden`);
+      if (isWarn) banner.classList.add(`notice-strip--warn`);
+      else banner.classList.remove(`notice-strip--warn`);
+    }
+
+    function hideNotice() {
+      const banner = document.getElementById(`notice-banner`);
+      if (banner) banner.classList.add(`is-hidden`);
+    }
+
+    function formatTime(sec) {
+      if (sec <= 0 && appState.durationSec === 0) return `âˆž`;
+      const s = Math.max(0, sec);
+      const mm = String(Math.floor(s / 60)).padStart(2, `0`);
+      const ss = String(s % 60).padStart(2, `0`);
+      return `${mm}:${ss}`;
+    }
+
+    function persistState() {
+      if (saveDebounce) clearTimeout(saveDebounce);
+      saveDebounce = setTimeout(async () => {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+            await window.notebookAppApi.setAppState(appState);
+          }
+        } catch (e) {
+          // Ignore transient save errors
+        }
+      }, 150);
+    }
+
+    // =========================================================================
+    // TIMER CONTROLS
+    // =========================================================================
+    function startTimerLoop() {
+      stopTimerLoop();
+      if (appState.durationSec === 0) return;
+      appState.timerRunning = true;
+      timerHandle = setInterval(() => {
+        if (!appState.timerRunning) return;
+        appState.remainingSec--;
+        updateHud();
+        if (appState.remainingSec <= 0) {
+          appState.remainingSec = 0;
+          stopTimerLoop();
+          if (!appState.submitted) {
+            submitExam();
+            showNotice(`ÄÃ£ háº¿t thá»i gian lÃ m bÃ i! Há»‡ thá»‘ng Ä‘Ã£ tá»± Ä‘á»™ng ná»™p bÃ i vÃ  cháº¥m Ä‘iá»ƒm theo ma tráº­n.`, true);
+          }
+        }
+      }, 1000);
+      updateHud();
+    }
+
+    function stopTimerLoop() {
+      appState.timerRunning = false;
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+      updateHud();
+    }
+
+    function toggleTimer() {
+      if (appState.durationSec === 0) {
+        showNotice(`Báº¡n Ä‘ang chá»n cháº¿ Ä‘á»™ KhÃ´ng giá»›i háº¡n thá»i gian.`, false);
+        return;
+      }
+      if (appState.submitted) {
+        showNotice(`BÃ i thi Ä‘Ã£ Ä‘Æ°á»£c ná»™p. Nháº¥n "LÃ m láº¡i" Ä‘á»ƒ báº¯t Ä‘áº§u lÆ°á»£t má»›i.`, false);
+        return;
+      }
+      if (appState.timerRunning) {
+        stopTimerLoop();
+      } else {
+        startTimerLoop();
+      }
+      persistState();
+    }
+
+    function changeDuration() {
+      const sel = document.getElementById(`sel-duration`);
+      if (!sel) return;
+      appState.durationSec = parseInt(sel.value, 10) || 0;
+      appState.remainingSec = appState.durationSec;
+      stopTimerLoop();
+      updateHud();
+      persistState();
+    }
+
+    // =========================================================================
+    // CONFIG & FILTER HANDLERS (Hoisted function declarations)
+    // =========================================================================
+    function applyConfig() {
+      const pSel = document.getElementById(`sel-part`);
+      const tSel = document.getElementById(`sel-topic`);
+      if (pSel) appState.partFilter = pSel.value;
+      if (tSel) appState.topicFilter = tSel.value;
+      appState.currentIdx = 0;
+      appState.listPage = 0;
+      appState.statusFilter = `all`;
+      buildDeck(false);
+      syncTabButtons();
+      renderAll();
+      persistState();
+    }
+
+    function changeStudyMode() {
+      const sel = document.getElementById(`sel-study-mode`);
+      if (!sel) return;
+      appState.studyMode = sel.value;
+      updateHud();
+      renderQuestionArea();
+      renderPalette();
+      persistState();
+    }
+
+    function toggleShuffleQuestions() {
+      const chk = document.getElementById(`chk-shuffle-q`);
+      appState.shuffleQ = !!(chk && chk.checked);
+      appState.currentIdx = 0;
+      appState.listPage = 0;
+      buildDeck(false);
+      renderAll();
+      persistState();
+    }
+
+    function toggleShuffleOptions() {
+      const chk = document.getElementById(`chk-shuffle-opt`);
+      appState.shuffleOpt = !!(chk && chk.checked);
+      buildOptionPermutations(false);
+      renderQuestionArea();
+      persistState();
+    }
+
+    function reshuffleNow() {
+      const chkQ = document.getElementById(`chk-shuffle-q`);
+      if (chkQ) chkQ.checked = true;
+      appState.shuffleQ = true;
+      appState.currentIdx = 0;
+      appState.listPage = 0;
+      buildDeck(false);
+      renderAll();
+      showNotice(`ÄÃ£ xÃ¡o trá»™n láº¡i danh sÃ¡ch cÃ¢u há»i vÃ  Ä‘Ã¡p Ã¡n má»›i.`, false);
+      persistState();
+    }
+
+    function setViewLayout(layout) {
+      appState.viewLayout = layout;
+      syncTabButtons();
+      renderQuestionArea();
+      persistState();
+    }
+
+    function setStatusFilter(filter) {
+      appState.statusFilter = filter;
+      appState.currentIdx = 0;
+      appState.listPage = 0;
+      syncTabButtons();
+      renderAll();
+      persistState();
+    }
+
+    function syncTabButtons() {
+      const map = {
+        'tab-single': appState.viewLayout === `single`,
+        'tab-list': appState.viewLayout === `list`,
+        'tab-wrong': appState.statusFilter === `wrong`,
+        'tab-marked': appState.statusFilter === `marked`,
+        'tab-all': appState.statusFilter === `all`
+      };
+      Object.keys(map).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle(`is-active`, map[id]);
+      });
+    }
+
+    function reviewIncorrect() {
+      setStatusFilter(`wrong`);
+      const filtered = getFilteredDeck();
+      if (!filtered.length) {
+        showNotice(`ChÆ°a cÃ³ cÃ¢u lÃ m sai nÃ o trong bá»™ lá»c hiá»‡n táº¡i.`, false);
+      }
+    }
+
+    function submitExam() {
+      appState.submitted = true;
+      stopTimerLoop();
+      renderAll();
+      renderScorePanel();
+      const panel = document.getElementById(`score-panel`);
+      if (panel) panel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      persistState();
+    }
+
+    function handleReset(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Nháº¥n láº§n ná»¯a Ä‘á»ƒ xÃ¡c nháº­n`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (span) span.textContent = `LÃ m láº¡i`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `LÃ m láº¡i`;
+
+      appState.answersP1 = {};
+      appState.answersP2 = {};
+      appState.bookmarks = {};
+      appState.submitted = false;
+      appState.remainingSec = appState.durationSec;
+      appState.currentIdx = 0;
+      appState.listPage = 0;
+      appState.statusFilter = `all`;
+      stopTimerLoop();
+      const panel = document.getElementById(`score-panel`);
+      if (panel) panel.classList.add(`is-hidden`);
+      hideNotice();
+      buildDeck(false);
+      syncTabButtons();
+      renderAll();
+      persistState();
+    }
+
+    // =========================================================================
+    // ANSWERING & NAVIGATION
+    // =========================================================================
+    function pickP1(uid, origIdx) {
+      if (appState.submitted && appState.studyMode === `exam`) return;
+      appState.answersP1[uid] = origIdx;
+      renderAll();
+      if (appState.submitted) renderScorePanel();
+      persistState();
+    }
+
+    function pickP2(uid, stmtIdx, val) {
+      if (appState.submitted && appState.studyMode === `exam`) return;
+      if (!Array.isArray(appState.answersP2[uid])) {
+        appState.answersP2[uid] = [null, null, null, null];
+      }
+      appState.answersP2[uid][stmtIdx] = val;
+      renderAll();
+      if (appState.submitted) renderScorePanel();
+      persistState();
+    }
+
+    function toggleBookmark(uid) {
+      if (appState.bookmarks[uid]) delete appState.bookmarks[uid];
+      else appState.bookmarks[uid] = true;
+      renderAll();
+      persistState();
+    }
+
+    function toggleManualExplain(uid) {
+      const box = document.querySelector(`[data-explain-for="${uid}"]`);
+      if (box) box.classList.toggle(`is-hidden`);
+    }
+
+    function jumpTo(idx) {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      appState.currentIdx = Math.max(0, Math.min(idx, deck.length - 1));
+      if (appState.viewLayout === `list`) {
+        appState.listPage = Math.floor(appState.currentIdx / 20);
+      }
+      renderQuestionArea();
+      renderPalette();
+      persistState();
+    }
+
+    function stepQuestion(delta) {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      const next = Math.max(0, Math.min(appState.currentIdx + delta, deck.length - 1));
+      appState.currentIdx = next;
+      renderQuestionArea();
+      renderPalette();
+      persistState();
+    }
+
+    function changeListPage(delta) {
+      const deck = getFilteredDeck();
+      const totalPages = Math.max(1, Math.ceil(deck.length / 20));
+      appState.listPage = Math.max(0, Math.min(appState.listPage + delta, totalPages - 1));
+      renderQuestionArea();
+      persistState();
+    }
+
+    // =========================================================================
+    // RENDERING
+    // =========================================================================
+    function formatStemHtml(stem) {
+      const lines = stem.split(`\n`);
+      if (lines.length <= 1) return escapeHtml(stem);
+      const head = [];
+      const code = [];
+      let inCode = false;
+      lines.forEach(line => {
+        if (/^(a = |s = |p = |x = |n = |count = |for |if |else:|    )/.test(line)) {
+          inCode = true;
+        }
+        if (inCode && !line.startsWith(`Káº¿t quáº£`) && !line.startsWith(`Sau khi`) && !line.startsWith(`GiÃ¡ trá»‹`)) {
+          code.push(line);
+        } else {
+          if (inCode && (line.startsWith(`Káº¿t quáº£`) || line.startsWith(`Sau khi`) || line.startsWith(`GiÃ¡ trá»‹`))) {
+            inCode = false;
+          }
+          head.push(line);
+        }
+      });
+      if (!code.length) return escapeHtml(stem);
+      return `${escapeHtml(head.join(`\n`))}<code class="q-code">${escapeHtml(code.join(`\n`))}</code>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function shouldRevealFeedback(q) {
+      if (appState.submitted) return true;
+      if (appState.studyMode === `practice`) {
+        const autoChk = document.getElementById(`chk-auto-explain`);
+        if (autoChk && !autoChk.checked) return false;
+        return q.part === `P1` ? isQuestionAnswered(q) : isQuestionFullyAnswered(q);
+      }
+      return false;
+    }
+
+    function renderQuestionCard(q, idxInDeck) {
+      const reveal = shouldRevealFeedback(q);
+      const marked = !!appState.bookmarks[q.uid];
+      const partLabel = q.part === `P1` ? `Pháº§n I â€¢ CÃ¢u ${q.num}` : `Pháº§n II (ÄÃºng/Sai) â€¢ CÃ¢u ${q.num}`;
+      const topicLabel = TOPICS[q.topic] || ``;
+      const res = scoreQuestionMatrix(q);
+
+      let bodyHtml = ``;
+      if (q.part === `P1`) {
+        const perm = appState.optPerm[q.uid] || [0, 1, 2, 3];
+        const chosen = appState.answersP1[q.uid];
+        bodyHtml = `<div class="options-list">` + perm.map((origIdx, dispIdx) => {
+          const isPicked = chosen === origIdx;
+          const isCorrect = origIdx === q.correct;
+          let cls = `opt-btn`;
+          if (reveal) {
+            if (isCorrect) cls += ` is-correct`;
+            else if (isPicked) cls += ` is-wrong`;
+          } else if (isPicked) {
+            cls += ` is-selected`;
+          }
+          const badge = reveal
+            ? (isCorrect ? `<span class="tag tag--ok">ÄÃºng</span>` : (isPicked ? `<span class="tag tag--err">Sai</span>` : ``))
+            : ``;
+          return `
+            <button type="button" class="${cls}" onclick="pickP1('${q.uid}', ${origIdx})">
+              <span class="opt-letter">${LETTERS[dispIdx]}</span>
+              <span>${escapeHtml(q.options[origIdx])}</span>
+              <span>${badge}</span>
+            </button>
+          `;
+        }).join(``) + `</div>`;
+      } else {
+        const ans = Array.isArray(appState.answersP2[q.uid]) ? appState.answersP2[q.uid] : [null, null, null, null];
+        bodyHtml = `<div class="tf-list">` + q.statements.map((stmt, sIdx) => {
+          const picked = ans[sIdx];
+          const truth = q.correctArr[sIdx];
+          const showStmtResult = reveal || (appState.studyMode === `practice` && picked !== null && (!document.getElementById(`chk-auto-explain`) || document.getElementById(`chk-auto-explain`).checked));
+          let rowCls = `tf-row`;
+          if (showStmtResult && picked !== null) {
+            rowCls += picked === truth ? ` is-correct` : ` is-wrong`;
+          }
+          const trueCls = `tf-choice ${picked === true ? `is-picked-true` : ``}`;
+          const falseCls = `tf-choice ${picked === false ? `is-picked-false` : ``}`;
+          const truthNote = showStmtResult ? ` <span class="tag ${truth ? `tag--ok` : `tag--err`}">${truth ? `ÄÃ¡p Ã¡n: ÄÃšNG` : `ÄÃ¡p Ã¡n: SAI`}</span>` : ``;
+          return `
+            <div class="${rowCls}">
+              <div class="tf-text"><strong>${TF_LETTERS[sIdx]})</strong> ${escapeHtml(stmt)}${truthNote}</div>
+              <div class="tf-actions">
+                <button type="button" class="${trueCls}" onclick="pickP2('${q.uid}', ${sIdx}, true)">ÄÃºng</button>
+                <button type="button" class="${falseCls}" onclick="pickP2('${q.uid}', ${sIdx}, false)">Sai</button>
+              </div>
+            </div>
+          `;
+        }).join(``) + `</div>`;
+      }
+
+      const explainCls = reveal
+        ? (res.earned === res.max ? `explain-box explain-box--ok` : (res.state === `wrong` ? `explain-box explain-box--err` : `explain-box`))
+        : `explain-box is-hidden`;
+
+      const scoreBadge = reveal
+        ? `<span class="tag ${res.earned === res.max ? `tag--ok` : `tag--neutral`}">+${res.earned.toFixed(2).replace(`.`, `,`)} / ${res.max.toFixed(2).replace(`.`, `,`)}Ä‘</span>`
+        : ``;
+
+      return `
+        <article class="q-card">
+          <div class="q-card-top">
+            <div class="q-num-group">
+              <span class="q-index">CÃ¢u #${idxInDeck + 1} (${partLabel})</span>
+              <span class="tag tag--neutral">${escapeHtml(topicLabel)}</span>
+              ${scoreBadge}
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn--ghost btn--sm" onclick="toggleManualExplain('${q.uid}')">Giáº£i thÃ­ch</button>
+              <button type="button" class="btn ${marked ? `btn--primary` : `btn--ghost`} btn--sm" onclick="toggleBookmark('${q.uid}')">${marked ? `ÄÃ£ Ä‘Ã¡nh dáº¥u` : `ÄÃ¡nh dáº¥u`}</button>
+            </div>
+          </div>
+          <div class="q-stem">${formatStemHtml(q.stem)}</div>
+          ${bodyHtml}
+          <div class="${explainCls}" data-explain-for="${q.uid}">
+            <div class="explain-title">Giáº£i thÃ­ch chi tiáº¿t</div>
+            <p class="explain-body">${escapeHtml(q.explain)}</p>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderQuestionArea() {
+      const container = document.getElementById(`question-container`);
+      if (!container) return;
+      const deck = getFilteredDeck();
+      if (!deck.length) {
+        container.innerHTML = `
+          <div class="q-card">
+            <h3 class="config-title">KhÃ´ng cÃ³ cÃ¢u há»i nÃ o phÃ¹ há»£p vá»›i bá»™ lá»c</h3>
+            <p class="subtitle">HÃ£y thá»­ chá»n láº¡i "Hiá»‡n táº¥t cáº£" hoáº·c thay Ä‘á»•i Chá»§ Ä‘á» / Pháº§n thi á»Ÿ báº£ng cáº¥u hÃ¬nh phÃ­a trÃªn.</p>
+            <div class="q-footer">
+              <button type="button" class="btn btn--primary btn--sm" onclick="setStatusFilter('all')">Hiá»‡n táº¥t cáº£ cÃ¢u há»i</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.viewLayout === `single`) {
+        if (appState.currentIdx >= deck.length) appState.currentIdx = 0;
+        const q = deck[appState.currentIdx];
+        container.innerHTML = renderQuestionCard(q, appState.currentIdx) + `
+          <div class="q-footer">
+            <button type="button" class="btn btn--secondary" onclick="stepQuestion(-1)" ${appState.currentIdx === 0 ? `disabled` : ``}>â† CÃ¢u trÆ°á»›c</button>
+            <span class="hud-label">${appState.currentIdx + 1} / ${deck.length}</span>
+            <button type="button" class="btn btn--primary" onclick="stepQuestion(1)" ${appState.currentIdx >= deck.length - 1 ? `disabled` : ``}>CÃ¢u tiáº¿p theo â†’</button>
+          </div>
+        `;
+      } else {
+        const pageSize = 20;
+        const totalPages = Math.max(1, Math.ceil(deck.length / pageSize));
+        if (appState.listPage >= totalPages) appState.listPage = 0;
+        const start = appState.listPage * pageSize;
+        const slice = deck.slice(start, start + pageSize);
+        const cardsHtml = slice.map((q, i) => renderQuestionCard(q, start + i)).join(``);
+        container.innerHTML = `<div class="list-stack">${cardsHtml}</div>
+          <div class="q-footer">
+            <button type="button" class="btn btn--secondary" onclick="changeListPage(-1)" ${appState.listPage === 0 ? `disabled` : ``}>â† Trang trÆ°á»›c</button>
+            <span class="hud-label">Trang ${appState.listPage + 1} / ${totalPages} (${deck.length} cÃ¢u)</span>
+            <button type="button" class="btn btn--primary" onclick="changeListPage(1)" ${appState.listPage >= totalPages - 1 ? `disabled` : ``}>Trang sau â†’</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById(`palette-grid`);
+      const countEl = document.getElementById(`palette-count`);
+      if (!grid || !countEl) return;
+      const deck = getFilteredDeck();
+      countEl.textContent = `${deck.length} cÃ¢u`;
+
+      grid.innerHTML = deck.map((q, idx) => {
+        let cls = `pal-btn`;
+        if (idx === appState.currentIdx && appState.viewLayout === `single`) cls += ` is-current`;
+        const showGrade = appState.submitted || (appState.studyMode === `practice` && isQuestionAnswered(q));
+        if (showGrade && isQuestionAnswered(q)) {
+          const res = scoreQuestionMatrix(q);
+          if (res.state === `correct`) cls += ` is-correct`;
+          else if (res.state === `partial`) cls += ` is-partial`;
+          else if (res.state === `wrong`) cls += ` is-wrong`;
+        } else if (isQuestionAnswered(q)) {
+          cls += ` is-answered`;
+        }
+        const dot = appState.bookmarks[q.uid] ? `<span class="pal-dot" aria-hidden="true"></span>` : ``;
+        return `<button type="button" class="${cls}" onclick="jumpTo(${idx})" title="CÃ¢u ${idx + 1}">${idx + 1}${dot}</button>`;
+      }).join(``);
+    }
+
+    function computeMatrixSummary() {
+      const base = appState.deckUids.map(getByUid).filter(Boolean);
+      const summary = {
+        p1: { count: 0, fullCorrect: 0, earned: 0, max: 0 },
+        p2: { count: 0, fullCorrect: 0, earned: 0, max: 0 },
+        topics: {
+          1: { count: 0, fullCorrect: 0, earned: 0, max: 0 },
+          2: { count: 0, fullCorrect: 0, earned: 0, max: 0 },
+          3: { count: 0, fullCorrect: 0, earned: 0, max: 0 },
+          5: { count: 0, fullCorrect: 0, earned: 0, max: 0 }
+        },
+        totalEarned: 0,
+        totalMax: 0
+      };
+
+      base.forEach(q => {
+        const res = scoreQuestionMatrix(q);
+        const bucket = q.part === `P1` ? summary.p1 : summary.p2;
+        bucket.count++;
+        if (res.state === `correct`) bucket.fullCorrect++;
+        bucket.earned += res.earned;
+        bucket.max += res.max;
+
+        const tBucket = summary.topics[q.topic];
+        if (tBucket) {
+          tBucket.count++;
+          if (res.state === `correct`) tBucket.fullCorrect++;
+          tBucket.earned += res.earned;
+          tBucket.max += res.max;
+        }
+        summary.totalEarned += res.earned;
+        summary.totalMax += res.max;
+      });
+      return summary;
+    }
+
+    function renderScorePanel() {
+      const panel = document.getElementById(`score-panel`);
+      const tbody = document.getElementById(`matrix-tbody`);
+      const headline = document.getElementById(`score-headline`);
+      if (!panel || !tbody || !headline) return;
+
+      panel.classList.remove(`is-hidden`);
+      const s = computeMatrixSummary();
+      const scale10 = s.totalMax > 0 ? (s.totalEarned / s.totalMax) * 10 : 0;
+      headline.textContent = `Tá»•ng Ä‘iá»ƒm ma tráº­n: ${s.totalEarned.toFixed(2).replace(`.`, `,`)} / ${s.totalMax.toFixed(2).replace(`.`, `,`)}Ä‘ (Thang 10: ${scale10.toFixed(2).replace(`.`, `,`)})`;
+
+      const rows = [
+        [`Pháº§n I â€” Tráº¯c nghiá»‡m 4 lá»±a chá»n (0,25Ä‘/cÃ¢u)`, s.p1],
+        [`Pháº§n II â€” ÄÃºng/Sai lÅ©y tiáº¿n (0,1 / 0,25 / 0,5 / 1,0Ä‘)`, s.p2],
+        [`Chá»§ Ä‘á» 1: MÃ¡y tÃ­nh & XÃ£ há»™i tri thá»©c`, s.topics[1]],
+        [`Chá»§ Ä‘á» 2: Máº¡ng mÃ¡y tÃ­nh & Internet`, s.topics[2]],
+        [`Chá»§ Ä‘á» 3: Äáº¡o Ä‘á»©c, PhÃ¡p luáº­t & VÄƒn hÃ³a sá»‘`, s.topics[3]],
+        [`Chá»§ Ä‘á» 5: Láº­p trÃ¬nh Python cÆ¡ báº£n`, s.topics[5]]
+      ].filter(r => r[1].count > 0);
+
+      tbody.innerHTML = rows.map(([label, d]) => `
+        <tr>
+          <td>${label}</td>
+          <td class="num-col">${d.count}</td>
+          <td class="num-col">${d.fullCorrect}</td>
+          <td class="num-col">${d.earned.toFixed(2).replace(`.`, `,`)}</td>
+          <td class="num-col">${d.max.toFixed(2).replace(`.`, `,`)}</td>
+        </tr>
+      `).join(``) + `
+        <tr>
+          <td><strong>Tá»”NG Cá»˜NG Äá»€ THI</strong></td>
+          <td class="num-col"><strong>${s.p1.count + s.p2.count}</strong></td>
+          <td class="num-col"><strong>${s.p1.fullCorrect + s.p2.fullCorrect}</strong></td>
+          <td class="num-col"><strong>${s.totalEarned.toFixed(2).replace(`.`, `,`)}</strong></td>
+          <td class="num-col"><strong>${s.totalMax.toFixed(2).replace(`.`, `,`)}</strong></td>
+        </tr>
+      `;
+    }
+
+    function updateHud() {
+      const timerEl = document.getElementById(`hud-timer`);
+      const timerStatusEl = document.getElementById(`hud-timer-status`);
+      const timerTile = document.getElementById(`tile-timer`);
+      const timerBtn = document.getElementById(`btn-timer-toggle`);
+      const progEl = document.getElementById(`hud-progress`);
+      const progPctEl = document.getElementById(`hud-progress-pct`);
+      const matrixScoreEl = document.getElementById(`hud-matrix-score`);
+      const scale10El = document.getElementById(`hud-scale10`);
+      const scoreTile = document.getElementById(`tile-score`);
+      const bmEl = document.getElementById(`hud-bookmarks`);
+      const modeEl = document.getElementById(`hud-mode-label`);
+
+      if (timerEl) timerEl.textContent = formatTime(appState.remainingSec);
+      if (timerStatusEl) {
+        if (appState.durationSec === 0) timerStatusEl.textContent = `KhÃ´ng giá»›i háº¡n`;
+        else if (appState.submitted) timerStatusEl.textContent = `ÄÃ£ ná»™p bÃ i`;
+        else timerStatusEl.textContent = appState.timerRunning ? `Äang Ä‘áº¿m ngÆ°á»£c` : `Äang táº¡m dá»«ng`;
+      }
+      if (timerBtn) {
+        timerBtn.textContent = appState.timerRunning ? `Táº¡m dá»«ng Ä‘á»“ng há»“` : `Báº¯t Ä‘áº§u Ä‘áº¿m giá»`;
+      }
+      if (timerTile) {
+        timerTile.classList.remove(`hud-tile--warn`, `hud-tile--err`, `hud-tile--key`);
+        if (appState.durationSec > 0 && appState.remainingSec <= 180) timerTile.classList.add(`hud-tile--err`);
+        else if (appState.durationSec > 0 && appState.remainingSec <= 300) timerTile.classList.add(`hud-tile--warn`);
+        else timerTile.classList.add(`hud-tile--key`);
+      }
+
+      const base = appState.deckUids.map(getByUid).filter(Boolean);
+      const answeredCount = base.filter(isQuestionAnswered).length;
+      const totalCount = base.length;
+      if (progEl) progEl.textContent = `${answeredCount} / ${totalCount}`;
+      const pct = totalCount > 0 ? Math.round((answeredCount / totalCount) * 100) : 0;
+      if (progPctEl) progPctEl.textContent = `${pct}% cÃ¢u há»i Ä‘Ã£ chá»n`;
+
+      const showLiveScore = appState.submitted || appState.studyMode === `practice`;
+      if (matrixScoreEl && scale10El && scoreTile) {
+        if (showLiveScore && (answeredCount > 0 || appState.submitted)) {
+          const s = computeMatrixSummary();
+          const sc10 = s.totalMax > 0 ? (s.totalEarned / s.totalMax) * 10 : 0;
+          matrixScoreEl.textContent = `${s.totalEarned.toFixed(2).replace(`.`, `,`)} / ${s.totalMax.toFixed(2).replace(`.`, `,`)}`;
+          scale10El.textContent = `Quy Ä‘á»•i thang 10: ${sc10.toFixed(2).replace(`.`, `,`)}`;
+          scoreTile.classList.toggle(`hud-tile--ok`, sc10 >= 5);
+          scoreTile.classList.toggle(`hud-tile--err`, sc10 < 5 && appState.submitted);
+        } else {
+          matrixScoreEl.textContent = `â€”`;
+          scale10El.textContent = `Ná»™p bÃ i Ä‘á»ƒ xem Ä‘iá»ƒm`;
+          scoreTile.classList.remove(`hud-tile--ok`, `hud-tile--err`);
+        }
+      }
+
+      const bmCount = Object.keys(appState.bookmarks).filter(k => appState.bookmarks[k]).length;
+      if (bmEl) bmEl.textContent = String(bmCount);
+      if (modeEl) modeEl.textContent = `Cháº¿ Ä‘á»™: ${appState.studyMode === `practice` ? `Ã”n táº­p` : `Thi thá»­`}`;
+    }
+
+    function renderAll() {
+      updateHud();
+      renderPalette();
+      renderQuestionArea();
+    }
+
+    function exportSummary() {
+      const s = computeMatrixSummary();
+      const sc10 = s.totalMax > 0 ? (s.totalEarned / s.totalMax) * 10 : 0;
+      const lines = [
+        `Káº¾T QUáº¢ Ã”N Táº¬P TIN Há»ŒC 10 â€” Káº¾T Ná»I TRI THá»¨C`,
+        `Tá»•ng sá»‘ cÃ¢u trong Ä‘á»: ${s.p1.count + s.p2.count}`,
+        `Äiá»ƒm chuáº©n ma tráº­n: ${s.totalEarned.toFixed(2)} / ${s.totalMax.toFixed(2)}`,
+        `Quy Ä‘á»•i thang 10: ${sc10.toFixed(2)}`,
+        `Pháº§n I (Tráº¯c nghiá»‡m 4 lá»±a chá»n): ${s.p1.fullCorrect}/${s.p1.count} cÃ¢u Ä‘Ãºng (${s.p1.earned.toFixed(2)}Ä‘)`,
+        `Pháº§n II (ÄÃºng/Sai lÅ©y tiáº¿n): ${s.p2.fullCorrect}/${s.p2.count} cÃ¢u Ä‘áº¡t tá»‘i Ä‘a (${s.p2.earned.toFixed(2)}Ä‘)`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ket_qua_tin_hoc_10.txt`
+        });
+      } else {
+        showNotice(`Äiá»ƒm ma tráº­n hiá»‡n táº¡i: ${s.totalEarned.toFixed(2)}/${s.totalMax.toFixed(2)} (Thang 10: ${sc10.toFixed(2)}).`, false);
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && Array.isArray(saved.deckUids) && saved.deckUids.length) {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback to clean state
+      }
+
+      if (!appState.deckUids.length) {
+        buildDeck(false);
+      } else {
+        buildOptionPermutations(true);
+      }
+
+      const pSel = document.getElementById(`sel-part`);
+      const tSel = document.getElementById(`sel-topic`);
+      const dSel = document.getElementById(`sel-duration`);
+      const mSel = document.getElementById(`sel-study-mode`);
+      const chkQ = document.getElementById(`chk-shuffle-q`);
+      const chkO = document.getElementById(`chk-shuffle-opt`);
+
+      if (pSel) pSel.value = appState.partFilter;
+      if (tSel) tSel.value = appState.topicFilter;
+      if (dSel) dSel.value = String(appState.durationSec);
+      if (mSel) mSel.value = appState.studyMode;
+      if (chkQ) chkQ.checked = !!appState.shuffleQ;
+      if (chkO) chkO.checked = !!appState.shuffleOpt;
+
+      syncTabButtons();
+      renderAll();
+      if (appState.submitted) renderScorePanel();
+      if (appState.timerRunning && !appState.submitted) startTimerLoop();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
 </body>
 </html>
