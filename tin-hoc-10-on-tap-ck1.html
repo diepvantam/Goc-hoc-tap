@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập Tin học 10 - THPT Ba Chúc</title>
+  <style>
+    :root {
+      --primary: #1769aa;
+      --primary-dark: #0f4c7d;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #2c3e50;
+      --success: #2e7d32;
+      --error: #c62828;
+      --warning: #ed6c02;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 25px;
+    }
+    .back-link {
+      display: inline-block;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 15px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--primary-dark); }
+
+    header {
+      text-align: center;
+      border-bottom: 2px solid #eef2f6;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+    h1 { color: var(--primary); font-size: 1.8rem; }
+    h2 { font-size: 1.05rem; color: #555; margin-top: 5px; }
+
+    .quiz-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #e3f2fd;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    .timer { color: var(--warning); font-size: 1.15rem; }
+
+    .question-card {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .q-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .q-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+
+    /* Phần I: Trắc nghiệm 4 lựa chọn */
+    .options-list { list-style: none; }
+    .option-item {
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: all 0.2s;
+    }
+    .option-item:hover { border-color: var(--primary); background: #f0f7ff; }
+    .option-item.selected { border-color: var(--primary); background: #e3f2fd; font-weight: 600; }
+    .option-item.correct { border-color: var(--success); background: #e8f5e9; color: var(--success); }
+    .option-item.wrong { border-color: var(--error); background: #ffebee; color: var(--error); }
+    .prefix {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      text-align: center;
+      background: #eee;
+      border-radius: 50%;
+      margin-right: 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Phần II: Đúng / Sai */
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: white;
+    }
+    .tf-table th, .tf-table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    .tf-table th { background: #f0f4f8; text-align: center; }
+    .tf-btn-group { display: flex; gap: 8px; justify-content: center; }
+    .tf-btn {
+      padding: 6px 14px;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tf-btn.selected-true { background: #2196f3; color: white; border-color: #2196f3; }
+    .tf-btn.selected-false { background: #ff9800; color: white; border-color: #ff9800; }
+    .tf-btn.status-correct { background: var(--success) !important; color: white; }
+    .tf-btn.status-wrong { background: var(--error) !important; color: white; }
+
+    .explanation {
+      margin-top: 15px;
+      padding: 12px 15px;
+      background: #fff9c4;
+      border-left: 4px solid #fbc02d;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    button.btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    button.btn:hover { background: var(--primary-dark); }
+    .btn-submit { background: var(--success); }
+    .btn-submit:hover { background: #1b5e20; }
+    .btn-restart { background: var(--warning); }
+
+    .score-box {
+      text-align: center;
+      padding: 20px;
+      background: #e8f5e9;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .score-title { font-size: 1.5rem; color: var(--success); font-weight: bold; }
+
+    .grid-nav {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      margin-top: 25px;
+      padding-top: 15px;
+      border-top: 1px solid #ddd;
+    }
+    .grid-btn {
+      padding: 6px 0;
+      background: #eee;
+      color: #333;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid #ccc;
+    }
+    .grid-btn.answered { background: var(--primary); color: white; }
+    .grid-btn.active { border: 2px solid #000; font-weight: bold; }
+
+    @media (max-width: 600px) {
+      .grid-nav { grid-template-columns: repeat(5, 1fr); }
+      .quiz-bar { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back-link">‹ Quay lại Trang chủ</a>
+
+  <header>
+    <h1>GÓC HỌC TẬP - THPT BA CHÚC</h1>
+    <h2>ÔN TẬP TRẮC NGHIỆM TIN HỌC 10 (KẾT NỐI TRI THỨC)</h2>
+  </header>
+
+  <div id="scoreBox" class="score-box">
+    <div class="score-title" id="scoreText">Kết quả: 0 / 10 Điểm</div>
+    <p id="scoreDetail"></p>
+  </div>
+
+  <div class="quiz-bar">
+    <div>Câu hỏi: <span id="qIndex">1</span>/<span id="qTotal">0</span></div>
+    <div class="timer">Thời gian còn lại: <span id="timerDisplay">45:00</span></div>
+  </div>
+
+  <div id="quizContainer">
+    <div class="question-card">
+      <span class="q-badge" id="qBadge">Trắc nghiệm</span>
+      <div class="q-title" id="qTitle">Đang tải câu hỏi...</div>
+      
+      <!-- Khung Phần I: Trắc nghiệm 4 lựa chọn -->
+      <ul class="options-list" id="mcOptionsBlock" style="display:none;"></ul>
+
+      <!-- Khung Phần II: Đúng / Sai -->
+      <table class="tf-table" id="tfTableBlock" style="display:none;">
+        <thead>
+          <tr>
+            <th>Ý phát biểu</th>
+            <th style="width: 140px;">Lựa chọn</th>
+          </tr>
+        </thead>
+        <tbody id="tfTableBody"></tbody>
+      </table>
+
+      <div class="explanation" id="explainBox" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="btnPrev" onclick="changeQuestion(-1)">‹ Câu trước</button>
+    <button class="btn" id="btnNext" onclick="changeQuestion(1)">Câu sau ›</button>
+    <button class="btn btn-submit" id="btnSubmit" onclick="confirmSubmit()">Nộp bài</button>
+    <button class="btn btn-restart" id="btnRestart" onclick="restartQuiz()" style="display:none;">Làm lại đề mới</button>
+  </div>
+
+  <div class="grid-nav" id="gridNav"></div>
+</div>
+
+<script>
+// Dữ liệu ngân hàng câu hỏi Tin học 10 trích xuất từ tài liệu ôn tập
+const tin10Questions = [
+  // PHẦN I: TRẮC NGHIỆM 4 LỰA CHỌN
+  {
+    type: "MC",
+    q: "Quá trình xử lý thông tin của máy tính gồm các bước theo đúng thứ tự là:",
+    options: [
+      "Xử lý dữ liệu -> Tiếp nhận dữ liệu -> Đưa ra kết quả.",
+      "Tiếp nhận dữ liệu -> Xử lý dữ liệu -> Đưa ra kết quả.",
+      "Đưa ra kết quả -> Tiếp nhận dữ liệu -> Xử lý dữ liệu.",
+      "Tiếp nhận dữ liệu -> Đưa ra kết quả -> Xử lý dữ liệu."
+    ],
+    answer: 1,
+    explain: "Máy tính tiếp nhận dữ liệu đầu vào (Input), tiến hành xử lý trong CPU, sau đó xuất kết quả (Output)."
+  },
+  {
+    type: "MC",
+    q: "Đơn vị đo lượng dữ liệu nhỏ nhất trong máy tính là gì?",
+    options: ["Byte", "Bit", "Kilobyte", "Megabyte"],
+    answer: 1,
+    explain: "Bit (Binary digit) là đơn vị lưu trữ nhỏ nhất mang giá trị 0 hoặc 1."
+  },
+  {
+    type: "MC",
+    q: "Một Byte bằng bao nhiêu Bit?",
+    options: ["2 bit", "8 bit", "10 bit", "16 bit"],
+    answer: 1,
+    explain: "Quy ước tiêu chuẩn: 1 Byte = 8 bits."
+  },
+  {
+    type: "MC",
+    q: "Thuật ngữ IoT là viết tắt của cụm từ tiếng Anh nào?",
+    options: ["Internet of Technology", "Internet of Things", "Information of Things", "Internet on Time"],
+    answer: 1,
+    explain: "IoT = Internet of Things (Internet vạn vật kết nối)."
+  },
+  {
+    type: "MC",
+    q: "Bảng mã Unicode được xây dựng nhằm mục đích chính là gì?",
+    options: [
+      "Thay thế hoàn toàn máy tính thế hệ cũ",
+      "Tạo bộ mã chung cho mọi quốc gia, giải quyết thiếu vị trí cho chữ có dấu và chữ tượng hình",
+      "Tăng tốc độ truyền dữ liệu trên mạng",
+      "Giảm dung lượng tệp văn bản"
+    ],
+    answer: 1,
+    explain: "Unicode là chuẩn mã hóa quốc tế thống nhất cho tất cả các ngôn ngữ trên thế giới."
+  },
+  {
+    type: "MC",
+    q: "Số nhị phân 10011 (hệ 2) đổi sang hệ thập phân có giá trị là bao nhiêu?",
+    options: ["17", "19", "21", "23"],
+    answer: 1,
+    explain: "10011_2 = 1*2^4 + 0*2^3 + 0*2^2 + 1*2^1 + 1*2^0 = 16 + 0 + 0 + 2 + 1 = 19."
+  },
+  {
+    type: "MC",
+    q: "Trong ngôn ngữ lập trình Python, câu lệnh nào dùng để xuất dữ liệu ra màn hình?",
+    options: ["input()", "print()", "export()", "write()"],
+    answer: 1,
+    explain: "Hàm print() dùng để hiển thị dữ liệu hoặc thông báo ra màn hình trong Python."
+  },
+  {
+    type: "MC",
+    q: "Tên biến nào sau đây VI PHẠM quy tắc đặt tên trong Python?",
+    options: ["_dem", "tong123", "2tong", "Hovaten"],
+    answer: 2,
+    explain: "Tên biến trong Python không được bắt đầu bằng chữ số (như 2tong)."
+  },
+  {
+    type: "MC",
+    q: "Phép toán chia lấy phần dư trong Python sử dụng ký hiệu nào?",
+    options: ["/", "//", "%", "mod"],
+    answer: 2,
+    explain: "Toán tử % dùng để tính phần dư của phép chia (ví dụ 17 % 5 = 2)."
+  },
+  {
+    type: "MC",
+    q: "Biểu thức 5 > 3 and 2 > 10 trong Python trả về giá trị nào?",
+    options: ["True", "False", "None", "Error"],
+    answer: 1,
+    explain: "Phép and yêu cầu cả hai vế đều True. Vì 2 > 10 là False nên toàn bộ biểu thức trả về False."
+  },
+
+  // PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI
+  {
+    type: "TF",
+    q: "Khi nghiên cứu về Khái niệm Thông tin và Dữ liệu trong Tin học 10:",
+    items: [
+      { text: "Thông tin là tất cả những gì mang lại hiểu biết cho con người.", correct: true, explain: "Đúng theo định nghĩa thông tin cơ bản." },
+      { text: "Dữ liệu là thông tin đã được đưa vào máy tính để xử lý.", correct: true, explain: "Dữ liệu là dạng biểu diễn thông tin trong máy tính." },
+      { text: "Từ một tập dữ liệu duy nhất, con người chỉ rút ra đúng một thông tin duy nhất.", correct: false, explain: "Một tập dữ liệu có thể được rút ra nhiều thông tin khác nhau tùy mục đích." },
+      { text: "Dữ liệu có tính độc lập tương đối với thông tin.", correct: true, explain: "Dữ liệu có thể lưu dưới nhiều dạng (chữ, số, ảnh, âm thanh)." }
+    ]
+  },
+  {
+    type: "TF",
+    q: "Xét các đặc điểm của thiết bị mạng và mô hình Điện toán đám mây:",
+    items: [
+      { text: "Mạng LAN là mạng cục bộ có phạm vi địa lý nhỏ như nhà ở, trường học.", correct: true, explain: "Mạng LAN kết nối thiết bị trong phạm vi hẹp." },
+      { text: "Switch dùng để kết nối các máy tính trong cùng một mạng LAN.", correct: true, explain: "Switch là bộ chuyển mạch nối nội bộ mạng LAN." },
+      { text: "SaaS (Phần mềm như dịch vụ) cho phép dùng ứng dụng qua web như Google Docs.", correct: true, explain: "Google Docs, Zoom là ví dụ điển hình của SaaS." },
+      { text: "Mạng Internet thuộc sở hữu riêng của một tập đoàn công nghệ duy nhất.", correct: false, explain: "Internet là mạng toàn cầu không thuộc sở hữu của riêng ai." }
+    ]
+  },
+  {
+    type: "TF",
+    q: "Xét các câu lệnh và quy tắc trong lập trình Python:",
+    items: [
+      { text: "Hàm input() luôn trả về dữ liệu kiểu xâu ký tự (str).", correct: true, explain: "Để lấy số nguyên cần ép kiểu int(input())." },
+      { text: "Lệnh int('12.5') chạy bình thường không gây ra lỗi.", correct: false, explain: "int('12.5') sẽ báo ValueError do '12.5' chứa dấu chấm thập phân." },
+      { text: "Hàm range(5) sinh ra dãy số gồm 0, 1, 2, 3, 4.", correct: true, explain: "range(n) chạy từ 0 đến n-1." },
+      { text: "Python phân biệt chữ hoa và chữ thường trong tên biến.", correct: true, explain: "Ví dụ: 'Tong' và 'tong' là 2 biến khác nhau." }
+    ]
+  }
+];
+
+let questions = [];
+let currentIndex = 0;
+let userAnswers = [];
+let isSubmitted = false;
+let timerInterval = null;
+let timeLeft = 45 * 60;
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+function initQuiz() {
+  questions = JSON.parse(JSON.stringify(tin10Questions));
+  shuffleArray(questions);
+
+  userAnswers = questions.map(q => q.type === 'MC' ? null : [null, null, null, null]);
+
+  document.getElementById("qTotal").innerText = questions.length;
+  renderGrid();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      alert("Đã hết thời gian làm bài!");
+      submitQuiz();
+      return;
+    }
+    timeLeft--;
+    const mins = Math.floor(timeLeft / 60);
+    const secs = timeLeft % 60;
+    document.getElementById("timerDisplay").innerText = 
+      `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  }, 1000);
+}
+
+function renderQuestion(index) {
+  currentIndex = index;
+  document.getElementById("qIndex").innerText = index + 1;
+  const q = questions[index];
+
+  document.getElementById("qBadge").innerText = q.type === 'MC' ? "Phần I: Trắc nghiệm 4 lựa chọn" : "Phần II: Đúng / Sai";
+  document.getElementById("qTitle").innerText = `Câu ${index + 1}: ${q.q}`;
+
+  const mcBlock = document.getElementById("mcOptionsBlock");
+  const tfBlock = document.getElementById("tfTableBlock");
+  const explainBox = document.getElementById("explainBox");
+
+  if (q.type === 'MC') {
+    mcBlock.style.display = "block";
+    tfBlock.style.display = "none";
+    renderMCOptions(q, index);
+  } else {
+    mcBlock.style.display = "none";
+    tfBlock.style.display = "table";
+    renderTFRows(q, index);
+  }
+
+  if (isSubmitted) {
+    explainBox.style.display = "block";
+    explainBox.innerHTML = q.type === 'MC' ? 
+      `<strong>💡 Giải thích:</strong> ${q.explain}` : 
+      `<strong>💡 Giải thích chi tiết các ý:</strong><br>` + q.items.map((it, i) => `${['a','b','c','d'][i]}) ${it.explain}`).join('<br>');
+  } else {
+    explainBox.style.display = "none";
+  }
+
+  updateGridHighlight();
+}
+
+function renderMCOptions(q, index) {
+  const container = document.getElementById("mcOptionsBlock");
+  container.innerHTML = "";
+  const prefixes = ["A", "B", "C", "D"];
+
+  q.options.forEach((opt, i) => {
+    const li = document.createElement("li");
+    li.className = "option-item";
+    if (userAnswers[index] === i) li.classList.add("selected");
+
+    if (isSubmitted) {
+      if (i === q.answer) li.classList.add("correct");
+      else if (userAnswers[index] === i) li.classList.add("wrong");
+    }
+
+    li.innerHTML = `<span class="prefix">${prefixes[i]}</span><span>${opt}</span>`;
+    if (!isSubmitted) {
+      li.onclick = () => {
+        userAnswers[index] = i;
+        renderQuestion(index);
+        updateGridStatus(index);
+      };
+    }
+    container.appendChild(li);
+  });
+}
+
+function renderTFRows(q, index) {
+  const tbody = document.getElementById("tfTableBody");
+  tbody.innerHTML = "";
+  const prefixes = ["a)", "b)", "c)", "d)"];
+
+  q.items.forEach((item, i) => {
+    const tr = document.createElement("tr");
+    const userVal = userAnswers[index][i];
+
+    let btnTrueClass = "tf-btn";
+    let btnFalseClass = "tf-btn";
+
+    if (userVal === true) btnTrueClass += " selected-true";
+    if (userVal === false) btnFalseClass += " selected-false";
+
+    if (isSubmitted) {
+      if (item.correct === true) btnTrueClass += " status-correct";
+      else if (userVal === true) btnTrueClass += " status-wrong";
+
+      if (item.correct === false) btnFalseClass += " status-correct";
+      else if (userVal === false) btnFalseClass += " status-wrong";
+    }
+
+    tr.innerHTML = `
+      <td><strong>${prefixes[i]}</strong> ${item.text}</td>
+      <td>
+        <div class="tf-btn-group">
+          <button class="${btnTrueClass}" ${isSubmitted ? 'disabled' : ''} onclick="selectTF(${index}, ${i}, true)">Đúng</button>
+          <button class="${btnFalseClass}" ${isSubmitted ? 'disabled' : ''} onclick="selectTF(${index}, ${i}, false)">Sai</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function selectTF(qIdx, itemIdx, val) {
+  userAnswers[qIdx][itemIdx] = val;
+  renderQuestion(qIdx);
+  updateGridStatus(qIdx);
+}
+
+function renderGrid() {
+  const grid = document.getElementById("gridNav");
+  grid.innerHTML = "";
+  for (let i = 0; i < questions.length; i++) {
+    const btn = document.createElement("div");
+    btn.className = "grid-btn";
+    btn.id = `grid-btn-${i}`;
+    btn.innerText = i + 1;
+    btn.onclick = () => renderQuestion(i);
+    grid.appendChild(btn);
+  }
+}
+
+function updateGridStatus(idx) {
+  const btn = document.getElementById(`grid-btn-${idx}`);
+  const ans = userAnswers[idx];
+  let isAnswered = Array.isArray(ans) ? ans.some(v => v !== null) : ans !== null;
+  if (isAnswered) btn.classList.add("answered");
+  else btn.classList.remove("answered");
+}
+
+function updateGridHighlight() {
+  for (let i = 0; i < questions.length; i++) {
+    const btn = document.getElementById(`grid-btn-${i}`);
+    if (i === currentIndex) btn.classList.add("active");
+    else btn.classList.remove("active");
+  }
+}
+
+function changeQuestion(dir) {
+  const newIdx = currentIndex + dir;
+  if (newIdx >= 0 && newIdx < questions.length) {
+    renderQuestion(newIdx);
+  }
+}
+
+function confirmSubmit() {
+  if (confirm("Bạn có chắc chắn muốn nộp bài thi không?")) {
+    submitQuiz();
+  }
+}
+
+function submitQuiz() {
+  isSubmitted = true;
+  clearInterval(timerInterval);
+
+  let totalScore = 0;
+  let maxScore = questions.length;
+
+  questions.forEach((q, i) => {
+    if (q.type === 'MC') {
+      if (userAnswers[i] === q.answer) totalScore += 1;
+    } else {
+      let subCorrect = 0;
+      q.items.forEach((it, idx) => {
+        if (userAnswers[i][idx] === it.correct) subCorrect++;
+      });
+      if (subCorrect === 1) totalScore += 0.1;
+      else if (subCorrect === 2) totalScore += 0.25;
+      else if (subCorrect === 3) totalScore += 0.5;
+      else if (subCorrect === 4) totalScore += 1.0;
+    }
+  });
+
+  const finalScore = ((totalScore / maxScore) * 10).toFixed(1);
+  document.getElementById("scoreBox").style.display = "block";
+  document.getElementById("scoreText").innerText = `Kết quả: ${finalScore} / 10 Điểm`;
+  document.getElementById("scoreDetail").innerText = `Bạn đạt ${totalScore.toFixed(2)} / ${maxScore} điểm thành phần.`;
+
+  document.getElementById("btnSubmit").style.display = "none";
+  document.getElementById("btnRestart").style.display = "inline-block";
+
+  renderQuestion(currentIndex);
+}
+
+function restartQuiz() {
+  isSubmitted = false;
+  currentIndex = 0;
+  timeLeft = 45 * 60;
+  document.getElementById("scoreBox").style.display = "none";
+  document.getElementById("btnSubmit").style.display = "inline-block";
+  document.getElementById("btnRestart").style.display = "none";
+  initQuiz();
+}
+
+window.onload = initQuiz;
+</script>
+</body>
+</html>
