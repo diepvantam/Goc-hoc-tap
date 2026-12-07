@@ -3,51 +3,236 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Góc học tập - THPT Ba Chúc</title>
+  <title>Góc Học Tập - THPT Ba Chúc</title>
   <style>
+    :root {
+      --primary: #1769aa;
+      --primary-dark: #0f4c7d;
+      --bg: #f0f4f8;
+      --card-bg: #ffffff;
+      --text: #2c3e50;
+      --sub-bg: #eef5fc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #f0f4f8;
-      text-align: center;
-      padding: 30px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
     }
+
     .container {
-      background: white;
+      background: var(--card-bg);
       max-width: 650px;
-      margin: 30px auto;
+      margin: 20px auto;
       padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      text-align: center;
     }
-    h1 { color: #1769aa; margin-bottom: 5px; }
-    h2 { color: #555; font-size: 1.1rem; margin-bottom: 15px; }
-    a.btn-link {
+
+    h1 { color: var(--primary); font-size: 2rem; margin-bottom: 5px; }
+    h2 { color: #555; font-size: 1.1rem; margin-bottom: 20px; font-weight: 500; }
+    p.welcome { margin-bottom: 25px; color: #666; }
+
+    /* Style cho các nút điều hướng chính */
+    .menu-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      padding: 14px 20px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 8px rgba(23, 105, 170, 0.25);
+    }
+
+    .menu-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Mũi tên chỉ báo đóng/mở */
+    .arrow {
+      transition: transform 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .menu-btn.active .arrow {
+      transform: rotate(180deg);
+    }
+
+    /* Khung chứa menu con Cấp 1 (Các Khối Lớp) */
+    .submenu-grade {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out;
+      background: var(--sub-bg);
+      border-radius: 10px;
+      margin-top: -5px;
+      margin-bottom: 10px;
+      padding: 0 15px;
+    }
+
+    .grade-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      background: #ffffff;
+      color: var(--primary-dark);
+      padding: 12px 18px;
+      margin: 10px 0;
+      border: 1.5px solid #b2d5f5;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .grade-btn:hover {
+      background: #e3f2fd;
+      border-color: var(--primary);
+    }
+
+    /* Khung chứa menu con Cấp 2 (Mục Ôn tập & Thi thử) */
+    .submenu-action {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 10px;
+      padding-left: 15px;
+    }
+
+    .action-link {
       display: block;
+      background: #ffffff;
+      color: #333;
+      padding: 10px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-align: left;
+      border-left: 4px solid var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+    }
+
+    .action-link:hover {
       background: #1769aa;
       color: white;
-      padding: 14px;
-      margin: 12px 0;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: background 0.2s;
+      padding-left: 20px;
     }
-    a.btn-link:hover { background: #0f4c7d; }
+
+    footer {
+      margin-top: 30px;
+      color: #777;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
+
   <div class="container">
     <h1>GÓC HỌC TẬP</h1>
     <h2>THPT Ba Chúc</h2>
-    <p>Chào mừng các em học sinh!</p>
-    
-    <!-- Liên kết chuyển sang trang trắc nghiệm Tin 11 -->
-    <a href="tin-hoc-11.html" class="btn-link">Môn Tin học 11 (Ôn tập CK1)</a>
-    <a href="#" class="btn-link">Giáo dục địa phương</a>
-    <a href="#" class="btn-link">Bài tập trực tuyến</a>
-    <a href="#" class="btn-link">Tài liệu học tập</a>
-    
-    <p style="margin-top: 20px; color: #777;">Chúc các em học tập tốt!</p>
+    <p class="welcome">Chào mừng các em học sinh đến với hệ thống ôn tập trực tuyến!</p>
+
+    <!-- NÚT CHÍNH 1: MÔN TIN HỌC (Menu Đa Cấp) -->
+    <button class="menu-btn" onclick="toggleMenu('tinHocMenu', this)">
+      <span>💻 Môn Tin học</span>
+      <span class="arrow">▼</span>
+    </button>
+
+    <!-- MENU CON CẤP 1: CÁC KHỐI LỚP 10, 11, 12 -->
+    <div id="tinHocMenu" class="submenu-grade">
+      
+      <!-- KHỐI TIN HỌC 10 -->
+      <button class="grade-btn" onclick="toggleMenu('tin10Action', this)">
+        <span>🔹 Tin học 10</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div id="tin10Action" class="submenu-action">
+        <a href="tin-hoc-10-on-tap-ck2.html" class="action-link">📝 Ôn tập cuối kì 2</a>
+        <a href="tin-hoc-10-thi-thu.html" class="action-link">⏱️ Thi thử</a>
+      </div>
+
+      <!-- KHỐI TIN HỌC 11 -->
+      <button class="grade-btn" onclick="toggleMenu('tin11Action', this)">
+        <span>🔹 Tin học 11</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div id="tin11Action" class="submenu-action">
+        <a href="tin-hoc-11-on-tap-ck2.html" class="action-link">📝 Ôn tập cuối kì 2</a>
+        <a href="tin-hoc-11-thi-thu.html" class="action-link">⏱️ Thi thử</a>
+      </div>
+
+      <!-- KHỐI TIN HỌC 12 -->
+      <button class="grade-btn" onclick="toggleMenu('tin12Action', this)">
+        <span>🔹 Tin học 12</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div id="tin12Action" class="submenu-action">
+        <a href="tin-hoc-12-on-tap-ck2.html" class="action-link">📝 Ôn tập cuối kì 2</a>
+        <a href="tin-hoc-12-thi-thu.html" class="action-link">⏱️ Thi thử</a>
+      </div>
+
+    </div>
+
+    <!-- CÁC MỤC KHÁC TRÊN TRANG CHỦ -->
+    <a href="#" class="menu-btn" style="justify-content: center;">
+      <span>🌾 Giáo dục địa phương</span>
+    </a>
+
+    <a href="#" class="menu-btn" style="justify-content: center;">
+      <span>✏️ Bài tập trực tuyến</span>
+    </a>
+
+    <a href="#" class="menu-btn" style="justify-content: center;">
+      <span>📚 Tài liệu học tập</span>
+    </a>
+
+    <footer>
+      Chúc các em học tập đạt kết quả cao!
+    </footer>
   </div>
+
+  <script>
+    // Hàm xử lý đóng/mở menu đa cấp hiệu ứng mượt mà
+    function toggleMenu(elementId, btnElement) {
+      const targetMenu = document.getElementById(elementId);
+      btnElement.classList.toggle('active');
+
+      if (targetMenu.style.maxHeight && targetMenu.style.maxHeight !== '0px') {
+        targetMenu.style.maxHeight = '0px';
+      } else {
+        // Tự động mở rộng độ cao theo nội dung thực tế
+        targetMenu.style.maxHeight = targetMenu.scrollHeight + 500 + 'px';
+      }
+
+      // Cập nhật lại chiều cao của menu cha (nếu có) để không bị đè chữ
+      const parentSubmenu = btnElement.closest('.submenu-grade');
+      if (parentSubmenu && parentSubmenu !== targetMenu) {
+        setTimeout(() => {
+          parentSubmenu.style.maxHeight = parentSubmenu.scrollHeight + 500 + 'px';
+        }, 100);
+      }
+    }
+  </script>
 </body>
 </html>
