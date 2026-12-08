@@ -599,7 +599,7 @@ function sendResultsToGoogleSheet(score10, rawScore) {
   const studentClass = document.getElementById("studentClass").value.trim();
   const statusEl = document.getElementById("sheetStatus");
 
-  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbzXiqyr_NgiyPI0FF23xYkYovrZ7Cvg0GlkBWD4UN4cPP49mH88bMxX4QOE_ep-E80T/exec")) {
     statusEl.innerText = "⚠️ Lưu ý: Chưa cấu hình liên kết Google Apps Script nên dữ liệu chưa được gửi tự động.";
     statusEl.style.color = "#ed6c02";
     return;
