@@ -3,2923 +3,647 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="tool">
-  <meta name="design-style" content="carbon">
-  <title>Thi thử Trắc nghiệm Tin học 10 — Kết nối tri thức</title>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <title>Thi Thử Tin Học 10 - THPT Ba Chúc</title>
   <style>
     :root {
-      color-scheme: light;
-
-      /* Page and surfaces (Carbon) */
-      --background: #ffffff;
-      --surface-container-low: #f4f4f4;
-      --surface-container: #f4f4f4;
-      --surface-container-high: #e0e0e0;
-
-      /* Ink */
-      --on-surface: #161616;
-      --on-surface-variant: #525252;
-
-      /* Rules */
-      --outline: #8d8d8d;
-      --outline-variant: #e0e0e0;
-
-      /* Accents */
-      --primary: #0f62fe;
-      --primary-hover: #0353e9;
-      --on-primary: #ffffff;
-      --primary-container: #d0e2ff;
-      --on-primary-container: #161616;
-      --secondary: #6f6f6f;
-      --tertiary: #198038;
-      --error: #da1e28;
-      --on-error: #ffffff;
-
-      /* Semantic tokens */
-      --positive: #198038;
-      --positive-bg: #defbe6;
-      --warning: #b28600;
-      --warning-bg: #fcf4d6;
-      --error-bg: #fff1f1;
-      --focus: #0f62fe;
-
-      /* Data series */
-      --data-1: #0f62fe;
-      --data-2: #6929c4;
-      --data-3: #005d5d;
-      --data-4: #9f1853;
-      --data-context: #8d8d8d;
-
-      /* Fonts */
-      --font-headline: 'IBM Plex Sans', sans-serif;
-      --font-body: 'IBM Plex Sans', sans-serif;
-      --font-label: 'IBM Plex Mono', monospace;
-
-      /* Shape */
-      --rounded: 0.125rem;
-      --rounded-lg: 0.25rem;
-      --rounded-full: 0.75rem;
-
-      /* Style effects */
-      --shadow-1: 0 2px 6px rgba(0, 0, 0, 0.1);
-      --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.12);
-      --rule: 1px solid var(--outline-variant);
-      --field-rule: 1px solid var(--outline);
-      --indicator: 2px solid var(--primary);
-
-      /* Type scale (Focused Tool) */
-      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
-      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      --label-size: 0.75rem;
-
-      /* Spacing scale (4pt base) */
-      --space-xs: 0.25rem;
-      --space-sm: 0.5rem;
-      --space-md: 1rem;
-      --space-lg: 1.5rem;
-      --space-xl: 2.5rem;
-      --space-2xl: 4rem;
-      --space-3xl: 6rem;
-
-      /* Motion */
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-      --dur-micro: 120ms;
-      --dur-short: 220ms;
-      --dur-long: 420ms;
+      --primary: #1769aa;
+      --primary-dark: #0f4c7d;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #2c3e50;
+      --success: #2e7d32;
+      --error: #c62828;
+      --warning: #ed6c02;
     }
-
-    /* Base reset */
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      overflow-x: clip;
-      margin: 0;
-      padding: 0;
-      background-color: var(--background);
-      color: var(--on-surface);
-      font-family: var(--font-body);
-      font-size: var(--body-size);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
     }
-    header { position: static !important; }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    .page-grid {
-      display: grid;
-      gap: var(--space-lg);
-      padding: var(--space-lg);
-      max-width: 1200px;
+    .container {
+      max-width: 950px;
       margin: 0 auto;
-      overflow: hidden;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 25px;
     }
-    .page-grid * { min-width: 0; }
-
-    /* Top utility bar & masthead */
-    .site-header {
-      border-bottom: var(--rule);
-      padding-bottom: var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .top-bar-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
     .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md) var(--space-xs) 0;
+      display: inline-block;
       color: var(--primary);
       text-decoration: none;
-      font-size: var(--body-size);
-      font-weight: 500;
-      transition: color var(--dur-micro) var(--ease-out);
-    }
-    .back-link:hover {
-      color: var(--primary-hover);
-      text-decoration: underline;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
-    }
-
-    .masthead-main {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-
-    .mono-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--on-surface-variant);
-      display: block;
-    }
-
-    .headline-display {
-      font-family: var(--font-headline);
-      font-size: var(--display-size);
-      font-weight: 300;
-      line-height: 1.18;
-      letter-spacing: 0;
-      margin: var(--space-xs) 0 0 0;
-      color: var(--on-surface);
-    }
-    .headline-display strong {
       font-weight: 600;
+      margin-bottom: 15px;
     }
+    .back-link:hover { color: var(--primary-dark); }
 
-    .headline-section {
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      font-weight: 300;
-      line-height: 1.25;
-      margin: 0;
-      color: var(--on-surface);
+    header {
+      text-align: center;
+      border-bottom: 2px solid #eef2f6;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
     }
-    .headline-section strong {
-      font-weight: 600;
-    }
+    h1 { color: var(--primary); font-size: 1.8rem; }
+    h2 { font-size: 1.05rem; color: #555; margin-top: 5px; }
 
-    .subtitle-text {
-      color: var(--on-surface-variant);
-      margin: var(--space-xs) 0 0 0;
-      max-width: 65ch;
-      font-size: var(--body-size);
+    .student-info-box {
+      background: #eef5fc;
+      border: 1.5px solid #b2d5f5;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
     }
-
-    /* Buttons (Carbon square corners, crisp states) */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
-      border-radius: 0;
-      border: 1px solid transparent;
-      cursor: pointer;
-      font-weight: 400;
-      font-size: var(--body-size);
-      line-height: 1.25;
-      text-align: left;
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    .student-info-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      font-size: 1.1rem;
     }
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: var(--on-primary);
-    }
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--primary-hover);
-    }
-    .btn-primary:active:not(:disabled) {
-      background-color: var(--on-surface);
-    }
-
-    .btn-secondary {
-      background-color: transparent;
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-    .btn-secondary:hover:not(:disabled) {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    .btn-ghost {
-      background-color: transparent;
-      color: var(--on-surface);
-      border-color: var(--outline-variant);
-      padding: var(--space-sm) var(--space-md);
-    }
-    .btn-ghost:hover:not(:disabled) {
-      background-color: var(--surface-container-low);
-    }
-
-    .btn-danger {
-      background-color: var(--error);
-      color: var(--on-error);
-    }
-    .btn-danger:hover:not(:disabled) {
-      background-color: var(--on-surface);
-    }
-
-    .btn-compact {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      gap: var(--space-sm);
-    }
-
-    /* Layers & Tiles */
-    .layer {
-      background-color: var(--surface-container);
-      border-radius: 0;
-      padding: var(--space-lg);
-    }
-    .layer-nested {
-      background-color: var(--surface-container-high);
-      padding: var(--space-md);
-    }
-
-    .kpi-grid {
+    .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-      gap: var(--space-sm);
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
     }
-
-    .kpi-tile {
-      background-color: var(--surface-container);
-      padding: var(--space-md);
+    .form-group {
       display: flex;
       flex-direction: column;
-      gap: var(--space-xs);
+      gap: 5px;
     }
-    .kpi-tile.is-key {
-      border-bottom: var(--indicator);
-    }
-    .kpi-tile.is-positive {
-      border-bottom: 2px solid var(--positive);
-    }
-    .kpi-tile.is-error {
-      border-bottom: 2px solid var(--error);
-    }
-
-    .kpi-value {
-      font-family: var(--font-label);
-      font-weight: 300;
-      font-size: 1.75rem;
-      line-height: 1.2;
-      font-variant-numeric: tabular-nums;
-      color: var(--on-surface);
-    }
-
-    .kpi-helper {
-      font-size: 0.8125rem;
-      color: var(--on-surface-variant);
-    }
-
-    /* Inputs */
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-    .field-label {
-      font-size: var(--label-size);
+    .form-group label {
       font-weight: 600;
-      color: var(--on-surface-variant);
-      display: block;
+      font-size: 0.9rem;
     }
-    .field-input {
-      width: 100%;
-      height: 44px;
-      background-color: var(--surface-container-low);
-      border: 0;
-      border-bottom: var(--field-rule);
-      border-radius: 0;
-      padding: 0 var(--space-md);
-      color: var(--on-surface);
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-    }
-    .field-input:focus {
-      outline: 2px solid var(--focus);
-      outline-offset: -2px;
-      background-color: var(--background);
-    }
-    .field-input.is-invalid {
-      border-bottom: 2px solid var(--error);
-      background-color: var(--error-bg);
-    }
-    .field-error {
-      font-size: 0.8125rem;
-      color: var(--error);
-      min-height: 1.2em;
+    .form-control {
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
     }
 
-    /* Notifications / Status banners */
-    .notice-strip {
-      background-color: var(--surface-container);
-      border-left: 3px solid var(--primary);
-      padding: var(--space-md);
+    .quiz-bar {
       display: flex;
-      align-items: flex-start;
-      gap: var(--space-md);
-    }
-    .notice-strip.is-positive {
-      border-left-color: var(--positive);
-      background-color: var(--positive-bg);
-    }
-    .notice-strip.is-warning {
-      border-left-color: var(--warning);
-      background-color: var(--warning-bg);
-    }
-    .notice-strip.is-error {
-      border-left-color: var(--error);
-      background-color: var(--error-bg);
-    }
-
-    /* Collapsible GAS Config Drawer */
-    .gas-drawer {
-      background-color: var(--surface-container);
-      border-left: 2px solid var(--primary);
-      padding: var(--space-lg);
-      display: none;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-    .gas-drawer.is-open {
-      display: flex;
-    }
-
-    .gas-input-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      gap: var(--space-sm);
-      align-items: end;
-    }
-
-    .code-block {
-      font-family: var(--font-label);
-      font-size: 0.8125rem;
-      line-height: 1.5;
-      background-color: var(--on-surface);
-      color: var(--background);
-      padding: var(--space-md);
-      overflow-x: auto;
-      margin: 0;
-      border-radius: 0;
-    }
-
-    /* Setup Layout (Asymmetric 8 + 4) */
-    .setup-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: var(--space-lg);
-      align-items: start;
-    }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-md);
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      min-height: 44px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .checkbox-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    /* Exam Workspace Layout (Main + Sidebar) */
-    .exam-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
-      gap: var(--space-lg);
-      align-items: start;
-    }
-
-    .mobile-exam-bar {
-      display: none;
-      background-color: var(--surface-container);
-      border-bottom: var(--indicator);
-      padding: var(--space-sm) var(--space-md);
-      align-items: center;
       justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
-    .exam-toolbar {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      border-bottom: var(--rule);
-      padding-bottom: var(--space-sm);
-      margin-bottom: var(--space-md);
+      background: #e3f2fd;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: bold;
     }
-
-    .tab-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      border-bottom: var(--rule);
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-xs);
-      color: var(--on-surface-variant);
-      cursor: pointer;
-      font-weight: 400;
-      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-    }
-    .tab-btn:hover {
-      color: var(--on-surface);
-    }
-    .tab-btn.is-active {
-      color: var(--on-surface);
-      font-weight: 600;
-      border-bottom: var(--indicator);
-    }
-
-    /* Question Card */
-    .question-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
+    .timer { color: var(--warning); font-size: 1.15rem; }
 
     .question-card {
-      background-color: var(--surface-container);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-      border-left: 2px solid transparent;
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
     }
-    .question-card.is-flagged {
-      border-left-color: var(--warning);
-    }
-    .question-card.is-review-correct {
-      border-left: 3px solid var(--positive);
-    }
-    .question-card.is-review-wrong {
-      border-left: 3px solid var(--error);
-    }
-    .question-card.is-review-blank {
-      border-left: 3px solid var(--outline);
-    }
-
-    .question-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      border-bottom: var(--rule);
-      padding-bottom: var(--space-sm);
-    }
-
-    .topic-tag {
-      display: inline-flex;
-      align-items: center;
-      height: 24px;
-      padding: 0 var(--space-sm);
-      border-radius: var(--rounded-full);
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      font-size: var(--label-size);
-      font-weight: 400;
-    }
-
-    .flag-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      background: transparent;
-      border: 1px solid var(--outline-variant);
-      min-height: 36px;
-      padding: var(--space-xs) var(--space-sm);
-      cursor: pointer;
-      font-size: 0.8125rem;
-      color: var(--on-surface-variant);
-    }
-    .flag-btn:hover {
-      background-color: var(--surface-container-high);
-      color: var(--on-surface);
-    }
-    .flag-btn.is-flagged {
-      background-color: var(--warning-bg);
-      border-color: var(--warning);
-      color: var(--on-surface);
-      font-weight: 600;
-    }
-
-    .question-prompt {
-      font-size: var(--subhead-size);
-      font-weight: 500;
-      line-height: 1.45;
-      color: var(--on-surface);
-      margin: 0;
-    }
-
-    .question-code {
-      font-family: var(--font-label);
-      font-size: 0.875rem;
-      line-height: 1.5;
-      background-color: var(--background);
-      border-left: 2px solid var(--primary);
-      padding: var(--space-sm) var(--space-md);
-      overflow-x: auto;
-      margin: 0;
-      color: var(--on-surface);
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-    }
-
-    .option-btn {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-md);
-      width: 100%;
-      min-height: 48px;
-      padding: var(--space-sm) var(--space-md);
-      background-color: var(--background);
-      border: 1px solid var(--outline-variant);
-      border-left: 2px solid transparent;
-      text-align: left;
-      cursor: pointer;
-      color: var(--on-surface);
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-    }
-    .option-btn:hover:not(:disabled) {
-      background-color: var(--surface-container-high);
-    }
-    .option-btn.is-selected {
-      background-color: var(--primary-container);
-      border-color: var(--primary);
-      border-left: 3px solid var(--primary);
-      color: var(--on-primary-container);
-      font-weight: 500;
-    }
-    .option-btn.is-correct {
-      background-color: var(--positive-bg);
-      border-color: var(--positive);
-      border-left: 3px solid var(--positive);
-      color: var(--on-surface);
-      font-weight: 500;
-    }
-    .option-btn.is-wrong {
-      background-color: var(--error-bg);
-      border-color: var(--error);
-      border-left: 3px solid var(--error);
-      color: var(--on-surface);
-    }
-
-    .option-letter {
-      font-family: var(--font-label);
-      font-weight: 600;
-      min-width: 1.5rem;
-      color: var(--on-surface-variant);
-    }
-    .option-btn.is-selected .option-letter {
-      color: var(--on-primary-container);
-    }
-
-    /* Sidebar */
-    .exam-sidebar {
-      background-color: var(--surface-container);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    .timer-box {
-      border-bottom: var(--indicator);
-      padding-bottom: var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-    .timer-box.is-warning {
-      border-bottom-color: var(--warning);
-    }
-    .timer-box.is-danger {
-      border-bottom-color: var(--error);
-    }
-
-    .timer-digits {
-      font-family: var(--font-label);
-      font-size: 2.25rem;
-      font-weight: 300;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-      color: var(--on-surface);
-    }
-    .timer-box.is-danger .timer-digits {
-      color: var(--error);
-      font-weight: 500;
-    }
-
-    .palette-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: var(--space-xs);
-    }
-
-    .palette-btn {
-      height: 40px;
-      background-color: var(--background);
-      border: 1px solid var(--outline-variant);
-      font-family: var(--font-label);
-      font-size: 0.8125rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--on-surface);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .palette-btn:hover {
-      background-color: var(--surface-container-high);
-    }
-    .palette-btn.is-answered {
-      background-color: var(--primary);
-      border-color: var(--primary);
-      color: var(--on-primary);
-    }
-    .palette-btn.is-current {
-      outline: 2px solid var(--on-surface);
-      outline-offset: 1px;
-      font-weight: 600;
-    }
-    .palette-btn.is-flagged::after {
-      content: '';
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      width: 6px;
-      height: 6px;
-      background-color: var(--warning);
-    }
-
-    .palette-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      font-size: 0.75rem;
-      color: var(--on-surface-variant);
-    }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-    }
-    .legend-swatch {
-      width: 12px;
-      height: 12px;
-      border: 1px solid var(--outline-variant);
-      background-color: var(--background);
+    .q-badge {
       display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
     }
-    .legend-swatch.is-answered {
-      background-color: var(--primary);
-      border-color: var(--primary);
-    }
-    .legend-swatch.is-flagged {
-      background-color: var(--warning);
-      border-color: var(--warning);
-    }
-
-    /* Explanation & Review */
-    .explanation-box {
-      background-color: var(--background);
-      border-left: 3px solid var(--tertiary);
-      padding: var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-    .explanation-box.is-wrong {
-      border-left-color: var(--error);
+    .q-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
     }
 
-    /* Topic Breakdown Bars */
-    .topic-bars {
+    .options-list { list-style: none; }
+    .option-item {
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
       display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
+      align-items: center;
+      transition: all 0.2s;
     }
-    .topic-bar-row {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-    .topic-bar-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-sm);
-      font-size: 0.875rem;
-    }
-    .bar-track {
-      height: 10px;
-      background-color: var(--surface-container-high);
-      width: 100%;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background-color: var(--data-1);
-      transition: width var(--dur-long) var(--ease-out);
+    .option-item:hover { border-color: var(--primary); background: #f0f7ff; }
+    .option-item.selected { border-color: var(--primary); background: #e3f2fd; font-weight: 600; }
+    .option-item.correct { border-color: var(--success); background: #e8f5e9; color: var(--success); }
+    .option-item.wrong { border-color: var(--error); background: #ffebee; color: var(--error); }
+    .prefix {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      text-align: center;
+      background: #eee;
+      border-radius: 50%;
+      margin-right: 12px;
+      font-size: 0.85rem;
     }
 
-    /* Data Table (History) */
-    .data-table-wrap {
-      overflow-x: auto;
-    }
-    .data-table {
+    .tf-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.875rem;
+      margin-top: 10px;
+      background: white;
     }
-    .data-table th {
-      background-color: var(--surface-container-high);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .tf-table th, .tf-table td {
+      border: 1px solid #ddd;
+      padding: 10px;
       text-align: left;
-      padding: var(--space-sm) var(--space-md);
-      color: var(--on-surface);
     }
-    .data-table td {
-      padding: var(--space-sm) var(--space-md);
-      border-top: var(--rule);
+    .tf-table th { background: #f0f4f8; text-align: center; }
+    .tf-btn-group { display: flex; gap: 8px; justify-content: center; }
+    .tf-btn {
+      padding: 6px 14px;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
     }
-    .data-table tbody tr:nth-child(even) {
-      background-color: var(--surface-container-low);
-    }
-    .td-num {
-      text-align: right;
-      font-family: var(--font-label);
-      font-variant-numeric: tabular-nums;
+    .tf-btn.selected-true { background: #2196f3; color: white; border-color: #2196f3; }
+    .tf-btn.selected-false { background: #ff9800; color: white; border-color: #ff9800; }
+    .tf-btn.status-correct { background: var(--success) !important; color: white; }
+    .tf-btn.status-wrong { background: var(--error) !important; color: white; }
+
+    .explanation {
+      margin-top: 15px;
+      padding: 12px 15px;
+      background: #fff9c4;
+      border-left: 4px solid #fbc02d;
+      border-radius: 4px;
+      font-size: 0.95rem;
     }
 
-    .nav-footer-row {
+    .controls {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: var(--space-md);
-      padding-top: var(--space-md);
-      border-top: var(--rule);
+      gap: 10px;
+      margin-top: 20px;
+    }
+    button.btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    button.btn:hover { background: var(--primary-dark); }
+    .btn-submit { background: var(--success); }
+    .btn-submit:hover { background: #1b5e20; }
+    .btn-restart { background: var(--warning); }
+
+    .score-box {
+      text-align: center;
+      padding: 20px;
+      background: #e8f5e9;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .score-title { font-size: 1.5rem; color: var(--success); font-weight: bold; }
+    .sheet-status {
+      font-size: 0.9rem;
+      margin-top: 10px;
+      color: var(--primary-dark);
+      font-weight: 600;
     }
 
-    .site-footer {
-      border-top: var(--rule);
-      padding-top: var(--space-md);
-      font-size: 0.8125rem;
-      color: var(--on-surface-variant);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: var(--space-sm);
+    .grid-nav {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      margin-top: 25px;
+      padding-top: 15px;
+      border-top: 1px solid #ddd;
     }
-
-    .is-hidden {
-      display: none !important;
+    .grid-btn {
+      padding: 6px 0;
+      background: #eee;
+      color: #333;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid #ccc;
     }
+    .grid-btn.answered { background: var(--primary); color: white; }
+    .grid-btn.active { border: 2px solid #000; font-weight: bold; }
 
-    @media (max-width: 900px) {
-      .setup-layout,
-      .exam-layout {
-        grid-template-columns: 1fr;
-      }
-      .mobile-exam-bar {
-        display: flex;
-      }
-      .gas-input-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .page-grid {
-        padding: var(--space-md);
-        gap: var(--space-md);
-      }
-      .form-grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .layer,
-      .question-card,
-      .exam-sidebar {
-        padding: var(--space-md);
-      }
-      .palette-grid {
-        grid-template-columns: repeat(8, minmax(0, 1fr));
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+    @media (max-width: 600px) {
+      .grid-nav { grid-template-columns: repeat(5, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .quiz-bar { flex-direction: column; gap: 8px; }
     }
   </style>
 </head>
 <body>
-  <div class="page-grid">
-    <!-- Header -->
-    <header class="site-header">
-      <div class="top-bar-row">
-        <a href="index.html" class="back-link">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <path d="M10 13L5 8l5-5" stroke-linecap="square" stroke-linejoin="miter"/>
-          </svg>
-          <span>Quay lại Trang chủ</span>
-        </a>
-        <div class="header-actions">
-          <button type="button" id="btn-toggle-gas" class="btn btn-ghost btn-compact" aria-expanded="false">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <circle cx="8" cy="8" r="2.5"/>
-              <path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/>
-            </svg>
-            <span>Cấu hình Google Sheet</span>
-          </button>
-        </div>
+
+<div class="container">
+  <a href="index.html" class="back-link">‹ Quay lại Trang chủ</a>
+
+  <header>
+    <h1>GÓC HỌC TẬP - THPT BA CHÚC</h1>
+    <h2>ĐỀ THI THỬ TIN HỌC 10 (40 CÂU CHUẨN MA TRẬN)</h2>
+  </header>
+
+  <div class="student-info-box" id="studentInfoBox">
+    <div class="student-info-title">📋 THÔNG TIN THÍ SINH</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="studentName">Họ và tên học sinh (*):</label>
+        <input type="text" id="studentName" class="form-control" placeholder="Ví dụ: Nguyễn Văn An" required>
       </div>
-
-      <div class="masthead-main">
-        <div>
-          <span class="mono-label">TIN HỌC 10 · KẾT NỐI TRI THỨC VỚI CUỘC SỐNG · GDPT 2018</span>
-          <h1 class="headline-display">Thi thử Trắc nghiệm <strong>Cuối kỳ I</strong></h1>
-          <p class="subtitle-text">Đề thi gồm 40 câu hỏi trắc nghiệm khách quan được trích xuất từ ngân hàng ôn tập Tin học 10, phân bổ theo 4 chủ đề trọng tâm trong thời gian 45 phút.</p>
-        </div>
+      <div class="form-group">
+        <label for="studentClass">Lớp học (*):</label>
+        <input type="text" id="studentClass" class="form-control" placeholder="Ví dụ: 10A1" required>
       </div>
-    </header>
-
-    <!-- Collapsible Google Apps Script Settings Drawer -->
-    <section id="gas-drawer" class="gas-drawer" aria-label="Cấu hình kết nối Google Sheet">
-      <div class="top-bar-row">
-        <div>
-          <span class="mono-label">TÍCH HỢP GOOGLE APPS SCRIPT</span>
-          <h2 class="headline-section">Kết nối <strong>Google Sheet tự động</strong></h2>
-        </div>
-        <button type="button" id="btn-close-gas" class="btn btn-ghost btn-compact">Đóng</button>
-      </div>
-      <p class="subtitle-text">Dán đường dẫn Web App POST URL từ Google Apps Script (dạng <span class="mono-label" style="display:inline; text-transform:none; letter-spacing:0;">script.google.com/macros/s/.../exec</span>) để tự động gửi điểm và bài làm của học sinh về bảng tính ngay khi nộp bài.</p>
-
-      <div class="gas-input-row">
-        <div class="field-group">
-          <label for="input-gas-url" class="field-label">Web App POST URL (Google Apps Script)</label>
-          <input type="url" id="input-gas-url" class="field-input" placeholder="Dán Web App URL (bắt đầu bằng https://script.google.com/...)" autocomplete="off">
-        </div>
-        <button type="button" id="btn-save-gas" class="btn btn-primary btn-compact">Lưu cấu hình</button>
-        <button type="button" id="btn-copy-gas-code" class="btn btn-secondary btn-compact">Sao chép mã Apps Script</button>
-      </div>
-      <div id="gas-status-msg" class="field-error" aria-live="polite"></div>
-
-      <details>
-        <summary style="cursor:pointer; font-weight:600; padding: var(--space-xs) 0;">Xem hướng dẫn &amp; mã Google Apps Script mẫu (doPost)</summary>
-        <div style="margin-top: var(--space-sm); display:flex; flex-direction:column; gap:var(--space-sm);">
-          <p class="subtitle-text" style="margin:0;">1. Mở Google Sheet → <strong>Tiện ích mở rộng</strong> → <strong>Apps Script</strong> → Dán đoạn mã sau → <strong>Triển khai (Deploy)</strong> → <strong>Ứng dụng web (Web app)</strong> với quyền truy cập <em>Bất kỳ ai (Anyone)</em>.</p>
-          <pre id="gas-sample-code" class="code-block">function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow([
-      'Thời gian nộp', 'Họ và tên', 'Lớp', 'Điểm (thang 10)',
-      'Số câu đúng', 'Thời gian làm bài', 'Chi tiết theo chủ đề', 'Trạng thái'
-    ]);
-  }
-  var data = JSON.parse(e.postData.contents);
-  sheet.appendRow([
-    data.submittedAt || new Date().toLocaleString('vi-VN'),
-    data.fullName || '',
-    data.className || '',
-    data.score || 0,
-    (data.correctCount || 0) + '/40',
-    data.durationFormatted || '',
-    data.topicSummary || '',
-    data.submitReason || 'Học sinh nộp bài'
-  ]);
-  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
-    .setMimeType(ContentService.MimeType.JSON);
-}</pre>
-        </div>
-      </details>
-    </section>
-
-    <!-- PHASE 1: Student Info & Exam Setup -->
-    <main id="view-setup">
-      <div class="setup-layout">
-        <section class="layer" aria-labelledby="setup-heading">
-          <span class="mono-label">BƯỚC 1 · THÔNG TIN THÍ SINH</span>
-          <h2 id="setup-heading" class="headline-section" style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Nhập thông tin để <strong>bắt đầu làm bài</strong></h2>
-
-          <form id="setup-form" novalidate style="display:flex; flex-direction:column; gap:var(--space-md);">
-            <div class="form-grid-2">
-              <div class="field-group">
-                <label for="student-name" class="field-label">Họ và tên học sinh (*)</label>
-                <input type="text" id="student-name" class="field-input" placeholder="Ví dụ: Nguyễn Văn An" required autocomplete="name">
-                <span id="err-student-name" class="field-error" aria-live="polite"></span>
-              </div>
-
-              <div class="field-group">
-                <label for="student-class" class="field-label">Lớp (*)</label>
-                <input type="text" id="student-class" class="field-input" placeholder="Ví dụ: 10A1" required>
-                <span id="err-student-class" class="field-error" aria-live="polite"></span>
-              </div>
-            </div>
-
-            <label class="checkbox-row">
-              <input type="checkbox" id="chk-shuffle" checked>
-              <span>Xáo trộn ngẫu nhiên thứ tự 40 câu hỏi và 4 phương án trả lời</span>
-            </label>
-
-            <div id="setup-resume-notice" class="notice-strip is-warning is-hidden">
-              <div style="flex:1;">
-                <strong>Bạn có một bài thi đang làm dở</strong>
-                <p id="setup-resume-detail" style="margin: var(--space-xs) 0 0 0; font-size:0.875rem;"></p>
-                <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-sm);">
-                  <button type="button" id="btn-resume-exam" class="btn btn-primary btn-compact">Tiếp tục bài đang làm</button>
-                  <button type="button" id="btn-discard-exam" class="btn btn-ghost btn-compact">Hủy bài cũ</button>
-                </div>
-              </div>
-            </div>
-
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-md); padding-top:var(--space-sm); border-top:var(--rule);">
-              <button type="submit" id="btn-start-exam" class="btn btn-primary">
-                <span>Bắt đầu làm bài (45 phút)</span>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4"/>
-                </svg>
-              </button>
-              <span id="setup-gas-indicator" class="mono-label"></span>
-            </div>
-          </form>
-        </section>
-
-        <!-- Exam Blueprint & KPI Summary -->
-        <aside style="display:flex; flex-direction:column; gap:var(--space-md);">
-          <div class="kpi-grid">
-            <div class="kpi-tile is-key">
-              <span class="mono-label">SỐ CÂU HỎI</span>
-              <span class="kpi-value">40</span>
-              <span class="kpi-helper">Trắc nghiệm 4 lựa chọn</span>
-            </div>
-            <div class="kpi-tile">
-              <span class="mono-label">THỜI GIAN</span>
-              <span class="kpi-value">45:00</span>
-              <span class="kpi-helper">Tự động nộp khi hết giờ</span>
-            </div>
-            <div class="kpi-tile">
-              <span class="mono-label">THANG ĐIỂM</span>
-              <span class="kpi-value">10.0</span>
-              <span class="kpi-helper">0,25 điểm / câu đúng</span>
-            </div>
-            <div class="kpi-tile">
-              <span class="mono-label">CHẤM ĐIỂM</span>
-              <span class="kpi-value">Tự động</span>
-              <span class="kpi-helper">Kèm giải thích chi tiết</span>
-            </div>
-          </div>
-
-          <div class="layer">
-            <span class="mono-label">CẤU TRÚC MA TRẬN ĐỀ THI</span>
-            <ul style="list-style:none; padding:0; margin: var(--space-sm) 0 0 0; display:flex; flex-direction:column; gap:var(--space-sm);">
-              <li style="display:flex; justify-content:space-between; border-top:var(--rule); padding-top:var(--space-sm);">
-                <span>Chủ đề 1: Máy tính &amp; Xã hội tri thức</span>
-                <span class="mono-label" style="color:var(--on-surface);">12 câu</span>
-              </li>
-              <li style="display:flex; justify-content:space-between; border-top:var(--rule); padding-top:var(--space-sm);">
-                <span>Chủ đề 2: Mạng máy tính &amp; Internet</span>
-                <span class="mono-label" style="color:var(--on-surface);">08 câu</span>
-              </li>
-              <li style="display:flex; justify-content:space-between; border-top:var(--rule); padding-top:var(--space-sm);">
-                <span>Chủ đề 3: Đạo đức &amp; Pháp luật số</span>
-                <span class="mono-label" style="color:var(--on-surface);">04 câu</span>
-              </li>
-              <li style="display:flex; justify-content:space-between; border-top:var(--rule); padding-top:var(--space-sm);">
-                <span>Chủ đề 5: Lập trình Python cơ bản</span>
-                <span class="mono-label" style="color:var(--on-surface);">16 câu</span>
-              </li>
-            </ul>
-          </div>
-        </aside>
-      </div>
-
-      <!-- Recent Attempts History -->
-      <section id="history-section" class="layer is-hidden" style="margin-top:var(--space-lg);">
-        <div class="top-bar-row" style="margin-bottom:var(--space-md);">
-          <div>
-            <span class="mono-label">LỊCH SỬ ÔN TẬP TRÊN THIẾT BỊ</span>
-            <h2 class="headline-section">Các lượt làm bài <strong>gần đây</strong></h2>
-          </div>
-          <button type="button" id="btn-clear-history" class="btn btn-ghost btn-compact">Xóa lịch sử</button>
-        </div>
-        <div class="data-table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Họ và tên</th>
-                <th>Lớp</th>
-                <th>Thời điểm nộp</th>
-                <th class="td-num">Đúng</th>
-                <th class="td-num">Điểm</th>
-                <th>Google Sheet</th>
-              </tr>
-            </thead>
-            <tbody id="history-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-
-    <!-- PHASE 2: Active Exam -->
-    <section id="view-exam" class="is-hidden" aria-label="Giao diện làm bài thi">
-      <!-- Mobile status strip -->
-      <div class="mobile-exam-bar" style="margin-bottom: var(--space-md);">
-        <div>
-          <span class="mono-label">THỜI GIAN CÒN LẠI</span>
-          <strong id="mobile-timer" style="font-family:var(--font-label); font-size:1.25rem; font-variant-numeric:tabular-nums;">45:00</strong>
-        </div>
-        <div>
-          <span class="mono-label">ĐÃ CHỌN</span>
-          <strong id="mobile-progress" style="font-family:var(--font-label); font-size:1.25rem; font-variant-numeric:tabular-nums;">0/40</strong>
-        </div>
-        <a href="#exam-sidebar-panel" class="btn btn-secondary btn-compact" style="text-decoration:none;">Bảng câu hỏi</a>
-      </div>
-
-      <div class="exam-layout">
-        <!-- Questions Workspace -->
-        <div>
-          <div class="exam-toolbar">
-            <div class="tab-row" role="tablist" aria-label="Chế độ hiển thị câu hỏi">
-              <button type="button" id="tab-mode-single" class="tab-btn is-active" role="tab" aria-selected="true">Làm từng câu</button>
-              <button type="button" id="tab-mode-all" class="tab-btn" role="tab" aria-selected="false">Hiển thị cả 40 câu</button>
-            </div>
-            <div style="display:flex; align-items:center; gap:var(--space-sm);">
-              <span id="exam-student-badge" class="topic-tag"></span>
-            </div>
-          </div>
-
-          <div id="questions-container" class="question-list"></div>
-
-          <div id="single-nav-controls" class="nav-footer-row" style="margin-top: var(--space-lg);">
-            <button type="button" id="btn-prev-q" class="btn btn-secondary btn-compact">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M10 13L5 8l5-5"/>
-              </svg>
-              <span>Câu trước</span>
-            </button>
-            <span id="single-q-indicator" class="mono-label">CÂU 01 / 40</span>
-            <button type="button" id="btn-next-q" class="btn btn-primary btn-compact">
-              <span>Câu tiếp theo</span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M6 3l5 5-5 5"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Exam Control Sidebar -->
-        <aside id="exam-sidebar-panel" class="exam-sidebar">
-          <div id="timer-box" class="timer-box">
-            <span class="mono-label">THỜI GIAN CÒN LẠI (45 PHÚT)</span>
-            <div id="timer-display" class="timer-digits" aria-live="off">45:00</div>
-            <span id="timer-note" class="kpi-helper">Hệ thống tự động nộp bài khi hết giờ.</span>
-          </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:baseline;">
-            <span class="mono-label">TIẾN ĐỘ LÀM BÀI</span>
-            <strong id="sidebar-progress-text" style="font-family:var(--font-label); font-variant-numeric:tabular-nums;">0 / 40 câu</strong>
-          </div>
-
-          <div>
-            <span class="mono-label" style="margin-bottom: var(--space-sm);">BẢNG ĐIỀU HƯỚNG CÂU HỎI</span>
-            <div id="palette-grid" class="palette-grid"></div>
-            <div class="palette-legend" style="margin-top: var(--space-sm);">
-              <span class="legend-item"><span class="legend-swatch"></span>Chưa làm</span>
-              <span class="legend-item"><span class="legend-swatch is-answered"></span>Đã chọn</span>
-              <span class="legend-item"><span class="legend-swatch is-flagged"></span>Xem lại</span>
-            </div>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:var(--space-sm); border-top:var(--rule); padding-top:var(--space-md);">
-            <div id="submit-confirm-hint" class="field-error" style="color:var(--on-surface-variant);" aria-live="polite"></div>
-            <button type="button" id="btn-submit-exam" class="btn btn-primary" data-armed="false">
-              <span>Nộp bài &amp; Chấm điểm</span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M3 8.5l3 3 7-7"/>
-              </svg>
-            </button>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- PHASE 3: Results & Detailed Explanations -->
-    <section id="view-results" class="is-hidden" aria-label="Kết quả bài thi và giải thích chi tiết">
-      <div style="display:flex; flex-direction:column; gap:var(--space-lg);">
-        <!-- Top Result Header & KPIs -->
-        <div class="layer">
-          <div class="top-bar-row" style="border-bottom:var(--rule); padding-bottom:var(--space-md); margin-bottom:var(--space-md);">
-            <div>
-              <span class="mono-label">KẾT QUẢ BÀI THI TRẮC NGHIỆM</span>
-              <h2 class="headline-section" style="margin-top:var(--space-xs);">Thí sinh: <strong id="res-student-info"></strong></h2>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
-              <button type="button" id="btn-export-csv" class="btn btn-secondary btn-compact">Tải kết quả (.CSV)</button>
-              <button type="button" id="btn-retake-exam" class="btn btn-primary btn-compact">Làm đề mới (Xáo trộn)</button>
-            </div>
-          </div>
-
-          <div class="kpi-grid">
-            <div class="kpi-tile is-key">
-              <span class="mono-label">ĐIỂM SỐ (THANG 10)</span>
-              <span id="res-score" class="kpi-value">0.00</span>
-              <span id="res-rank" class="kpi-helper"></span>
-            </div>
-            <div class="kpi-tile is-positive">
-              <span class="mono-label">SỐ CÂU ĐÚNG</span>
-              <span id="res-correct" class="kpi-value">0 / 40</span>
-              <span id="res-accuracy" class="kpi-helper"></span>
-            </div>
-            <div class="kpi-tile">
-              <span class="mono-label">THỜI GIAN LÀM BÀI</span>
-              <span id="res-duration" class="kpi-value">00:00</span>
-              <span id="res-submit-reason" class="kpi-helper"></span>
-            </div>
-            <div class="kpi-tile">
-              <span class="mono-label">CHƯA LÀM / LÀM SAI</span>
-              <span id="res-wrong-blank" class="kpi-value">0 / 0</span>
-              <span class="kpi-helper">Xem giải thích bên dưới</span>
-            </div>
-          </div>
-
-          <!-- Google Sheet Sync Notice -->
-          <div id="gas-sync-banner" class="notice-strip" style="margin-top:var(--space-md);">
-            <div style="flex:1;">
-              <strong id="gas-sync-title">Trạng thái gửi về Google Sheet</strong>
-              <p id="gas-sync-desc" style="margin: var(--space-xs) 0 0 0; font-size:0.875rem;"></p>
-            </div>
-            <button type="button" id="btn-retry-gas" class="btn btn-ghost btn-compact is-hidden">Gửi lại Google Sheet</button>
-          </div>
-        </div>
-
-        <!-- Topic Breakdown -->
-        <div class="layer">
-          <span class="mono-label">PHÂN TÍCH NĂNG LỰC THEO CHỦ ĐỀ</span>
-          <h3 class="headline-section" style="margin-top:var(--space-xs); margin-bottom:var(--space-md);">Tỉ lệ chính xác <strong>từng chuyên đề</strong></h3>
-          <div id="topic-bars-container" class="topic-bars"></div>
-        </div>
-
-        <!-- Detailed Review Filters & Cards -->
-        <div>
-          <div class="exam-toolbar">
-            <h3 class="headline-section">Đáp án &amp; <strong>Giải thích chi tiết</strong></h3>
-            <div class="tab-row" role="tablist" aria-label="Lọc câu hỏi xem lại">
-              <button type="button" class="tab-btn is-active" data-review-filter="all">Tất cả (40)</button>
-              <button type="button" class="tab-btn" data-review-filter="wrong">Làm sai (<span id="count-wrong">0</span>)</button>
-              <button type="button" class="tab-btn" data-review-filter="correct">Làm đúng (<span id="count-correct">0</span>)</button>
-              <button type="button" class="tab-btn" data-review-filter="blank">Chưa làm (<span id="count-blank">0</span>)</button>
-            </div>
-          </div>
-          <div id="review-list" class="question-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      <span>Nguồn nội dung: Ngân hàng câu hỏi ôn tập Kiểm tra Cuối kỳ I môn Tin học 10 — Bộ sách Kết nối tri thức với cuộc sống (GDPT 2018).</span>
-      <span>Ứng dụng hỗ trợ học tập và luyện thi trực tuyến.</span>
-    </footer>
+    </div>
   </div>
 
-  <api-shim></api-shim>
-  <script>
-    (function () {
-      'use strict';
+  <div id="scoreBox" class="score-box">
+    <div class="score-title" id="scoreText">Kết quả: 0 / 10 Điểm</div>
+    <p id="scoreDetail"></p>
+    <div class="sheet-status" id="sheetStatus">⏳ Đang gửi kết quả bài làm lên hệ thống...</div>
+  </div>
 
-      // =========================================================================
-      // CẤU HÌNH MẶC ĐỊNH CHO GIÁO VIÊN:
-      // Giáo viên có thể dán trực tiếp Web App POST URL vào biến dưới đây
-      // (hoặc nhập trực tiếp trong mục "Cấu hình Google Sheet" trên giao diện).
-      // =========================================================================
-      var DEFAULT_GAS_URL = '';
+  <div class="quiz-bar">
+    <div>Câu hỏi: <span id="qIndex">1</span>/<span id="qTotal">40</span></div>
+    <div class="timer">Thời gian còn lại: <span id="timerDisplay">45:00</span></div>
+  </div>
 
-      var EXAM_DURATION_SECONDS = 45 * 60; // 45 phút
+  <div id="quizContainer">
+    <div class="question-card">
+      <span class="q-badge" id="qBadge">Trắc nghiệm</span>
+      <div class="q-title" id="qTitle">Đang tải câu hỏi...</div>
+      
+      <ul class="options-list" id="mcOptionsBlock" style="display:none;"></ul>
 
-      // =========================================================================
-      // NGÂN HÀNG 40 CÂU HỎI TRÍCH XUẤT TỪ Bo_cau_hoi_on_tap_Cuoi_ki_1_Tin_10.docx
-      // Phân bổ theo ma trận: CĐ1 (12 câu) + CĐ2 (8 câu) + CĐ3 (4 câu) + CĐ5 (16 câu)
-      // =========================================================================
-      var QUESTION_BANK = [
-        // --- CHỦ ĐỀ 1: MÁY TÍNH VÀ XÃ HỘI TRI THỨC (12 CÂU) ---
-        {
-          id: 1,
-          topic: `Chủ đề 1: Máy tính & Xã hội tri thức`,
-          prompt: `Thông tin được định nghĩa là gì trong môn Tin học?`,
-          code: ``,
-          options: [
-            `Tất cả những gì mang lại hiểu biết cho con người.`,
-            `Dãy các số nhị phân lưu trữ trong máy tính.`,
-            `Các tệp văn bản và hình ảnh lưu trữ trên ổ cứng.`,
-            `Các tín hiệu điện truyền trong dây dẫn.`
-          ],
-          correctIndex: 0,
-          explanation: `Trong Tin học, thông tin là tất cả những gì mang lại hiểu biết cho con người; còn dãy số nhị phân, tệp hay tín hiệu là dạng dữ liệu hoặc vật mang tin.`
-        },
-        {
-          id: 2,
-          topic: `Chủ đề 1: Máy tính & Xã hội tri thức`,
-          prompt: `Quá trình xử lý thông tin của máy tính gồm các bước theo đúng thứ tự là:`,
-          code: ``,
-          options: [
-            `Xử lý dữ liệu -> Tiếp nhận dữ liệu -> Đưa ra kết quả.`,
-            `Tiếp nhận dữ liệu -> Xử lý dữ liệu -> Đưa ra kết quả.`,
-            `Đưa ra kết quả -> Tiếp nhận dữ liệu -> Xử lý dữ liệu.`,
-            `Tiếp nhận dữ liệu -> Đưa ra kết quả -> Xử lý dữ liệu.`
-          ],
-          correctIndex: 1,
-          explanation: `Chu trình xử lý thông tin cơ bản của máy tính luôn đi theo 3 bước tuần tự: Tiếp nhận dữ liệu (Input) -> Xử lý dữ liệu (Process) -> Đưa ra kết quả (Output).`
-        },
-        {
-          id: 3,
-          topic: `Chủ đề 1: Máy tính & Xã hội tri thức`,
-          prompt: `Các đơn vị đo lượng dữ liệu liền kề hơn kém nhau bao nhiêu lần?`,
-          code: ``,
-          options: [
-            `100 lần`,
-            `1000 lần`,
-            `1024 (2^10) lần`,
-            `8 lần`
-          ],
-          correctIndex: 2,
-          explanation: `Từ KB trở lên (KB, MB, GB, TB...), các đơn vị đo lượng dữ liệu liền kề trong máy tính hơn kém nhau 2^10 = 1024 lần (riêng 1 Byte = 8 Bit).`
-        },
-        {
-          id: 4,
-          topic: `Chủ đề 1: Máy tính & Xã hội tri thức`,
-          prompt: `Đặc điểm cơ bản của thiết bị thông minh là gì?`,
-          code: ``,
-          options: [
-            `Khả năng tự chủ hoạt động, thích ứng hoàn cảnh và kết nối trao đổi dữ liệu qua mạng.`,
-            `Kích thước nhỏ gọn và dùng pin sạc.`,
-            `Giá thành đắt và do các tập đoàn lớn sản xuất.`,
-            `Chỉ hoạt động được khi có con người trực tiếp thao tác điều khiển.`
-          ],
-          correctIndex: 0,
-          explanation: `Thiết bị thông minh có bộ xử lý giúp hoạt động tự chủ, cảm biến thích ứng hoàn cảnh và khả năng kết nối trao đổi dữ liệu qua mạng.`
-        },
-        {
-          id: 5,
-          topic: `Chủ đề 1: Máy tính & Xã hội tri thức`,
-          prompt: `Phát minh World Wide Web (WWW) được tạo ra bởi ai và vào năm nào?`,
-          code: ``,
-          options: [
-            `Tim Berners-Lee (1992)`,
-            `Bill Gates (1975)`,
-            `Steve Jobs (1984)`,
-            `Mark Zuckerberg (2004)`
-          ],
-          correctIndex: 0,
-          explanation: `Nhà khoa học máy tính Tim Berners-Lee đã phát minh ra hệ thống World Wide Web (WWW) vào năm 1992, đặt nền móng cho web hiện đại.`
-        },
-        {
-          id: 6,
-          topic: `Chủ đề 1: Máy tính & Xã hội tri thức`,
-          prompt: `Lý do chính để xây dựng bảng mã Unicode là gì?`,
-          code: ``,
-          options: [
-            `Để thay thế hoàn toàn máy tính thế hệ cũ.`,
-            `Để tạo ra bộ mã dùng chung cho mọi quốc gia, giải quyết tình trạng thiếu vị trí cho các ký tự chữ tượng hình và chữ có dấu.`,
-            `Để tăng tốc độ truyền dữ liệu trên mạng.`,
-            `Để giảm dung lượng lưu trữ của tệp văn bản.`
-          ],
-          correctIndex: 1,
-          explanation: `Bảng mã ASCII chỉ hỗ trợ tiếng Anh và một số ký tự cơ bản. Unicode ra đời để thống nhất mã hóa ký tự cho mọi ngôn ngữ trên thế giới, bao gồm chữ tượng hình và chữ có dấu tiếng Việt.`
-        },
-        {
-          id: 7,
-          topic: `Chủ đề 1: Máy tính & Xã hội tri thức`,
-          prompt: `Trong bảng mã UTF-8, mỗi ký tự tiếng Việt có dấu thường được mã hóa bằng bao nhiêu byte?`,
-          code: ``,
-          options: [
-            `1 byte`,
-            `Từ 2 đến 3 byte`,
-            `Đúng 4 byte`,
-            `8 byte`
-          ],
-          correctIndex: 1,
-          explanation: `UTF-8 sử dụng độ dài biến đổi từ 1 đến 4 byte: ký tự ASCII không dấu chiếm 1 byte, còn các ký tự tiếng Việt có dấu thường chiếm 2 đến 3 byte.`
-        },
-        {
-          id: 8,
-          topic: `Chủ đề 1: Máy tính & Xã hội tri thức`,
-          prompt: `Số nhị phân 10011_2 đổi sang hệ thập phân có giá trị là:`,
-          code: ``,
-          options: [
-            `17`,
-            `19`,
-            `21`,
-            `23`
-          ],
-          correctIndex: 1,
-          explanation: `Ta tính theo lũy thừa của 2: 1×2^4 + 0×2^3 + 0×2^2 + 1×2^1 + 1×2^0 = 16 + 0 + 0 + 2 + 1 = 19.`
-        },
-        {
-          id: 9,
-          topic: `Chủ đề 1: Máy tính & Xã hội tri thức`,
-          prompt: `Mã bù 2 của một số nhị phân được tính bằng:`,
-          code: ``,
-          options: [
-            `Mã bù 1 cộng thêm 1`,
-            `Mã thuận cộng thêm 1`,
-            `Mã bù 1 trừ đi 1`,
-            `Đảo tất cả các bit`
-          ],
-          correctIndex: 0,
-          explanation: `Quy tắc tìm mã bù 2 của số nguyên âm trong máy tính: lấy mã bù 1 (đảo các bit phần giá trị trừ bit dấu) rồi cộng thêm 1.`
-        },
-        {
-          id: 10,
-          topic: `Chủ đề 1: Máy tính & Xã hội tri thức`,
-          prompt: `Biểu thức logic (True AND False) OR (NOT False) có giá trị là:`,
-          code: ``,
-          options: [
-            `False`,
-            `True`,
-            `0`,
-            `Lỗi phép toán`
-          ],
-          correctIndex: 1,
-          explanation: `Tính từng vế: (True AND False) cho kết quả False; (NOT False) cho kết quả True. Cuối cùng False OR True cho kết quả True.`
-        },
-        {
-          id: 11,
-          topic: `Chủ đề 1: Máy tính & Xã hội tri thức`,
-          prompt: `Ưu điểm nổi bật của ảnh đồ họa Vector so với ảnh Bitmap là gì?`,
-          code: ``,
-          options: [
-            `Thể hiện màu sắc phong phú, thực tế hơn ảnh chụp.`,
-            `Khi phóng to hay thu nhỏ không bị vỡ nét hay giảm chất lượng ảnh.`,
-            `Dung lượng tệp luôn nhỏ hơn ảnh bitmap.`,
-            `Được hỗ trợ bởi tất cả các máy ảnh kỹ thuật số.`
-          ],
-          correctIndex: 1,
-          explanation: `Ảnh Vector được định nghĩa bằng các phương trình toán học và đối tượng hình học nên khi thay đổi kích thước không bị vỡ hạt như ảnh điểm ảnh (Bitmap).`
-        },
-        {
-          id: 12,
-          topic: `Chủ đề 1: Máy tính & Xã hội tri thức`,
-          prompt: `Thao tác xóa một tệp vào Thùng rác (Recycle Bin) có nghĩa là:`,
-          code: ``,
-          options: [
-            `Tệp bị mất vĩnh viễn không thể khôi phục.`,
-            `Tệp được chuyển tạm thời vào thùng rác và có thể khôi phục lại khi cần.`,
-            `Tệp được chuyển lên đám mây.`,
-            `Tệp được nhân bản thành hai tệp.`
-          ],
-          correctIndex: 1,
-          explanation: `Xóa thông thường (Delete) chỉ chuyển tệp vào Recycle Bin để người dùng có thể khôi phục (Restore) nếu xóa nhầm.`
-        },
+      <table class="tf-table" id="tfTableBlock" style="display:none;">
+        <thead>
+          <tr>
+            <th>Ý phát biểu</th>
+            <th style="width: 140px;">Lựa chọn</th>
+          </tr>
+        </thead>
+        <tbody id="tfTableBody"></tbody>
+      </table>
 
-        // --- CHỦ ĐỀ 2: MẠNG MÁY TÍNH VÀ INTERNET (8 CÂU) ---
-        {
-          id: 13,
-          topic: `Chủ đề 2: Mạng máy tính & Internet`,
-          prompt: `Điểm khác biệt chính về quyền sở hữu giữa mạng LAN và Internet là:`,
-          code: ``,
-          options: [
-            `Mạng LAN có chủ sở hữu rõ ràng; Internet không thuộc sở hữu của riêng cá nhân hay tổ chức nào.`,
-            `Internet có một chủ sở hữu duy nhất là tổ chức Liên Hợp Quốc.`,
-            `Mạng LAN không có chủ sở hữu.`,
-            `Cả LAN và Internet đều do các nhà mạng viễn thông sở hữu hoàn toàn.`
-          ],
-          correctIndex: 0,
-          explanation: `Mạng LAN thuộc quyền quản lý và sở hữu của một cá nhân, gia đình hoặc tổ chức cụ thể; còn Internet là mạng toàn cầu dùng chung, không thuộc sở hữu riêng của ai.`
-        },
-        {
-          id: 14,
-          topic: `Chủ đề 2: Mạng máy tính & Internet`,
-          prompt: `Thiết bị mạng dùng để kết nối mạng LAN với mạng Internet và định tuyến dữ liệu ra ngoài là:`,
-          code: ``,
-          options: [
-            `Bộ định tuyến (Router)`,
-            `Bàn phím`,
-            `Màn hình`,
-            `Máy in`
-          ],
-          correctIndex: 0,
-          explanation: `Router (Bộ định tuyến) chịu trách nhiệm tìm đường đi tốt nhất cho gói tin và kết nối mạng nội bộ (LAN) với các mạng khác hoặc Internet.`
-        },
-        {
-          id: 15,
-          topic: `Chủ đề 2: Mạng máy tính & Internet`,
-          prompt: `Dịch vụ Google Docs hay Zoom cung cấp ứng dụng phần mềm qua Internet thuộc mô hình điện toán đám mây nào?`,
-          code: ``,
-          options: [
-            `IaaS (Hạ tầng như một dịch vụ)`,
-            `PaaS (Nền tảng như một dịch vụ)`,
-            `SaaS (Phần mềm như một dịch vụ)`,
-            `Hardware as a Service`
-          ],
-          correctIndex: 2,
-          explanation: `SaaS (Software as a Service) cho phép người dùng sử dụng trực tiếp phần mềm hoàn chỉnh qua trình duyệt hoặc Internet mà không cần tự cài đặt hạ tầng.`
-        },
-        {
-          id: 16,
-          topic: `Chủ đề 2: Mạng máy tính & Internet`,
-          prompt: `Khái niệm Internet vạn vật (IoT) đề cập đến:`,
-          code: ``,
-          options: [
-            `Mạng liên mạng kết nối các phương tiện, thiết bị thông minh có cài cảm biến và phần mềm để tự động thu thập, xử lý và trao đổi dữ liệu.`,
-            `Mạng chỉ nối các máy tính bàn với nhau.`,
-            `Mạng xã hội giải trí.`,
-            `Hệ thống truyền hình cáp.`
-          ],
-          correctIndex: 0,
-          explanation: `IoT (Internet of Things) kết nối đa dạng các đồ vật, thiết bị thông minh gắn cảm biến để thu thập và trao đổi dữ liệu tự động qua Internet.`
-        },
-        {
-          id: 17,
-          topic: `Chủ đề 2: Mạng máy tính & Internet`,
-          prompt: `Sâu máy tính (Worm) khác với Virus máy tính ở điểm căn bản nào?`,
-          code: ``,
-          options: [
-            `Worm là chương trình độc lập, tự nhân bản và lây lan qua mạng mà không cần gắn vào tệp khác.`,
-            `Worm không gây hại cho máy tính.`,
-            `Worm chỉ lây qua đĩa CD.`,
-            `Worm do các công ty bảo mật tạo ra.`
-          ],
-          correctIndex: 0,
-          explanation: `Khác với Virus phải bám vào một tệp tin chủ để lây khi chạy tệp đó, Worm là chương trình độc lập tự khai thác lỗ hổng mạng để tự phát tán.`
-        },
-        {
-          id: 18,
-          topic: `Chủ đề 2: Mạng máy tính & Internet`,
-          prompt: `Hành vi mạo danh thông tin qua mạng (Phishing) thường thực hiện bằng cách nào?`,
-          code: ``,
-          options: [
-            `Gửi email hoặc liên kết giả mạo địa chỉ uy tín để dụ người dùng nhập thông tin tài khoản.`,
-            `Gửi thư bưu điện.`,
-            `Gọi điện cố định.`,
-            `In ấn tài liệu.`
-          ],
-          correctIndex: 0,
-          explanation: `Phishing là hình thức lừa đảo giả mạo ngân hàng, cơ quan hay trang web uy tín qua email/tin nhắn chứa đường link giả để đánh cắp mật khẩu, mã OTP.`
-        },
-        {
-          id: 19,
-          topic: `Chủ đề 2: Mạng máy tính & Internet`,
-          prompt: `Tại sao KHÔNG nên truy cập tài khoản cá nhân quan trọng khi đang kết nối mạng Wifi công cộng không có mật khẩu?`,
-          code: ``,
-          options: [
-            `Vì dữ liệu truyền qua Wifi chưa mã hóa có thể bị theo dõi.`,
-            `Vì mạng Wifi công cộng sẽ làm hỏng điện thoại.`,
-            `Vì ứng dụng sẽ khóa tài khoản ngay lập tức.`,
-            `Vì Wifi công cộng có tốc độ quá nhanh.`
-          ],
-          correctIndex: 0,
-          explanation: `Mạng Wifi công cộng không mật khẩu tiềm ẩn nguy cơ kẻ xấu nghe lén hoặc chặn bắt dữ liệu chưa mã hóa trong quá trình truyền tải.`
-        },
-        {
-          id: 20,
-          topic: `Chủ đề 2: Mạng máy tính & Internet`,
-          prompt: `Địa chỉ trang web kho học liệu số mở của Bộ Giáo dục và Đào tạo Việt Nam là:`,
-          code: ``,
-          options: [
-            `igiaoduc.vn`,
-            `google.com`,
-            `facebook.com`,
-            `wikipedia.org`
-          ],
-          correctIndex: 0,
-          explanation: `Hệ tri thức Việt số hóa và kho học liệu số mở của Bộ Giáo dục và Đào tạo được cung cấp tại địa chỉ igiaoduc.vn.`
-        },
+      <div class="explanation" id="explainBox" style="display:none;"></div>
+    </div>
+  </div>
 
-        // --- CHỦ ĐỀ 3: ĐẠO ĐỨC, PHÁP LUẬT VÀ VĂN HÓA TRONG MÔI TRƯỜNG SỐ (4 CÂU) ---
-        {
-          id: 21,
-          topic: `Chủ đề 3: Đạo đức & Pháp luật số`,
-          prompt: `Khi phát hiện một thông tin chưa được kiểm chứng trên mạng xã hội, cách ứng xử đúng đắn là:`,
-          code: ``,
-          options: [
-            `Không chia sẻ ngay; tìm kiếm thông tin từ các nguồn chính thống để xác minh.`,
-            `Chia sẻ ngay cho bạn bè.`,
-            `Chỉnh sửa thông tin cho ly kỳ rồi đăng lại.`,
-            `Kêu gọi phản đối ngay.`
-          ],
-          correctIndex: 0,
-          explanation: `Chia sẻ tin chưa kiểm chứng có thể tiếp tay cho tin giả và vi phạm pháp luật; cần kiểm tra qua báo chí, cổng thông tin chính thống trước khi tin hoặc chia sẻ.`
-        },
-        {
-          id: 22,
-          topic: `Chủ đề 3: Đạo đức & Pháp luật số`,
-          prompt: `Văn bản quy phạm pháp luật nào quy định về việc bảo vệ an toàn thông tin mạng trên không gian mạng tại Việt Nam?`,
-          code: ``,
-          options: [
-            `Luật An ninh mạng (2018)`,
-            `Luật Giáo dục`,
-            `Luật Đất đai`,
-            `Luật Du lịch`
-          ],
-          correctIndex: 0,
-          explanation: `Luật An ninh mạng năm 2018 quy định các hành vi bị nghiêm cấm và trách nhiệm bảo vệ an toàn thông tin trên không gian mạng Việt Nam.`
-        },
-        {
-          id: 23,
-          topic: `Chủ đề 3: Đạo đức & Pháp luật số`,
-          prompt: `Quyền tác giả đối với một tác phẩm số bao gồm hai nhóm quyền chính là:`,
-          code: ``,
-          options: [
-            `Quyền nhân thân và Quyền tài sản`,
-            `Quyền mua và Quyền bán`,
-            `Quyền xem và Quyền xóa`,
-            `Quyền sử dụng và Quyền bỏ rơi`
-          ],
-          correctIndex: 0,
-          explanation: `Theo Luật Sở hữu trí tuệ, quyền tác giả gồm Quyền nhân thân (đặt tên, đứng tên, bảo vệ sự toàn vẹn tác phẩm) và Quyền tài sản (sao chép, phân phối, hưởng thù lao).`
-        },
-        {
-          id: 24,
-          topic: `Chủ đề 3: Đạo đức & Pháp luật số`,
-          prompt: `Khi trích dẫn nội dung tài liệu trên mạng vào bài làm, học sinh NÊN làm gì?`,
-          code: ``,
-          options: [
-            `Đặt trích dẫn trong ngoặc kép và ghi rõ tên tác giả, nguồn trích dẫn.`,
-            `Sao chép nguyên văn và xóa tên tác giả.`,
-            `Thay đổi một vài từ rồi nhận là của mình.`,
-            `Không cần ghi nguồn.`
-          ],
-          correctIndex: 0,
-          explanation: `Đặt trong ngoặc kép và ghi rõ tên tác giả, nguồn gốc là hành vi tôn trọng quyền nhân thân và tuân thủ quy định bản quyền khi trích dẫn học thuật.`
-        },
+  <div class="controls">
+    <button class="btn" id="btnPrev" onclick="changeQuestion(-1)">‹ Câu trước</button>
+    <button class="btn" id="btnNext" onclick="changeQuestion(1)">Câu sau ›</button>
+    <button class="btn btn-submit" id="btnSubmit" onclick="confirmSubmit()">Nộp bài</button>
+    <button class="btn btn-restart" id="btnRestart" onclick="restartQuiz()" style="display:none;">Làm đề mới</button>
+  </div>
 
-        // --- CHỦ ĐỀ 5: LẬP TRÌNH PYTHON CƠ BẢN (16 CÂU) ---
-        {
-          id: 25,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Môi trường lập trình Python IDLE hỗ trợ mấy chế độ làm việc chính?`,
-          code: ``,
-          options: [
-            `1 chế độ`,
-            `2 chế độ (gõ lệnh trực tiếp và soạn thảo chương trình)`,
-            `3 chế độ`,
-            `4 chế độ`
-          ],
-          correctIndex: 1,
-          explanation: `Python IDLE cung cấp 2 chế độ: chế độ gõ lệnh trực tiếp (Interactive Mode với dấu nhắc >>>) và chế độ soạn thảo tệp chương trình .py (Script Mode).`
-        },
-        {
-          id: 26,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Trong chế độ gõ lệnh trực tiếp, gõ lệnh sau sẽ cho kết quả là:`,
-          code: `print(15 + 5 * 2)`,
-          options: [
-            `40`,
-            `25`,
-            `30`,
-            `1552`
-          ],
-          correctIndex: 1,
-          explanation: `Trong Python, phép nhân (*) ưu tiên hơn phép cộng (+): 5 * 2 = 10, sau đó 15 + 10 = 25.`
-        },
-        {
-          id: 27,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Câu lệnh sau sẽ in ra màn hình dạng nào?`,
-          code: `print('Xin chao', 'Python')`,
-          options: [
-            `Xin chaoPython`,
-            `Xin chao Python (có dấu cách giữa hai từ)`,
-            `Xin chao, Python`,
-            `'Xin chao' 'Python'`
-          ],
-          correctIndex: 1,
-          explanation: `Khi truyền nhiều đối số ngăn cách bởi dấu phẩy vào hàm print(), Python mặc định chèn một khoảng trắng (sep=' ') giữa các giá trị in ra.`
-        },
-        {
-          id: 28,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Tên biến nào sau đây là HỢP LỆ trong Python?`,
-          code: ``,
-          options: [
-            `123abc`,
-            `my_var`,
-            `class`,
-            `biên-so`
-          ],
-          correctIndex: 1,
-          explanation: `Tên biến hợp lệ chỉ gồm chữ cái, chữ số và dấu gạch dưới '_', không bắt đầu bằng chữ số (loại 123abc), không trùng từ khóa (loại class), không chứa dấu '-' (loại biên-so).`
-        },
-        {
-          id: 29,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Kết quả của phép toán 17 % 5 trong Python là bao nhiêu?`,
-          code: ``,
-          options: [
-            `3.4`,
-            `3`,
-            `2`,
-            `1`
-          ],
-          correctIndex: 2,
-          explanation: `Toán tử % là phép chia lấy phần dư: 17 chia 5 được thương là 3 và dư 2, nên 17 % 5 = 2.`
-        },
-        {
-          id: 30,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Biểu thức 'Ha' * 3 trong Python cho kết quả là:`,
-          code: ``,
-          options: [
-            `'HaHaHa'`,
-            `'Ha 3'`,
-            `'3Ha'`,
-            `Báo lỗi`
-          ],
-          correctIndex: 0,
-          explanation: `Phép nhân (*) giữa một xâu ký tự và một số nguyên n thực hiện lặp lại xâu đó n lần liên tiếp, tạo thành 'HaHaHa'.`
-        },
-        {
-          id: 31,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Thứ tự ưu tiên thực hiện các phép toán số học trong Python (khi không có ngoặc) là:`,
-          code: ``,
-          options: [
-            `Cộng trừ -> Nhân chia -> Lũy thừa`,
-            `Lũy thừa (**) -> Nhân, chia, phần nguyên, phần dư (*, /, //, %) -> Cộng, trừ (+, -)`,
-            `Thực hiện lần lượt từ trái sang phải không phân biệt`,
-            `Cộng -> Trừ -> Nhân -> Chia`
-          ],
-          correctIndex: 1,
-          explanation: `Thứ tự ưu tiên trong Python tương tự toán học: Lũy thừa (**) cao nhất, tiếp đến nhóm nhân/chia (*, /, //, %), cuối cùng là cộng/trừ (+, -).`
-        },
-        {
-          id: 32,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Dữ liệu do hàm input() nhập vào luôn có kiểu dữ liệu mặc định là gì?`,
-          code: ``,
-          options: [
-            `Kiểu số nguyên (int)`,
-            `Kiểu số thực (float)`,
-            `Kiểu xâu ký tự (str)`,
-            `Kiểu logic (bool)`
-          ],
-          correctIndex: 2,
-          explanation: `Hàm input() luôn trả về dữ liệu dạng xâu ký tự (str); nếu muốn tính toán số học cần ép kiểu bằng int() hoặc float().`
-        },
-        {
-          id: 33,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Cú pháp đúng để nhập một số nguyên n từ bàn phím trong Python là:`,
-          code: ``,
-          options: [
-            `n = input(int('Nhập n: '))`,
-            `n = int(input('Nhập n: '))`,
-            `n = input('Nhập n: ')`,
-            `int n = input()`
-          ],
-          correctIndex: 1,
-          explanation: `Cần gọi input('Nhập n: ') trước để nhận xâu ký tự từ người dùng, sau đó bọc bên ngoài bằng hàm int(...) để chuyển sang số nguyên.`
-        },
-        {
-          id: 34,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Lệnh nào sau đây sẽ gây ra LỖI RUNTIME (ValueError) trong Python?`,
-          code: ``,
-          options: [
-            `int('123')`,
-            `float('3.14')`,
-            `int('12.5')`,
-            `str(100)`
-          ],
-          correctIndex: 2,
-          explanation: `Hàm int() chỉ chuyển đổi được xâu biểu diễn số nguyên hợp lệ. Xâu '12.5' có dấu chấm thập phân nên int('12.5') sẽ gây lỗi ValueError.`
-        },
-        {
-          id: 35,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Khối lệnh thuộc lệnh if hoặc else trong Python được xác định bằng cách:`,
-          code: ``,
-          options: [
-            `Đặt trong cặp dấu ngoặc nhọn {}`,
-            `Thụt lề (indentation) thẳng hàng sang phải`,
-            `Viết cùng một dòng với lệnh if`,
-            `Đặt trong cặp dấu ngoặc đơn ()`
-          ],
-          correctIndex: 1,
-          explanation: `Python dùng quy tắc thụt lề (thường 4 dấu cách) thẳng hàng nhau để xác định phạm vi các câu lệnh thuộc cùng một khối lệnh.`
-        },
-        {
-          id: 36,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Biểu thức kiểm tra số nguyên n chia hết cho cả 3 và 5 trong Python là:`,
-          code: ``,
-          options: [
-            `n % 3 == 0 or n % 5 == 0`,
-            `n % 3 == 0 and n % 5 == 0`,
-            `n % 15 != 0`,
-            `n // 3 == 0 and n // 5 == 0`
-          ],
-          correctIndex: 1,
-          explanation: `Để thỏa mãn đồng thời cả hai điều kiện chia hết cho 3 (n % 3 == 0) và chia hết cho 5 (n % 5 == 0), ta kết hợp bằng toán tử logic and.`
-        },
-        {
-          id: 37,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Cho đoạn mã sau. Kết quả in ra là:`,
-          code: `a = 5
-b = 10
-if a > b:
-    print(a)
-else:
-    print(b)`,
-          options: [
-            `5`,
-            `10`,
-            `5 10`,
-            `Không in ra gì`
-          ],
-          correctIndex: 1,
-          explanation: `Vì a = 5 và b = 10 nên điều kiện a > b (5 > 10) cho kết quả False. Chương trình thực hiện nhánh else và in ra giá trị của b là 10.`
-        },
-        {
-          id: 38,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Hàm range(1, 5) trong Python sinh ra dãy số gồm các phần tử:`,
-          code: ``,
-          options: [
-            `1, 2, 3, 4, 5`,
-            `1, 2, 3, 4`,
-            `0, 1, 2, 3, 4`,
-            `2, 3, 4, 5`
-          ],
-          correctIndex: 1,
-          explanation: `Hàm range(start, stop) sinh dãy số nguyên bắt đầu từ start (1) đến stop - 1 (5 - 1 = 4), tức là gồm 1, 2, 3, 4.`
-        },
-        {
-          id: 39,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Cho đoạn mã sau. Sau khi chạy, giá trị cuối cùng của s là:`,
-          code: `s = 0
-for i in range(1, 4):
-    s = s + i`,
-          options: [
-            `3`,
-            `6`,
-            `10`,
-            `4`
-          ],
-          correctIndex: 1,
-          explanation: `Biến i lần lượt nhận các giá trị 1, 2, 3. Biến s được cộng dồn: 0 + 1 + 2 + 3 = 6.`
-        },
-        {
-          id: 40,
-          topic: `Chủ đề 5: Lập trình Python`,
-          prompt: `Cho đoạn mã sau. Kết quả biến p sau khi chạy bằng bao nhiêu?`,
-          code: `p = 1
-for i in range(1, 5):
-    p = p * i`,
-          options: [
-            `24 (tích 1*2*3*4)`,
-            `120`,
-            `10`,
-            `15`
-          ],
-          correctIndex: 0,
-          explanation: `Vòng lặp duyệt i qua 1, 2, 3, 4. Tích p = 1 * 1 * 2 * 3 * 4 = 24.`
-        }
-      ];
+  <div class="grid-nav" id="gridNav"></div>
+</div>
 
-      // =========================================================================
-      // STATE MANAGEMENT
-      // =========================================================================
-      var appState = {
-        gasUrl: DEFAULT_GAS_URL,
-        history: [],
-        activeExam: null, // { studentName, studentClass, shuffleEnabled, startedAt, remainingSeconds, questions: [...], answers: {}, flagged: {}, currentIdx: 0, displayMode: 'single' }
-        lastResult: null
+<script>
+// 🔗 ĐƯỜNG DẪN WEB APP GOOGLE APPS SCRIPT CỦA BẠN:
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXiqyr_NgiyPI0FF23xYkYovrZ7Cvg0GlkBWD4UN4cPP49mH88bMxX4QOE_ep-E80T/exec";
+
+const mcData = [
+  {"q": "Quá trình xử lý thông tin của máy tính gồm các bước theo đúng thứ tự là:", "options": ["Xử lý dữ liệu -> Tiếp nhận dữ liệu -> Đưa ra kết quả", "Tiếp nhận dữ liệu -> Xử lý dữ liệu -> Đưa ra kết quả", "Đưa ra kết quả -> Tiếp nhận dữ liệu -> Xử lý dữ liệu", "Tiếp nhận dữ liệu -> Đưa ra kết quả -> Xử lý dữ liệu"], "answer": 1, "topic": "Chủ đề 1", "explain": "Máy tính tiếp nhận dữ liệu đầu vào (Input), tiến hành xử lý trong CPU, sau đó xuất kết quả (Output)."},
+  {"q": "Đơn vị đo lượng dữ liệu nhỏ nhất trong máy tính là:", "options": ["Byte", "Bit", "Kilobyte", "Megabyte"], "answer": 1, "topic": "Chủ đề 1", "explain": "Bit (Binary digit) là đơn vị lưu trữ cơ bản nhỏ nhất."},
+  {"q": "Một Byte bằng bao nhiêu Bit?", "options": ["2 bit", "8 bit", "10 bit", "16 bit"], "answer": 1, "topic": "Chủ đề 1", "explain": "Quy ước tiêu chuẩn: 1 Byte = 8 bits."},
+  {"q": "Các đơn vị đo lượng dữ liệu liền kề hơn kém nhau bao nhiêu lần?", "options": ["100 lần", "1000 lần", "1024 (2^10) lần", "8 lần"], "answer": 2, "topic": "Chủ đề 1", "explain": "Các đơn vị đo lượng dữ liệu kề nhau hơn kém nhau 1024 lần (2^10)."},
+  {"q": "Thiết bị nào sau đây là thiết bị thông minh?", "options": ["Đồng hồ lịch vạn niên treo tường thông thường", "Máy tính bỏ túi FX-570VN", "Điện thoại di động thông minh (Smartphone)", "Máy ảnh cơ truyền thống"], "answer": 2, "topic": "Chủ đề 1", "explain": "Smartphone có khả năng hoạt động tự chủ, kết nối mạng và trao đổi dữ liệu."},
+  {"q": "Thuật ngữ IoT là viết tắt của cụm từ tiếng Anh nào?", "options": ["Internet of Technology", "Internet of Things", "Information of Things", "Internet on Time"], "answer": 1, "topic": "Chủ đề 1", "explain": "IoT = Internet of Things (Mạng lưới vạn vật kết nối Internet)."},
+  {"q": "Thành tựu nào là hệ điều hành đầu tiên đưa ra hầu hết các nguyên lý của hệ điều hành hiện đại (1964)?", "options": ["Windows", "macOS", "OS/360 trên máy IBM/360", "Android"], "answer": 2, "topic": "Chủ đề 1", "explain": "OS/360 phát hành năm 1964 bởi IBM đặt nền móng cho HĐH hiện đại."},
+  {"q": "Bảng mã ASCII gốc sử dụng bao nhiêu bit để mã hóa một ký tự?", "options": ["7 bit", "8 bit", "16 bit", "32 bit"], "answer": 0, "topic": "Chủ đề 1", "explain": "ASCII gốc sử dụng 7 bit mã hóa được 128 ký tự."},
+  {"q": "Số nhị phân 10011_2 đổi sang hệ thập phân có giá trị là:", "options": ["17", "19", "21", "23"], "answer": 1, "topic": "Chủ đề 1", "explain": "10011_2 = 1*16 + 0*8 + 0*4 + 1*2 + 1*1 = 19."},
+  {"q": "Số thập phân 13_10 khi biểu diễn sang hệ nhị phân là:", "options": ["1100_2", "1101_2", "1110_2", "1011_2"], "answer": 1, "topic": "Chủ đề 1", "explain": "13 = 8 + 4 + 1 = 1101_2."},
+  {"q": "Phép toán logic AND cho kết quả ĐÚNG khi nào?", "options": ["Khi có ít nhất một mệnh đề đúng", "Khi cả hai mệnh đề thành phần đều đúng", "Khi cả hai mệnh đề đều sai", "Khi hai mệnh đề trái ngược nhau"], "answer": 1, "topic": "Chủ đề 1", "explain": "Phép AND chỉ đúng khi toàn bộ các mệnh đề thành phần đều True."},
+  {"q": "Mạng LAN (Local Area Network) là gì?", "options": ["Mạng máy tính diện rộng phủ sóng toàn cầu", "Mạng máy tính cục bộ có phạm vi địa lý nhỏ như nhà ở, trường học", "Mạng kết nối không dây giữa các vệ tinh", "Mạng máy tính chỉ dành riêng cho ngân hàng"], "answer": 1, "topic": "Chủ đề 2", "explain": "Mạng LAN kết nối các thiết bị trong phạm vi nhỏ như phòng máy, trường học."},
+  {"q": "Dịch vụ Google Docs hay Zoom thuộc mô hình điện toán đám mây nào?", "options": ["IaaS (Hạ tầng như một dịch vụ)", "PaaS (Nền tảng như một dịch vụ)", "SaaS (Phần mềm như một dịch vụ)", "Hardware as a Service"], "answer": 2, "topic": "Chủ đề 2", "explain": "SaaS cung cấp ứng dụng phần mềm chạy trực tiếp trên Internet."},
+  {"q": "Khái niệm Internet vạn vật (IoT) đề cập đến:", "options": ["Mạng liên mạng kết nối các thiết bị thông minh tự động thu thập và trao đổi dữ liệu", "Mạng chỉ nối máy tính bàn", "Mạng giải trí cá nhân", "Hệ thống truyền hình cáp"], "answer": 0, "topic": "Chủ đề 2", "explain": "IoT kết nối vạn vật qua cảm biến và mạng Internet."},
+  {"q": "Đặc điểm nhận diện chính của Virus máy tính là gì?", "options": ["Đoạn mã gắn vào tệp khác và tự nhân bản khi tệp được thực thi", "Là thiết bị phần cứng cắm cổng USB", "Là thư điện tử thông thường", "Là phần mềm bảo vệ"], "answer": 0, "topic": "Chủ đề 2", "explain": "Virus ký sinh trên tệp khác và tự lây lan khi tệp chạy."},
+  {"q": "Loại phần mềm độc hại nào ẩn mình trong ứng dụng hợp pháp để lừa người dùng cài đặt?", "options": ["Sâu máy tính (Worm)", "Mã độc Trojan", "Virus", "Thư vô hại"], "answer": 1, "topic": "Chủ đề 2", "explain": "Trojan giả dạng ứng dụng hữu ích để xâm nhập trái phép."},
+  {"q": "Hành vi mạo danh thông tin qua mạng (Phishing) thường thực hiện bằng cách nào?", "options": ["Gửi email hoặc liên kết giả mạo địa chỉ uy tín để dụ nhập thông tin tài khoản", "Gửi thư bưu điện", "Gọi điện cố định", "In ấn tài liệu"], "answer": 0, "topic": "Chủ đề 2", "explain": "Phishing lừa đảo qua trang web/email giả mạo để chiếm đoạt tài khoản."},
+  {"q": "Kho học liệu mở (OER) được đưa ra rộng rãi lần đầu năm 2002 bởi tổ chức nào?", "options": ["Học viện Công nghệ Massachusetts (MIT)", "Tập đoàn Microsoft", "Tập đoàn Google", "Ngân hàng Thế giới"], "answer": 0, "topic": "Chủ đề 2", "explain": "MIT phát động phong trào MIT OpenCourseWare năm 2002."},
+  {"q": "Địa chỉ trang web kho học liệu số mở của Bộ Giáo dục và Đào tạo Việt Nam là:", "options": ["igiaoduc.vn", "google.com", "facebook.com", "wikipedia.org"], "answer": 0, "topic": "Chủ đề 2", "explain": "igiaoduc.vn là kho học liệu mở ngành giáo dục Việt Nam."},
+  {"q": "Hành vi nào dưới đây thể hiện ứng xử văn hóa khi giao tiếp trên mạng xã hội?", "options": ["Tôn trọng người khác, sử dụng ngôn ngữ lịch sự, không chia sẻ thông tin sai", "Sử dụng tài khoản ẩn danh để chỉ trích người khác", "Tự ý đăng ảnh cá nhân của bạn bè khi chưa được phép", "Chia sẻ thông tin không đúng"], "answer": 0, "topic": "Chủ đề 3", "explain": "Văn hóa mạng thể hiện qua ngôn từ tôn trọng và tính xác thực."},
+  {"q": "Văn bản quy phạm pháp luật nào quy định về an toàn thông tin mạng tại Việt Nam?", "options": ["Luật An ninh mạng (2018)", "Luật Giáo dục", "Luật Đất đai", "Luật Du lịch"], "answer": 0, "topic": "Chủ đề 3", "explain": "Luật An ninh mạng ban hành năm 2018 bảo vệ an ninh không gian mạng quốc gia."},
+  {"q": "Quyền tác giả đối với một tác phẩm số bao gồm hai nhóm quyền chính là:", "options": ["Quyền nhân thân và Quyền tài sản", "Quyền mua và Quyền bán", "Quyền xem và Quyền xóa", "Quyền sử dụng và Quyền bỏ rơi"], "answer": 0, "topic": "Chủ đề 3", "explain": "Quyền tác giả bao gồm Quyền nhân thân và Quyền tài sản."},
+  {"q": "Sử dụng bài viết của người khác đăng trên mạng rồi nhận là của mình vi phạm quyền nào?", "options": ["Vi phạm Quyền nhân thân (quyền đứng tên tác giả) và vi phạm bản quyền", "Không vi phạm gì", "Chỉ vi phạm quy định lớp học", "Vi phạm quyền tài sản"], "answer": 0, "topic": "Chủ đề 3", "explain": "Mạo danh tác giả vi phạm nghiêm trọng Quyền nhân thân."},
+  {"q": "Người sáng tạo ra ngôn ngữ lập trình Python là ai?", "options": ["Guido van Rossum (1991)", "Dennis Ritchie", "James Gosling", "Tim Berners-Lee"], "answer": 0, "topic": "Chủ đề 5", "explain": "Guido van Rossum phát triển Python công bố lần đầu năm 1991."},
+  {"q": "Trong Python, câu lệnh nào dùng để xuất dữ liệu ra màn hình?", "options": ["input()", "print()", "export()", "write()"], "answer": 1, "topic": "Chủ đề 5", "explain": "Lệnh print() xuất dữ liệu ra màn hình."},
+  {"q": "Ký tự nào được dùng để bắt đầu dòng chú thích (ghi chú) trong Python?", "options": ["//", "/*", "#", "--"], "answer": 2, "topic": "Chủ đề 5", "explain": "Dấu # dùng để viết chú thích 1 dòng trong Python."},
+  {"q": "Tên biến nào sau đây VI PHẠM quy tắc đặt tên trong Python?", "options": ["_dem", "tong123", "2tong", "Hovaten"], "answer": 2, "topic": "Chủ đề 5", "explain": "2tong bắt đầu bằng chữ số nên không hợp lệ."},
+  {"q": "Phép toán chia lấy phần dư trong Python sử dụng ký hiệu nào?", "options": ["/", "//", "%", "mod"], "answer": 2, "topic": "Chủ đề 5", "explain": "Toán tử % chia lấy phần dư."},
+  {"q": "Biểu thức 5 > 3 and 2 > 10 trong Python trả về giá trị nào?", "options": ["True", "False", "None", "Error"], "answer": 1, "topic": "Chủ đề 5", "explain": "Phép and yêu cầu 2 vế đều đúng. Vì 2 > 10 sai nên kết quả là False."},
+  {"q": "Hàm range(1, 5) trong Python sinh ra dãy số gồm các phần tử:", "options": ["1, 2, 3, 4, 5", "1, 2, 3, 4", "0, 1, 2, 3, 4", "2, 3, 4, 5"], "answer": 1, "topic": "Chủ đề 5", "explain": "range(start, stop) sinh dãy số từ start đến stop - 1."}
+];
+
+const tfData = [
+  {"type": "TF", "topic": "Chủ đề 1", "q": "Xét các phát biểu về khái niệm Khái niệm Thông tin và Dữ liệu trong Tin học:", "items": [{"text": "Thông tin là tất cả những gì mang lại hiểu biết cho con người.", "correct": true, "explain": "Đúng theo định nghĩa thông tin cơ bản."}, {"text": "Dữ liệu là thông tin đã được đưa vào máy tính để xử lý.", "correct": true, "explain": "Dữ liệu là dạng biểu diễn thông tin trong máy tính."}, {"text": "Từ một tập dữ liệu duy nhất, con người chỉ rút ra được đúng 1 thông tin duy nhất.", "correct": false, "explain": "Một tập dữ liệu có thể rút ra nhiều thông tin khác nhau."}, {"text": "Dữ liệu có tính độc lập tương đối với thông tin.", "correct": true, "explain": "Dữ liệu có thể thể hiện dưới nhiều dạng như văn bản, số, ảnh."}]},
+  {"type": "TF", "topic": "Chủ đề 1", "q": "Khi nghiên cứu về các đơn vị đo lượng dữ liệu trong máy tính:", "items": [{"text": "Bit là đơn vị nhỏ nhất lưu trữ trạng thái 0 hoặc 1.", "correct": true, "explain": "Bit là đơn vị lưu trữ cơ bản nhất."}, {"text": "Một Byte bằng 10 bit.", "correct": false, "explain": "1 Byte = 8 bits."}, {"text": "Các đơn vị liền kề như KB, MB, GB liên tiếp hơn kém nhau 1024 lần.", "correct": true, "explain": "1 KB = 1024 Bytes = 2^10 Bytes."}, {"text": "1 Terabyte (TB) bằng 1024 Gigabyte (GB).", "correct": true, "explain": "1 TB = 1024 GB."}]},
+  {"type": "TF", "topic": "Chủ đề 1", "q": "Cho các phát biểu về Thiết bị thông minh và mạng IoT:", "items": [{"text": "Thiết bị thông minh có thể hoạt động tự chủ và kết nối mạng.", "correct": true, "explain": "Đặc tính cơ bản của smart devices."}, {"text": "Máy tính bỏ túi FX-570VN là một thiết bị thông minh điển hình.", "correct": false, "explain": "Máy tính bỏ túi không có khả năng kết nối mạng tự chủ."}, {"text": "IoT là mạng kết nối các thiết bị thông minh để thu thập dữ liệu tự động.", "correct": true, "explain": "Định nghĩa chính xác về IoT."}, {"text": "Các thiết bị thông minh chính là hệ thống xử lý thông tin thu nhỏ.", "correct": true, "explain": "Mỗi thiết bị thông minh đều tích hợp vi xử lý và cảm biến."}]},
+  {"type": "TF", "topic": "Chủ đề 2", "q": "Khi phân biệt giữa mạng LAN và mạng Internet:", "items": [{"text": "Mạng LAN là mạng cục bộ phạm vi địa lý nhỏ.", "correct": true, "explain": "LAN kết nối nội bộ cơ quan, trường học."}, {"text": "Mạng Internet là mạng toàn cầu kết nối các mạng LAN và WAN.", "correct": true, "explain": "Internet là mạng toàn cầu."}, {"text": "Mạng LAN do một cá nhân hay tổ chức cụ thể làm chủ sở hữu.", "correct": true, "explain": "Mạng LAN có chủ sở hữu rõ ràng."}, {"text": "Mạng Internet thuộc sở hữu riêng của một Tập đoàn công nghệ.", "correct": false, "explain": "Internet không thuộc sở hữu của riêng cá nhân hay tập đoàn nào."}]},
+  {"type": "TF", "topic": "Chủ đề 2", "q": "Xét các mô hình dịch vụ của Điện toán đám mây (Cloud Computing):", "items": [{"text": "SaaS cho phép người dùng sử dụng phần mềm trực tiếp qua web như Google Docs, Zoom.", "correct": true, "explain": "SaaS cung cấp ứng dụng trực tuyến."}, {"text": "IaaS cung cấp hạ tầng máy chủ ảo và lưu trữ như Google Drive, Dropbox.", "correct": true, "explain": "IaaS cung cấp tài nguyên hạ tầng."}, {"text": "SaaS yêu cầu người dùng phải tự viết code phần mềm.", "correct": false, "explain": "Người dùng chỉ việc truy cập và sử dụng."}, {"text": "Điện toán đám mây giúp tiết kiệm chi phí mua phần cứng đắt tiền.", "correct": true, "explain": "Giảm chi phí đầu tư thiết bị ban đầu."}]},
+  {"type": "TF", "topic": "Chủ đề 2", "q": "Xét các loại phần mềm độc hại (Malware) gây nguy cơ mất an toàn thông tin:", "items": [{"text": "Virus máy tính là đoạn mã gắn vào tệp khác và tự nhân bản khi tệp được thực thi.", "correct": true, "explain": "Virus ký sinh trên tệp."}, {"text": "Trojan là chương trình tự nhân bản lây qua mạng không cần ẩn nấp trong tệp khác.", "correct": false, "explain": "Worm mới tự lây qua mạng; Trojan lừa ẩn mình trong phần mềm."}, {"text": "Sâu máy tính (Worm) là phần mềm độc lập tự động lây lan qua mạng internet.", "correct": true, "explain": "Worm tự nhân bản và phát tán."}, {"text": "Cài đặt phần mềm diệt virus giúp ngăn ngừa và loại bỏ mã độc.", "correct": true, "explain": "Phần mềm diệt virus bảo vệ hệ thống."}]},
+  {"type": "TF", "topic": "Chủ đề 3", "q": "Xét các quy định pháp luật liên quan đến ứng xử trên môi trường số:", "items": [{"text": "Luật An ninh mạng (2018) quy định các hành vi bị nghiêm cấm trên không gian mạng.", "correct": true, "explain": "Quy định bảo vệ an ninh mạng."}, {"text": "Hành vi đăng tải hay chia sẻ thông tin sai sự thật sẽ bị xử lý vi phạm.", "correct": true, "explain": "Nghị định 15/2020/NĐ-CP quy định xử phạt."}, {"text": "Đăng tin chưa kiểm chứng là hành vi vi phạm pháp luật.", "correct": true, "explain": "Gây hoang mang dư luận."}, {"text": "Môi trường mạng là không gian ảo nên được tự do đăng tin không chính xác.", "correct": false, "explain": "Mọi hành vi số đều chịu trách nhiệm pháp lý."}]},
+  {"type": "TF", "topic": "Chủ đề 3", "q": "Khi tìm hiểu về Quyền tác giả đối với tác phẩm số:", "items": [{"text": "Quyền nhân thân bao gồm quyền đặt tên cho tác phẩm và đứng tên tác giả.", "correct": true, "explain": "Quyền nhân thân gắn liền tác giả."}, {"text": "Quyền tài sản bao gồm quyền sao chép, phân phối và truyền đạt tác phẩm.", "correct": true, "explain": "Quyền khai thác thương mại."}, {"text": "Trích dẫn một đoạn ngắn văn bản có ghi rõ nguồn gốc là hợp pháp.", "correct": true, "explain": "Trích dẫn hợp lệ không vi phạm."}, {"text": "Sao chép bài viết của người khác rồi nhận của mình là hợp pháp.", "correct": false, "explain": "Đó là hành vi đạo văn vi phạm bản quyền."}]},
+  {"type": "TF", "topic": "Chủ đề 5", "q": "Xét các câu lệnh và quy tắc trong lập trình Python:", "items": [{"text": "Hàm input() luôn trả về dữ liệu kiểu xâu ký tự (str).", "correct": true, "explain": "Muốn lấy số cần ép kiểu int() hoặc float()."}, {"text": "Lệnh int('12.5') chạy bình thường không báo lỗi.", "correct": false, "explain": "Báo lỗi ValueError do chứa dấu chấm."}, {"text": "Hàm range(5) sinh ra dãy số gồm 0, 1, 2, 3, 4.", "correct": true, "explain": "range(n) sinh từ 0 đến n-1."}, {"text": "Python phân biệt chữ hoa và chữ thường trong tên biến.", "correct": true, "explain": "Ví dụ 'a' và 'A' là hai biến khác nhau."}]},
+  {"type": "TF", "topic": "Chủ đề 5", "q": "Cho các phép toán trên xâu ký tự trong Python:", "items": [{"text": "Phép + giữa hai xâu ký tự là phép nối xâu.", "correct": true, "explain": "Nối hai chuỗi ký tự liền nhau."}, {"text": "Phép * giữa xâu ký tự và số nguyên n là phép lặp xâu n lần.", "correct": true, "explain": "Nhân bản chuỗi n lần."}, {"text": "Biểu thức 'AB' + 'CD' cho kết quả 'ABCD'.", "correct": true, "explain": "Ghép hai chuỗi 'AB' và 'CD'."}, {"text": "Biểu thức 'A' * 3 cho kết quả 'AAA'.", "correct": true, "explain": "Lặp chuỗi 'A' 3 lần."}]}
+];
+
+let tin10Bank = [...mcData, ...tfData];
+let questions = [];
+let currentIndex = 0;
+let userAnswers = [];
+let isSubmitted = false;
+let timerInterval = null;
+let timeLeft = 45 * 60;
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+function initQuiz() {
+  questions = JSON.parse(JSON.stringify(tin10Bank));
+  shuffleArray(questions);
+
+  userAnswers = questions.map(q => q.type === 'TF' ? [null, null, null, null] : null);
+
+  document.getElementById("qTotal").innerText = questions.length;
+  renderGrid();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      alert("Đã hết thời gian làm bài! Hệ thống tự động nộp bài.");
+      submitQuiz();
+      return;
+    }
+    timeLeft--;
+    const mins = Math.floor(timeLeft / 60);
+    const secs = timeLeft % 60;
+    document.getElementById("timerDisplay").innerText = 
+      `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  }, 1000);
+}
+
+function renderQuestion(index) {
+  currentIndex = index;
+  document.getElementById("qIndex").innerText = index + 1;
+  const q = questions[index];
+
+  document.getElementById("qBadge").innerText = (q.type === 'TF' ? "Phần II: Đúng / Sai" : "Phần I: Trắc nghiệm 4 lựa chọn") + " • " + q.topic;
+  document.getElementById("qTitle").innerText = `Câu ${index + 1}: ${q.q}`;
+
+  const mcBlock = document.getElementById("mcOptionsBlock");
+  const tfBlock = document.getElementById("tfTableBlock");
+  const explainBox = document.getElementById("explainBox");
+
+  if (q.type !== 'TF') {
+    mcBlock.style.display = "block";
+    tfBlock.style.display = "none";
+    renderMCOptions(q, index);
+  } else {
+    mcBlock.style.display = "none";
+    tfBlock.style.display = "table";
+    renderTFRows(q, index);
+  }
+
+  if (isSubmitted) {
+    explainBox.style.display = "block";
+    explainBox.innerHTML = q.type !== 'TF' ? 
+      `<strong>💡 Giải thích:</strong> ${q.explain}` : 
+      `<strong>💡 Giải thích chi tiết các ý:</strong><br>` + q.items.map((it, i) => `${['a','b','c','d'][i]}) ${it.explain}`).join('<br>');
+  } else {
+    explainBox.style.display = "none";
+  }
+
+  updateGridHighlight();
+}
+
+function renderMCOptions(q, index) {
+  const container = document.getElementById("mcOptionsBlock");
+  container.innerHTML = "";
+  const prefixes = ["A", "B", "C", "D"];
+
+  q.options.forEach((opt, i) => {
+    const li = document.createElement("li");
+    li.className = "option-item";
+    if (userAnswers[index] === i) li.classList.add("selected");
+
+    if (isSubmitted) {
+      if (i === q.answer) li.classList.add("correct");
+      else if (userAnswers[index] === i) li.classList.add("wrong");
+    }
+
+    li.innerHTML = `<span class="prefix">${prefixes[i]}</span><span>${opt}</span>`;
+    if (!isSubmitted) {
+      li.onclick = () => {
+        userAnswers[index] = i;
+        renderQuestion(index);
+        updateGridStatus(index);
       };
-
-      var timerInterval = null;
-      var currentReviewFilter = 'all';
-
-      function getEl(id) {
-        return document.getElementById(id);
-      }
-
-      function shuffleArray(arr) {
-        var copy = arr.slice();
-        for (var i = copy.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var tmp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = tmp;
-        }
-        return copy;
-      }
-
-      function formatTimer(totalSec) {
-        var safe = Math.max(0, Math.floor(totalSec));
-        var mins = Math.floor(safe / 60);
-        var secs = safe % 60;
-        return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
-      }
-
-      function formatDurationVerbose(totalSec) {
-        var safe = Math.max(0, Math.floor(totalSec));
-        var mins = Math.floor(safe / 60);
-        var secs = safe % 60;
-        return mins + ' phút ' + String(secs).padStart(2, '0') + ' giây';
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function saveAppStateSafe() {
-        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
-          window.notebookAppApi.setAppState({
-            gasUrl: appState.gasUrl || '',
-            history: (appState.history || []).slice(0, 20),
-            activeExam: appState.activeExam
-          }).catch(function () {});
-        }
-      }
-
-      function getEffectiveGasUrl() {
-        var url = (appState.gasUrl || DEFAULT_GAS_URL || '').trim();
-        return url;
-      }
-
-      function updateGasIndicator() {
-        var indicator = getEl('setup-gas-indicator');
-        var url = getEffectiveGasUrl();
-        if (indicator) {
-          if (url) {
-            indicator.textContent = 'Google Sheet: Đã kết nối Web App URL';
-            indicator.style.color = 'var(--positive)';
-          } else {
-            indicator.textContent = 'Google Sheet: Chưa cấu hình URL (Lưu cục bộ)';
-            indicator.style.color = 'var(--on-surface-variant)';
-          }
-        }
-      }
-
-      // =========================================================================
-      // VIEW SWITCHING
-      // =========================================================================
-      function showView(viewName) {
-        var setupEl = getEl('view-setup');
-        var examEl = getEl('view-exam');
-        var resEl = getEl('view-results');
-
-        if (setupEl) setupEl.classList.toggle('is-hidden', viewName !== 'setup');
-        if (examEl) examEl.classList.toggle('is-hidden', viewName !== 'exam');
-        if (resEl) resEl.classList.toggle('is-hidden', viewName !== 'results');
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      }
-
-      // =========================================================================
-      // SETUP & HISTORY RENDERING
-      // =========================================================================
-      function renderSetupState() {
-        updateGasIndicator();
-
-        var resumeBox = getEl('setup-resume-notice');
-        var resumeDetail = getEl('setup-resume-detail');
-        if (resumeBox && resumeDetail) {
-          if (appState.activeExam && appState.activeExam.questions && appState.activeExam.questions.length > 0) {
-            var ansCount = Object.keys(appState.activeExam.answers || {}).length;
-            resumeDetail.textContent =
-              'Thí sinh ' + appState.activeExam.studentName + ' (' + appState.activeExam.studentClass + ') — Đã trả lời ' +
-              ansCount + '/40 câu, còn lại ' + formatTimer(appState.activeExam.remainingSeconds) + '.';
-            resumeBox.classList.remove('is-hidden');
-          } else {
-            resumeBox.classList.add('is-hidden');
-          }
-        }
-
-        var histSection = getEl('history-section');
-        var histBody = getEl('history-tbody');
-        if (histSection && histBody) {
-          if (appState.history && appState.history.length > 0) {
-            histSection.classList.remove('is-hidden');
-            var rowsHtml = '';
-            for (var i = 0; i < appState.history.length; i++) {
-              var item = appState.history[i];
-              rowsHtml +=
-                '<tr>' +
-                  '<td><strong>' + escapeHtml(item.fullName) + '</strong></td>' +
-                  '<td>' + escapeHtml(item.className) + '</td>' +
-                  '<td>' + escapeHtml(item.submittedAt) + '</td>' +
-                  '<td class="td-num">' + item.correctCount + '/40</td>' +
-                  '<td class="td-num"><strong>' + Number(item.score).toFixed(2) + '</strong></td>' +
-                  '<td>' + escapeHtml(item.gasStatusText || 'Lưu cục bộ') + '</td>' +
-                '</tr>';
-            }
-            histBody.innerHTML = rowsHtml;
-          } else {
-            histSection.classList.add('is-hidden');
-            histBody.innerHTML = '';
-          }
-        }
-      }
-
-      // =========================================================================
-      // BUILD SHUFFLED EXAM
-      // =========================================================================
-      function buildExamQuestions(shouldShuffle) {
-        var list = QUESTION_BANK.map(function (q) {
-          var optionObjs = q.options.map(function (optText, idx) {
-            return { text: optText, isCorrect: idx === q.correctIndex };
-          });
-          if (shouldShuffle) {
-            optionObjs = shuffleArray(optionObjs);
-          }
-          var newCorrectIdx = 0;
-          for (var k = 0; k < optionObjs.length; k++) {
-            if (optionObjs[k].isCorrect) {
-              newCorrectIdx = k;
-              break;
-            }
-          }
-          return {
-            id: q.id,
-            topic: q.topic,
-            prompt: q.prompt,
-            code: q.code,
-            options: optionObjs.map(function (o) { return o.text; }),
-            correctIndex: newCorrectIdx,
-            explanation: q.explanation
-          };
-        });
-        return shouldShuffle ? shuffleArray(list) : list;
-      }
-
-      function startNewExam(studentName, studentClass, shouldShuffle) {
-        var prepared = buildExamQuestions(shouldShuffle);
-        appState.activeExam = {
-          studentName: studentName,
-          studentClass: studentClass,
-          shuffleEnabled: shouldShuffle,
-          startedAt: new Date().toISOString(),
-          remainingSeconds: EXAM_DURATION_SECONDS,
-          questions: prepared,
-          answers: {},
-          flagged: {},
-          currentIdx: 0,
-          displayMode: 'single'
-        };
-        saveAppStateSafe();
-        enterExamView();
-      }
-
-      function enterExamView() {
-        if (!appState.activeExam) return;
-        showView('exam');
-
-        var badge = getEl('exam-student-badge');
-        if (badge) {
-          badge.textContent = appState.activeExam.studentName + ' · ' + appState.activeExam.studentClass;
-        }
-
-        syncDisplayModeTabs();
-        renderExamWorkspace();
-        renderPalette();
-        updateProgressIndicators();
-        startCountdownTimer();
-      }
-
-      // =========================================================================
-      // TIMER
-      // =========================================================================
-      function stopCountdownTimer() {
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-        }
-      }
-
-      function updateTimerUI() {
-        if (!appState.activeExam) return;
-        var rem = appState.activeExam.remainingSeconds;
-        var formatted = formatTimer(rem);
-
-        var desktopTimer = getEl('timer-display');
-        var mobileTimer = getEl('mobile-timer');
-        var timerBox = getEl('timer-box');
-
-        if (desktopTimer) desktopTimer.textContent = formatted;
-        if (mobileTimer) mobileTimer.textContent = formatted;
-        if (timerBox) {
-          timerBox.classList.remove('is-warning', 'is-danger');
-          if (rem <= 120) {
-            timerBox.classList.add('is-danger');
-          } else if (rem <= 300) {
-            timerBox.classList.add('is-warning');
-          }
-        }
-      }
-
-      function startCountdownTimer() {
-        stopCountdownTimer();
-        updateTimerUI();
-        timerInterval = setInterval(function () {
-          if (!appState.activeExam) {
-            stopCountdownTimer();
-            return;
-          }
-          appState.activeExam.remainingSeconds -= 1;
-          updateTimerUI();
-
-          if (appState.activeExam.remainingSeconds % 5 === 0) {
-            saveAppStateSafe();
-          }
-
-          if (appState.activeExam.remainingSeconds <= 0) {
-            stopCountdownTimer();
-            submitActiveExam('Hết thời gian 45 phút (tự động nộp)');
-          }
-        }, 1000);
-      }
-
-      // =========================================================================
-      // RENDER EXAM QUESTIONS & PALETTE
-      // =========================================================================
-      function syncDisplayModeTabs() {
-        if (!appState.activeExam) return;
-        var isSingle = appState.activeExam.displayMode !== 'all';
-        var tabSingle = getEl('tab-mode-single');
-        var tabAll = getEl('tab-mode-all');
-        var singleControls = getEl('single-nav-controls');
-
-        if (tabSingle) {
-          tabSingle.classList.toggle('is-active', isSingle);
-          tabSingle.setAttribute('aria-selected', isSingle ? 'true' : 'false');
-        }
-        if (tabAll) {
-          tabAll.classList.toggle('is-active', !isSingle);
-          tabAll.setAttribute('aria-selected', !isSingle ? 'true' : 'false');
-        }
-        if (singleControls) {
-          singleControls.classList.toggle('is-hidden', !isSingle);
-        }
-      }
-
-      function buildQuestionCardHtml(q, index, selectedOptIdx, isFlagged) {
-        var letters = ['A', 'B', 'C', 'D'];
-        var numLabel = String(index + 1).padStart(2, '0');
-        var flagClass = isFlagged ? ' is-flagged' : '';
-
-        var codeHtml = '';
-        if (q.code && q.code.trim()) {
-          codeHtml = '<pre class="question-code"><code>' + escapeHtml(q.code) + '</code></pre>';
-        }
-
-        var optionsHtml = '';
-        for (var j = 0; j < q.options.length; j++) {
-          var isSelected = selectedOptIdx === j;
-          optionsHtml +=
-            '<button type="button" class="option-btn' + (isSelected ? ' is-selected' : '') + '"' +
-              ' onclick="selectAnswer(' + index + ', ' + j + ')">' +
-              '<span class="option-letter">' + letters[j] + '.</span>' +
-              '<span>' + escapeHtml(q.options[j]) + '</span>' +
-            '</button>';
-        }
-
-        return (
-          '<article id="q-card-' + index + '" class="question-card' + flagClass + '">' +
-            '<div class="question-header">' +
-              '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">' +
-                '<span class="mono-label" style="color:var(--on-surface);">CÂU ' + numLabel + ' / 40</span>' +
-                '<span class="topic-tag">' + escapeHtml(q.topic) + '</span>' +
-              '</div>' +
-              '<button type="button" class="flag-btn' + flagClass + '" onclick="toggleQuestionFlag(' + index + ')">' +
-                '<span>' + (isFlagged ? 'Đã đánh dấu xem lại' : 'Đánh dấu xem lại') + '</span>' +
-              '</button>' +
-            '</div>' +
-            '<p class="question-prompt">' + escapeHtml(q.prompt) + '</p>' +
-            codeHtml +
-            '<div class="options-list">' + optionsHtml + '</div>' +
-          '</article>'
-        );
-      }
-
-      function renderExamWorkspace() {
-        var container = getEl('questions-container');
-        if (!container || !appState.activeExam) return;
-
-        var exam = appState.activeExam;
-        var isSingle = exam.displayMode !== 'all';
-
-        if (isSingle) {
-          var idx = Math.max(0, Math.min(exam.currentIdx, exam.questions.length - 1));
-          exam.currentIdx = idx;
-          var q = exam.questions[idx];
-          var sel = typeof exam.answers[idx] === 'number' ? exam.answers[idx] : -1;
-          var flg = Boolean(exam.flagged[idx]);
-          container.innerHTML = buildQuestionCardHtml(q, idx, sel, flg);
-
-          var prevBtn = getEl('btn-prev-q');
-          var nextBtn = getEl('btn-next-q');
-          var indicator = getEl('single-q-indicator');
-          if (prevBtn) prevBtn.disabled = idx === 0;
-          if (nextBtn) nextBtn.disabled = idx === exam.questions.length - 1;
-          if (indicator) indicator.textContent = 'CÂU ' + String(idx + 1).padStart(2, '0') + ' / 40';
-        } else {
-          var html = '';
-          for (var i = 0; i < exam.questions.length; i++) {
-            var qItem = exam.questions[i];
-            var selIdx = typeof exam.answers[i] === 'number' ? exam.answers[i] : -1;
-            var flgItem = Boolean(exam.flagged[i]);
-            html += buildQuestionCardHtml(qItem, i, selIdx, flgItem);
-          }
-          container.innerHTML = html;
-        }
-      }
-
-      function renderPalette() {
-        var grid = getEl('palette-grid');
-        if (!grid || !appState.activeExam) return;
-        var exam = appState.activeExam;
-        var html = '';
-        for (var i = 0; i < exam.questions.length; i++) {
-          var cls = 'palette-btn';
-          if (typeof exam.answers[i] === 'number') cls += ' is-answered';
-          if (exam.displayMode !== 'all' && i === exam.currentIdx) cls += ' is-current';
-          if (exam.flagged[i]) cls += ' is-flagged';
-          html += '<button type="button" class="' + cls + '" onclick="jumpToQuestion(' + i + ')" aria-label="Đi tới câu ' + (i + 1) + '">' + (i + 1) + '</button>';
-        }
-        grid.innerHTML = html;
-      }
-
-      function updateProgressIndicators() {
-        if (!appState.activeExam) return;
-        var answered = Object.keys(appState.activeExam.answers || {}).length;
-        var total = appState.activeExam.questions.length;
-        var sidebarText = getEl('sidebar-progress-text');
-        var mobileText = getEl('mobile-progress');
-        if (sidebarText) sidebarText.textContent = answered + ' / ' + total + ' câu';
-        if (mobileText) mobileText.textContent = answered + '/' + total;
-      }
-
-      function resetSubmitArm() {
-        var btn = getEl('btn-submit-exam');
-        var hint = getEl('submit-confirm-hint');
-        if (btn) {
-          btn.dataset.armed = 'false';
-          btn.classList.remove('btn-danger');
-          btn.classList.add('btn-primary');
-          btn.innerHTML = '<span>Nộp bài &amp; Chấm điểm</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
-        }
-        if (hint) hint.textContent = '';
-      }
-
-      // Hoisted global handlers for inline onclick
-      function selectAnswer(qIdx, optIdx) {
-        if (!appState.activeExam) return;
-        appState.activeExam.answers[qIdx] = optIdx;
-        resetSubmitArm();
-        renderExamWorkspace();
-        renderPalette();
-        updateProgressIndicators();
-        saveAppStateSafe();
-      }
-
-      function toggleQuestionFlag(qIdx) {
-        if (!appState.activeExam) return;
-        appState.activeExam.flagged[qIdx] = !appState.activeExam.flagged[qIdx];
-        renderExamWorkspace();
-        renderPalette();
-        saveAppStateSafe();
-      }
-
-      function jumpToQuestion(qIdx) {
-        if (!appState.activeExam) return;
-        appState.activeExam.currentIdx = qIdx;
-        if (appState.activeExam.displayMode !== 'all') {
-          renderExamWorkspace();
-          renderPalette();
-          var ws = getEl('questions-container');
-          if (ws) ws.scrollIntoView({ behavior: 'auto', block: 'start' });
-        } else {
-          var card = getEl('q-card-' + qIdx);
-          if (card) card.scrollIntoView({ behavior: 'auto', block: 'start' });
-        }
-      }
-
-      // =========================================================================
-      // GRADING & GOOGLE SHEET SUBMISSION
-      // =========================================================================
-      function classifyScore(score) {
-        if (score >= 9.0) return 'Xuất sắc';
-        if (score >= 8.0) return 'Giỏi';
-        if (score >= 6.5) return 'Khá';
-        if (score >= 5.0) return 'Trung bình';
-        return 'Cần ôn tập thêm';
-      }
-
-      function submitActiveExam(reasonText) {
-        if (!appState.activeExam) return;
-        stopCountdownTimer();
-
-        var exam = appState.activeExam;
-        var total = exam.questions.length;
-        var correctCount = 0;
-        var wrongCount = 0;
-        var blankCount = 0;
-        var topicStats = {};
-
-        for (var i = 0; i < total; i++) {
-          var q = exam.questions[i];
-          if (!topicStats[q.topic]) {
-            topicStats[q.topic] = { total: 0, correct: 0 };
-          }
-          topicStats[q.topic].total += 1;
-
-          var chosen = exam.answers[i];
-          if (typeof chosen !== 'number') {
-            blankCount += 1;
-          } else if (chosen === q.correctIndex) {
-            correctCount += 1;
-            topicStats[q.topic].correct += 1;
-          } else {
-            wrongCount += 1;
-          }
-        }
-
-        var score = Number(((correctCount / total) * 10).toFixed(2));
-        var elapsedSeconds = Math.max(1, EXAM_DURATION_SECONDS - Math.max(0, exam.remainingSeconds));
-        var nowFormatted = new Date().toLocaleString('vi-VN');
-
-        var topicSummaryParts = Object.keys(topicStats).map(function (tKey) {
-          return tKey + ': ' + topicStats[tKey].correct + '/' + topicStats[tKey].total;
-        });
-
-        var resultRecord = {
-          fullName: exam.studentName,
-          className: exam.studentClass,
-          submittedAt: nowFormatted,
-          score: score,
-          correctCount: correctCount,
-          wrongCount: wrongCount,
-          blankCount: blankCount,
-          totalQuestions: total,
-          durationSeconds: elapsedSeconds,
-          durationFormatted: formatDurationVerbose(elapsedSeconds),
-          submitReason: reasonText || 'Học sinh chủ động nộp bài',
-          topicStats: topicStats,
-          topicSummary: topicSummaryParts.join(' | '),
-          questions: exam.questions,
-          answers: exam.answers,
-          gasStatusText: 'Đang kiểm tra...'
-        };
-
-        appState.lastResult = resultRecord;
-        appState.activeExam = null;
-
-        // Prepend compact history item (keep state lightweight)
-        appState.history = appState.history || [];
-        appState.history.unshift({
-          fullName: resultRecord.fullName,
-          className: resultRecord.className,
-          submittedAt: resultRecord.submittedAt,
-          correctCount: resultRecord.correctCount,
-          score: resultRecord.score,
-          durationFormatted: resultRecord.durationFormatted,
-          gasStatusText: 'Chưa cấu hình URL'
-        });
-        if (appState.history.length > 20) {
-          appState.history = appState.history.slice(0, 20);
-        }
-
-        currentReviewFilter = 'all';
-        renderResultsView();
-        showView('results');
-
-        // Send to Google Apps Script if configured
-        sendResultToGoogleSheet(resultRecord);
-        saveAppStateSafe();
-      }
-
-      async function sendResultToGoogleSheet(resultRecord) {
-        var gasUrl = getEffectiveGasUrl();
-        var banner = getEl('gas-sync-banner');
-        var titleEl = getEl('gas-sync-title');
-        var descEl = getEl('gas-sync-desc');
-        var retryBtn = getEl('btn-retry-gas');
-
-        if (!banner || !titleEl || !descEl) return;
-        banner.classList.remove('is-positive', 'is-warning', 'is-error');
-
-        if (!gasUrl) {
-          banner.classList.add('is-warning');
-          titleEl.textContent = 'Chưa cấu hình Google Apps Script Web App POST URL';
-          descEl.textContent = 'Kết quả đã được chấm điểm và lưu cục bộ trên thiết bị. Giáo viên có thể mở mục "Cấu hình Google Sheet" ở góc trên để dán Web App URL, hoặc tải tệp CSV ngay bên trên.';
-          if (retryBtn) retryBtn.classList.add('is-hidden');
-          if (appState.history && appState.history[0]) {
-            appState.history[0].gasStatusText = 'Lưu cục bộ';
-            saveAppStateSafe();
-          }
-          return;
-        }
-
-        titleEl.textContent = 'Đang tự động gửi kết quả về Google Sheet…';
-        descEl.textContent = 'Vui lòng chờ trong giây lát để hệ thống đồng bộ điểm số của ' + resultRecord.fullName + '.';
-        if (retryBtn) retryBtn.classList.add('is-hidden');
-
-        var payload = {
-          submittedAt: resultRecord.submittedAt,
-          fullName: resultRecord.fullName,
-          className: resultRecord.className,
-          score: resultRecord.score,
-          correctCount: resultRecord.correctCount,
-          wrongCount: resultRecord.wrongCount,
-          blankCount: resultRecord.blankCount,
-          durationSeconds: resultRecord.durationSeconds,
-          durationFormatted: resultRecord.durationFormatted,
-          topicSummary: resultRecord.topicSummary,
-          submitReason: resultRecord.submitReason
-        };
-
-        try {
-          await fetch(gasUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: {
-              'Content-Type': 'text/plain;charset=utf-8'
-            },
-            body: JSON.stringify(payload)
-          });
-
-          banner.classList.add('is-positive');
-          titleEl.textContent = 'Đã gửi kết quả tự động về Google Sheet';
-          descEl.textContent = 'Dữ liệu bài làm của học sinh ' + resultRecord.fullName + ' (Lớp ' + resultRecord.className + ' — ' + resultRecord.score.toFixed(2) + ' điểm) đã được gửi tới Web App URL.';
-          if (retryBtn) retryBtn.classList.remove('is-hidden');
-          if (appState.history && appState.history[0]) {
-            appState.history[0].gasStatusText = 'Đã gửi Sheet';
-            saveAppStateSafe();
-          }
-        } catch (err) {
-          banner.classList.add('is-error');
-          titleEl.textContent = 'Không thể gửi trực tiếp tới Google Sheet trong môi trường xem trước';
-          descEl.textContent = 'Trình duyệt hoặc chính sách bảo mật iframe đã chặn kết nối tới URL ngoài. Khi chạy trên trang web triển khai thực tế, kết nối POST sẽ hoạt động bình thường; hiện tại bạn có thể tải tệp CSV dự phòng.';
-          if (retryBtn) retryBtn.classList.remove('is-hidden');
-          if (appState.history && appState.history[0]) {
-            appState.history[0].gasStatusText = 'Lỗi gửi (môi trường sandbox)';
-            saveAppStateSafe();
-          }
-        }
-      }
-
-      function renderResultsView() {
-        var r = appState.lastResult;
-        if (!r) return;
-
-        var infoEl = getEl('res-student-info');
-        var scoreEl = getEl('res-score');
-        var rankEl = getEl('res-rank');
-        var correctEl = getEl('res-correct');
-        var accEl = getEl('res-accuracy');
-        var durEl = getEl('res-duration');
-        var reasonEl = getEl('res-submit-reason');
-        var wbEl = getEl('res-wrong-blank');
-
-        if (infoEl) infoEl.textContent = r.fullName + ' — Lớp ' + r.className;
-        if (scoreEl) scoreEl.textContent = r.score.toFixed(2);
-        if (rankEl) rankEl.textContent = 'Xếp loại: ' + classifyScore(r.score);
-        if (correctEl) correctEl.textContent = r.correctCount + ' / ' + r.totalQuestions;
-        if (accEl) accEl.textContent = 'Đạt ' + Math.round((r.correctCount / r.totalQuestions) * 100) + '% câu hỏi';
-        if (durEl) durEl.textContent = formatTimer(r.durationSeconds);
-        if (reasonEl) reasonEl.textContent = r.submitReason;
-        if (wbEl) wbEl.textContent = r.wrongCount + ' / ' + r.blankCount;
-
-        var cWrong = getEl('count-wrong');
-        var cCorrect = getEl('count-correct');
-        var cBlank = getEl('count-blank');
-        if (cWrong) cWrong.textContent = String(r.wrongCount);
-        if (cCorrect) cCorrect.textContent = String(r.correctCount);
-        if (cBlank) cBlank.textContent = String(r.blankCount);
-
-        // Render topic breakdown bars
-        var barsEl = getEl('topic-bars-container');
-        if (barsEl) {
-          var barsHtml = '';
-          var keys = Object.keys(r.topicStats);
-          for (var i = 0; i < keys.length; i++) {
-            var topicName = keys[i];
-            var st = r.topicStats[topicName];
-            var pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
-            barsHtml +=
-              '<div class="topic-bar-row">' +
-                '<div class="topic-bar-meta">' +
-                  '<strong>' + escapeHtml(topicName) + '</strong>' +
-                  '<span class="mono-label" style="color:var(--on-surface);">' + st.correct + '/' + st.total + ' (' + pct + '%)</span>' +
-                '</div>' +
-                '<div class="bar-track">' +
-                  '<div class="bar-fill" style="width:' + pct + '%;"></div>' +
-                '</div>' +
-              '</div>';
-          }
-          barsEl.innerHTML = barsHtml;
-        }
-
-        renderReviewList();
-      }
-
-      function renderReviewList() {
-        var r = appState.lastResult;
-        var container = getEl('review-list');
-        if (!r || !container) return;
-
-        var letters = ['A', 'B', 'C', 'D'];
-        var html = '';
-        var shownCount = 0;
-
-        for (var i = 0; i < r.questions.length; i++) {
-          var q = r.questions[i];
-          var chosen = r.answers[i];
-          var status = 'blank';
-          if (typeof chosen === 'number') {
-            status = (chosen === q.correctIndex) ? 'correct' : 'wrong';
-          }
-
-          if (currentReviewFilter !== 'all' && currentReviewFilter !== status) {
-            continue;
-          }
-          shownCount += 1;
-
-          var cardStatusClass = status === 'correct' ? 'is-review-correct' : (status === 'wrong' ? 'is-review-wrong' : 'is-review-blank');
-          var statusLabel = status === 'correct' ? 'ĐÚNG (+0.25đ)' : (status === 'wrong' ? 'SAI (0đ)' : 'CHƯA CHỌN (0đ)');
-          var statusColor = status === 'correct' ? 'var(--positive)' : (status === 'wrong' ? 'var(--error)' : 'var(--on-surface-variant)');
-
-          var codeHtml = '';
-          if (q.code && q.code.trim()) {
-            codeHtml = '<pre class="question-code"><code>' + escapeHtml(q.code) + '</code></pre>';
-          }
-
-          var optsHtml = '';
-          for (var j = 0; j < q.options.length; j++) {
-            var optCls = 'option-btn';
-            var suffix = '';
-            if (j === q.correctIndex) {
-              optCls += ' is-correct';
-              suffix = ' — Đáp án đúng';
-            } else if (chosen === j) {
-              optCls += ' is-wrong';
-              suffix = ' — Bạn đã chọn';
-            }
-            optsHtml +=
-              '<div class="' + optCls + '" style="cursor:default;">' +
-                '<span class="option-letter">' + letters[j] + '.</span>' +
-                '<span>' + escapeHtml(q.options[j]) + (suffix ? ' <strong>' + suffix + '</strong>' : '') + '</span>' +
-              '</div>';
-          }
-
-          html +=
-            '<article class="question-card ' + cardStatusClass + '">' +
-              '<div class="question-header">' +
-                '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">' +
-                  '<span class="mono-label" style="color:var(--on-surface);">CÂU ' + String(i + 1).padStart(2, '0') + ' / 40</span>' +
-                  '<span class="topic-tag">' + escapeHtml(q.topic) + '</span>' +
-                '</div>' +
-                '<span class="mono-label" style="color:' + statusColor + '; font-weight:600;">' + statusLabel + '</span>' +
-              '</div>' +
-              '<p class="question-prompt">' + escapeHtml(q.prompt) + '</p>' +
-              codeHtml +
-              '<div class="options-list">' + optsHtml + '</div>' +
-              '<div class="explanation-box' + (status === 'wrong' ? ' is-wrong' : '') + '">' +
-                '<span class="mono-label" style="color:var(--on-surface);">GIẢI THÍCH CHI TIẾT</span>' +
-                '<p style="margin:0; font-size:0.9375rem;">' + escapeHtml(q.explanation) + '</p>' +
-              '</div>' +
-            '</article>';
-        }
-
-        if (shownCount === 0) {
-          container.innerHTML =
-            '<div class="notice-strip">' +
-              '<div><strong>Không có câu hỏi nào trong mục lọc này.</strong><p style="margin:var(--space-xs) 0 0 0; font-size:0.875rem;">Hãy chọn thẻ "Tất cả (40)" để xem đầy đủ chi tiết toàn bộ đề thi.</p></div>' +
-            '</div>';
-        } else {
-          container.innerHTML = html;
-        }
-      }
-
-      // =========================================================================
-      // CSV EXPORT
-      // =========================================================================
-      function exportResultCsv() {
-        var r = appState.lastResult;
-        if (!r) return;
-        var lines = [
-          ['Họ và tên', 'Lớp', 'Thời điểm nộp', 'Số câu đúng', 'Điểm', 'Thời gian làm bài', 'Chi tiết chủ đề'].join(','),
-          [
-            '"' + String(r.fullName).replace(/"/g, '""') + '"',
-            '"' + String(r.className).replace(/"/g, '""') + '"',
-            '"' + String(r.submittedAt).replace(/"/g, '""') + '"',
-            r.correctCount + '/40',
-            r.score.toFixed(2),
-            '"' + String(r.durationFormatted).replace(/"/g, '""') + '"',
-            '"' + String(r.topicSummary).replace(/"/g, '""') + '"'
-          ].join(',')
-        ];
-        var csvContent = '\uFEFF' + lines.join('\n');
-        var fileName = 'KetQua_Tin10_' + r.className.replace(/[^a-zA-Z0-9_-]/g, '') + '.csv';
-
-        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
-          window.notebookAppApi.triggerFileDownload({
-            content: csvContent,
-            contentType: 'text/csv',
-            encoding: 'UTF-8',
-            filename: fileName
-          });
-        }
-      }
-
-      // =========================================================================
-      // BIND EVENTS & INITIALIZE
-      // =========================================================================
-      function bindEvents() {
-        // Toggle Google Sheet config drawer
-        var btnToggleGas = getEl('btn-toggle-gas');
-        var btnCloseGas = getEl('btn-close-gas');
-        var gasDrawer = getEl('gas-drawer');
-
-        if (btnToggleGas && gasDrawer) {
-          btnToggleGas.addEventListener('click', function () {
-            var isOpen = gasDrawer.classList.toggle('is-open');
-            btnToggleGas.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-          });
-        }
-        if (btnCloseGas && gasDrawer && btnToggleGas) {
-          btnCloseGas.addEventListener('click', function () {
-            gasDrawer.classList.remove('is-open');
-            btnToggleGas.setAttribute('aria-expanded', 'false');
-          });
-        }
-
-        // Save GAS URL
-        var btnSaveGas = getEl('btn-save-gas');
-        var inputGasUrl = getEl('input-gas-url');
-        var gasMsg = getEl('gas-status-msg');
-        if (btnSaveGas && inputGasUrl) {
-          btnSaveGas.addEventListener('click', function () {
-            var val = inputGasUrl.value.trim();
-            if (val && !/^https:\/\/.+/i.test(val)) {
-              if (gasMsg) {
-                gasMsg.style.color = 'var(--error)';
-                gasMsg.textContent = 'URL không hợp lệ. Vui lòng nhập URL bắt đầu bằng giao thức bảo mật https://.';
-              }
-              return;
-            }
-            appState.gasUrl = val;
-            saveAppStateSafe();
-            updateGasIndicator();
-            if (gasMsg) {
-              gasMsg.style.color = 'var(--positive)';
-              gasMsg.textContent = val
-                ? 'Đã lưu Web App POST URL thành công. Hệ thống sẽ tự động gửi điểm sau khi học sinh nộp bài.'
-                : 'Đã xóa Web App URL. Kết quả sẽ chỉ lưu cục bộ.';
-            }
-          });
-        }
-
-        // Copy Apps Script code
-        var btnCopyGas = getEl('btn-copy-gas-code');
-        var sampleCodeEl = getEl('gas-sample-code');
-        if (btnCopyGas && sampleCodeEl) {
-          btnCopyGas.addEventListener('click', function () {
-            var txt = sampleCodeEl.textContent || '';
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(txt).then(function () {
-                if (gasMsg) {
-                  gasMsg.style.color = 'var(--positive)';
-                  gasMsg.textContent = 'Đã sao chép mã Google Apps Script vào bộ nhớ tạm.';
-                }
-              }).catch(function () {});
-            }
-          });
-        }
-
-        // Setup Form Submit
-        var setupForm = getEl('setup-form');
-        var nameInput = getEl('student-name');
-        var classInput = getEl('student-class');
-        var errName = getEl('err-student-name');
-        var errClass = getEl('err-student-class');
-        var chkShuffle = getEl('chk-shuffle');
-
-        if (setupForm) {
-          setupForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var nameVal = nameInput ? nameInput.value.trim() : '';
-            var classVal = classInput ? classInput.value.trim() : '';
-            var valid = true;
-
-            if (errName) errName.textContent = '';
-            if (errClass) errClass.textContent = '';
-            if (nameInput) nameInput.classList.remove('is-invalid');
-            if (classInput) classInput.classList.remove('is-invalid');
-
-            if (nameVal.length < 2) {
-              valid = false;
-              if (nameInput) nameInput.classList.add('is-invalid');
-              if (errName) errName.textContent = 'Vui lòng nhập đầy đủ Họ và tên học sinh (ít nhất 2 ký tự).';
-            }
-            if (classVal.length < 2) {
-              valid = false;
-              if (classInput) classInput.classList.add('is-invalid');
-              if (errClass) errClass.textContent = 'Vui lòng nhập tên Lớp (ví dụ: 10A1).';
-            }
-            if (!valid) return;
-
-            var shouldShuffle = chkShuffle ? chkShuffle.checked : true;
-            startNewExam(nameVal, classVal, shouldShuffle);
-          });
-        }
-
-        // Resume / Discard saved exam
-        var btnResume = getEl('btn-resume-exam');
-        var btnDiscard = getEl('btn-discard-exam');
-        if (btnResume) {
-          btnResume.addEventListener('click', function () {
-            enterExamView();
-          });
-        }
-        if (btnDiscard) {
-          btnDiscard.addEventListener('click', function () {
-            appState.activeExam = null;
-            saveAppStateSafe();
-            renderSetupState();
-          });
-        }
-
-        // Clear History (two-step inline confirmation)
-        var btnClearHist = getEl('btn-clear-history');
-        if (btnClearHist) {
-          btnClearHist.addEventListener('click', function () {
-            if (btnClearHist.dataset.armed !== 'true') {
-              btnClearHist.dataset.armed = 'true';
-              btnClearHist.textContent = 'Bấm lần nữa để xóa';
-              return;
-            }
-            btnClearHist.dataset.armed = 'false';
-            btnClearHist.textContent = 'Xóa lịch sử';
-            appState.history = [];
-            saveAppStateSafe();
-            renderSetupState();
-          });
-        }
-
-        // Display mode tabs
-        var tabSingle = getEl('tab-mode-single');
-        var tabAll = getEl('tab-mode-all');
-        if (tabSingle) {
-          tabSingle.addEventListener('click', function () {
-            if (!appState.activeExam) return;
-            appState.activeExam.displayMode = 'single';
-            syncDisplayModeTabs();
-            renderExamWorkspace();
-            renderPalette();
-            saveAppStateSafe();
-          });
-        }
-        if (tabAll) {
-          tabAll.addEventListener('click', function () {
-            if (!appState.activeExam) return;
-            appState.activeExam.displayMode = 'all';
-            syncDisplayModeTabs();
-            renderExamWorkspace();
-            renderPalette();
-            saveAppStateSafe();
-          });
-        }
-
-        // Prev / Next question buttons
-        var btnPrev = getEl('btn-prev-q');
-        var btnNext = getEl('btn-next-q');
-        if (btnPrev) {
-          btnPrev.addEventListener('click', function () {
-            if (!appState.activeExam || appState.activeExam.currentIdx <= 0) return;
-            appState.activeExam.currentIdx -= 1;
-            renderExamWorkspace();
-            renderPalette();
-            saveAppStateSafe();
-          });
-        }
-        if (btnNext) {
-          btnNext.addEventListener('click', function () {
-            if (!appState.activeExam || appState.activeExam.currentIdx >= appState.activeExam.questions.length - 1) return;
-            appState.activeExam.currentIdx += 1;
-            renderExamWorkspace();
-            renderPalette();
-            saveAppStateSafe();
-          });
-        }
-
-        // Submit Exam (inline two-step confirmation)
-        var btnSubmit = getEl('btn-submit-exam');
-        var submitHint = getEl('submit-confirm-hint');
-        if (btnSubmit) {
-          btnSubmit.addEventListener('click', function () {
-            if (!appState.activeExam) return;
-            var answered = Object.keys(appState.activeExam.answers || {}).length;
-            var remainingQ = appState.activeExam.questions.length - answered;
-
-            if (btnSubmit.dataset.armed !== 'true') {
-              btnSubmit.dataset.armed = 'true';
-              btnSubmit.classList.remove('btn-primary');
-              btnSubmit.classList.add('btn-danger');
-              btnSubmit.innerHTML = '<span>Xác nhận nộp bài ngay</span>';
-              if (submitHint) {
-                submitHint.textContent = remainingQ > 0
-                  ? 'Còn ' + remainingQ + ' câu chưa trả lời. Bấm lại nút để xác nhận nộp.'
-                  : 'Đã hoàn thành 40/40 câu. Bấm lại nút để chấm điểm.';
-              }
-              return;
-            }
-            resetSubmitArm();
-            submitActiveExam('Học sinh nộp bài');
-          });
-        }
-
-        // Retry GAS sync
-        var btnRetryGas = getEl('btn-retry-gas');
-        if (btnRetryGas) {
-          btnRetryGas.addEventListener('click', function () {
-            if (appState.lastResult) {
-              sendResultToGoogleSheet(appState.lastResult);
-            }
-          });
-        }
-
-        // Export CSV
-        var btnExport = getEl('btn-export-csv');
-        if (btnExport) {
-          btnExport.addEventListener('click', exportResultCsv);
-        }
-
-        // Retake exam
-        var btnRetake = getEl('btn-retake-exam');
-        if (btnRetake) {
-          btnRetake.addEventListener('click', function () {
-            var r = appState.lastResult;
-            if (r) {
-              var nEl = getEl('student-name');
-              var cEl = getEl('student-class');
-              if (nEl) nEl.value = r.fullName;
-              if (cEl) cEl.value = r.className;
-            }
-            renderSetupState();
-            showView('setup');
-          });
-        }
-
-        // Review filter tabs
-        var filterTabs = document.querySelectorAll('[data-review-filter]');
-        for (var t = 0; t < filterTabs.length; t++) {
-          filterTabs[t].addEventListener('click', function (e) {
-            var target = e.currentTarget;
-            currentReviewFilter = target.getAttribute('data-review-filter') || 'all';
-            for (var k = 0; k < filterTabs.length; k++) {
-              filterTabs[k].classList.toggle('is-active', filterTabs[k] === target);
-            }
-            renderReviewList();
-          });
-        }
-      }
-
-      // Expose inline handlers on window for HTML attributes
-      window.selectAnswer = selectAnswer;
-      window.toggleQuestionFlag = toggleQuestionFlag;
-      window.jumpToQuestion = jumpToQuestion;
-
-      async function initApp() {
-        bindEvents();
-
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
-          try {
-            var saved = await window.notebookAppApi.getAppState();
-            if (saved && typeof saved === 'object') {
-              if (typeof saved.gasUrl === 'string') {
-                appState.gasUrl = saved.gasUrl;
-              }
-              if (Array.isArray(saved.history)) {
-                appState.history = saved.history;
-              }
-              if (saved.activeExam && Array.isArray(saved.activeExam.questions)) {
-                appState.activeExam = saved.activeExam;
-              }
-            }
-          } catch (e) {}
-        }
-
-        var inputGas = getEl('input-gas-url');
-        if (inputGas && appState.gasUrl) {
-          inputGas.value = appState.gasUrl;
-        }
-
-        renderSetupState();
-        showView('setup');
-
-        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
-          window.notebookAppApi.notifyAppReady();
-        }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initApp);
-      } else {
-        initApp();
-      }
-    })();
-  </script>
+    }
+    container.appendChild(li);
+  });
+}
+
+function renderTFRows(q, index) {
+  const tbody = document.getElementById("tfTableBody");
+  tbody.innerHTML = "";
+  const prefixes = ["a)", "b)", "c)", "d)"];
+
+  q.items.forEach((item, i) => {
+    const tr = document.createElement("tr");
+    const userVal = userAnswers[index][i];
+
+    let btnTrueClass = "tf-btn";
+    let btnFalseClass = "tf-btn";
+
+    if (userVal === true) btnTrueClass += " selected-true";
+    if (userVal === false) btnFalseClass += " selected-false";
+
+    if (isSubmitted) {
+      if (item.correct === true) btnTrueClass += " status-correct";
+      else if (userVal === true) btnTrueClass += " status-wrong";
+
+      if (item.correct === false) btnFalseClass += " status-correct";
+      else if (userVal === false) btnFalseClass += " status-wrong";
+    }
+
+    tr.innerHTML = `
+      <td><strong>${prefixes[i]}</strong> ${item.text}</td>
+      <td>
+        <div class="tf-btn-group">
+          <button class="${btnTrueClass}" ${isSubmitted ? 'disabled' : ''} onclick="selectTF(${index}, ${i}, true)">Đúng</button>
+          <button class="${btnFalseClass}" ${isSubmitted ? 'disabled' : ''} onclick="selectTF(${index}, ${i}, false)">Sai</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function selectTF(qIdx, itemIdx, val) {
+  userAnswers[qIdx][itemIdx] = val;
+  renderQuestion(qIdx);
+  updateGridStatus(qIdx);
+}
+
+function renderGrid() {
+  const grid = document.getElementById("gridNav");
+  grid.innerHTML = "";
+  for (let i = 0; i < questions.length; i++) {
+    const btn = document.createElement("div");
+    btn.className = "grid-btn";
+    btn.id = `grid-btn-${i}`;
+    btn.innerText = i + 1;
+    btn.onclick = () => renderQuestion(i);
+    grid.appendChild(btn);
+  }
+}
+
+function updateGridStatus(idx) {
+  const btn = document.getElementById(`grid-btn-${idx}`);
+  const ans = userAnswers[idx];
+  let isAnswered = Array.isArray(ans) ? ans.some(v => v !== null) : ans !== null;
+  if (isAnswered) btn.classList.add("answered");
+  else btn.classList.remove("answered");
+}
+
+function updateGridHighlight() {
+  for (let i = 0; i < questions.length; i++) {
+    const btn = document.getElementById(`grid-btn-${i}`);
+    if (i === currentIndex) btn.classList.add("active");
+    else btn.classList.remove("active");
+  }
+}
+
+function changeQuestion(dir) {
+  const newIdx = currentIndex + dir;
+  if (newIdx >= 0 && newIdx < questions.length) {
+    renderQuestion(newIdx);
+  }
+}
+
+function confirmSubmit() {
+  const name = document.getElementById("studentName").value.trim();
+  const studentClass = document.getElementById("studentClass").value.trim();
+
+  if (!name || !studentClass) {
+    alert("Vui lòng nhập đầy đủ Họ tên và Lớp trước khi nộp bài!");
+    document.getElementById("studentName").focus();
+    return;
+  }
+
+  if (confirm(`Thí sinh: ${name} - Lớp: ${studentClass}\nBạn có chắc chắn muốn nộp bài thi không?`)) {
+    submitQuiz();
+  }
+}
+
+function submitQuiz() {
+  isSubmitted = true;
+  clearInterval(timerInterval);
+
+  let totalScore = 0;
+  let maxScore = questions.length;
+
+  questions.forEach((q, i) => {
+    if (q.type !== 'TF') {
+      if (userAnswers[i] === q.answer) totalScore += 1;
+    } else {
+      let subCorrect = 0;
+      q.items.forEach((it, idx) => {
+        if (userAnswers[i][idx] === it.correct) subCorrect++;
+      });
+      if (subCorrect === 1) totalScore += 0.1;
+      else if (subCorrect === 2) totalScore += 0.25;
+      else if (subCorrect === 3) totalScore += 0.5;
+      else if (subCorrect === 4) totalScore += 1.0;
+    }
+  });
+
+  const finalScore = ((totalScore / maxScore) * 10).toFixed(1);
+  document.getElementById("scoreBox").style.display = "block";
+  document.getElementById("scoreText").innerText = `Kết quả: ${finalScore} / 10 Điểm`;
+  document.getElementById("scoreDetail").innerText = `Bạn đạt ${totalScore.toFixed(2)} / ${maxScore} điểm thành phần.`;
+
+  document.getElementById("btnSubmit").style.display = "none";
+  document.getElementById("btnRestart").style.display = "inline-block";
+
+  renderQuestion(currentIndex);
+
+  // Gửi dữ liệu lên Google Sheet
+  sendResultsToGoogleSheet(finalScore, totalScore.toFixed(2));
+}
+
+function sendResultsToGoogleSheet(score10, rawScore) {
+  const name = document.getElementById("studentName").value.trim();
+  const studentClass = document.getElementById("studentClass").value.trim();
+  const statusEl = document.getElementById("sheetStatus");
+
+  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+    statusEl.innerText = "⚠️ Lưu ý: Chưa cấu hình liên kết Google Apps Script nên dữ liệu chưa được gửi tự động.";
+    statusEl.style.color = "#ed6c02";
+    return;
+  }
+
+  const payload = {
+    timestamp: new Date().toLocaleString("vi-VN"),
+    name: name,
+    studentClass: studentClass,
+    score: score10,
+    rawScore: rawScore + " / 40",
+    timeLeft: document.getElementById("timerDisplay").innerText
+  };
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    statusEl.innerText = "✅ Đã gửi kết quả bài làm lên Google Sheet thành công!";
+    statusEl.style.color = "#2e7d32";
+  }).catch(err => {
+    statusEl.innerText = "❌ Lỗi khi gửi dữ liệu: " + err.message;
+    statusEl.style.color = "#c62828";
+  });
+}
+
+function restartQuiz() {
+  if (confirm("Bạn có muốn làm lượt bài thi mới không?")) {
+    isSubmitted = false;
+    currentIndex = 0;
+    timeLeft = 45 * 60;
+    document.getElementById("scoreBox").style.display = "none";
+    document.getElementById("btnSubmit").style.display = "inline-block";
+    document.getElementById("btnRestart").style.display = "none";
+    document.getElementById("sheetStatus").innerText = "⏳ Đang gửi kết quả bài làm lên hệ thống...";
+    initQuiz();
+  }
+}
+
+window.onload = initQuiz;
+</script>
 </body>
 </html>
