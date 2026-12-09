@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Thi Thử Tin Học 11 - Cấu Trúc GDPT 2018</title>
+  <style>
+    :root {
+      --primary: #1769aa;
+      --primary-dark: #0f4c7d;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #2c3e50;
+      --success: #2e7d32;
+      --error: #c62828;
+      --warning: #ed6c02;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 18px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    .back-link:hover { color: var(--primary-dark); }
+
+    header {
+      text-align: center;
+      border-bottom: 2px solid #eef2f6;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    h1 { color: var(--primary); font-size: 1.5rem; line-height: 1.2; }
+    h2 { font-size: 1rem; color: #555; margin-top: 4px; font-weight: 500; }
+
+    .student-info-box {
+      background: #eef5fc;
+      border: 1.5px solid #b2d5f5;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+    .student-info-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .form-control {
+      padding: 12px;
+      border: 1.5px solid #bbb;
+      border-radius: 6px;
+      font-size: 16px !important;
+      width: 100%;
+      background: white;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 5px rgba(23, 105, 170, 0.3);
+    }
+
+    .quiz-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #e3f2fd;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+    .timer { color: var(--warning); font-size: 1.1rem; }
+
+    .question-card {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .q-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .q-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      min-height: 48px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .option-btn:active { background: #e3f2fd; }
+    .option-btn.selected { border-color: var(--primary); background: #e3f2fd; font-weight: 600; }
+    .option-btn.correct { border-color: var(--success); background: #e8f5e9; color: var(--success); font-weight: 600; }
+    .option-btn.wrong { border-color: var(--error); background: #ffebee; color: var(--error); }
+    .prefix {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      background: #eee;
+      border-radius: 50%;
+      margin-right: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .tf-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      font-size: 0.9rem;
+    }
+    .tf-table th, .tf-table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    .tf-table th { background: #f0f4f8; text-align: center; font-weight: 600; }
+    .tf-btn-group { display: flex; gap: 6px; justify-content: center; }
+    .tf-btn {
+      min-width: 54px;
+      min-height: 40px;
+      padding: 6px 12px;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+    .tf-btn.selected-true { background: #2196f3; color: white; border-color: #2196f3; }
+    .tf-btn.selected-false { background: #ff9800; color: white; border-color: #ff9800; }
+    .tf-btn.status-correct { background: var(--success) !important; color: white; border-color: var(--success) !important; }
+    .tf-btn.status-wrong { background: var(--error) !important; color: white; border-color: var(--error) !important; }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 12px;
+      background: #fff9c4;
+      border-left: 4px solid #fbc02d;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button.btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    button.btn:active { opacity: 0.85; }
+    .btn-submit { background: var(--success); }
+    .btn-restart { background: var(--warning); }
+
+    .score-box {
+      text-align: center;
+      padding: 18px;
+      background: #e8f5e9;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .score-title { font-size: 1.35rem; color: var(--success); font-weight: bold; }
+    .score-detail { margin-top: 6px; font-size: 0.95rem; color: #333; }
+    .sheet-status {
+      font-size: 0.88rem;
+      margin-top: 8px;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .grid-nav {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid #ddd;
+    }
+    .grid-btn {
+      min-height: 38px;
+      padding: 4px 0;
+      background: #eee;
+      color: #333;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .grid-btn.answered { background: var(--primary); color: white; border-color: var(--primary); }
+    .grid-btn.active { border: 2px solid #000; font-weight: bold; }
+
+    @media (max-width: 600px) {
+      body { padding: 8px; }
+      .container { padding: 14px; }
+      .grid-nav { grid-template-columns: repeat(7, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .quiz-bar { flex-direction: column; gap: 6px; align-items: flex-start; }
+      h1 { font-size: 1.3rem; }
+      h2 { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back-link">‹ Quay lại Trang chủ</a>
+
+  <header>
+    <h1>GÓC HỌC TẬP - THPT BA CHÚC</h1>
+    <h2>ĐỀ THI THỬ TIN HỌC 11 (GDPT 2018 - 30 PHÚT)</h2>
+  </header>
+
+  <div class="student-info-box" id="studentInfoBox">
+    <div class="student-info-title">📋 THÔNG TIN THÍ SINH</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="studentName">Họ và tên học sinh (*):</label>
+        <input type="text" id="studentName" class="form-control" placeholder="Ví dụ: Nguyễn Văn An" required autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="studentClass">Lớp học (*):</label>
+        <input type="text" id="studentClass" class="form-control" placeholder="Ví dụ: 11A1" required>
+      </div>
+    </div>
+  </div>
+
+  <div id="scoreBox" class="score-box">
+    <div class="score-title" id="scoreText">Kết quả: 0 / 10.0 Điểm</div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="sheet-status" id="sheetStatus">⏳ Đang gửi kết quả bài làm lên hệ thống...</div>
+  </div>
+
+  <div class="quiz-bar">
+    <div>Câu hỏi: <span id="qIndex">1</span>/<span id="qTotal">28</span></div>
+    <div class="timer">Thời gian còn lại: <span id="timerDisplay">30:00</span></div>
+  </div>
+
+  <div id="quizContainer">
+    <div class="question-card">
+      <span class="q-badge" id="qBadge">Trắc nghiệm</span>
+      <div class="q-title" id="qTitle">Đang tải câu hỏi...</div>
+      
+      <div class="options-list" id="mcOptionsBlock" style="display:none;"></div>
+
+      <div class="tf-table-wrap" id="tfTableBlock" style="display:none;">
+        <table class="tf-table">
+          <thead>
+            <tr>
+              <th>Ý phát biểu</th>
+              <th style="width: 130px;">Lựa chọn (0.25đ/ý)</th>
+            </tr>
+          </thead>
+          <tbody id="tfTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="explanation" id="explainBox" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="btn" id="btnPrev" onclick="changeQuestion(-1)">‹ Câu trước</button>
+    <button type="button" class="btn" id="btnNext" onclick="changeQuestion(1)">Câu sau ›</button>
+    <button type="button" class="btn btn-submit" id="btnSubmit" onclick="confirmSubmit()">Nộp bài</button>
+    <button type="button" class="btn btn-restart" id="btnRestart" onclick="restartQuiz()" style="display:none;">Làm đề mới</button>
+  </div>
+
+  <div class="grid-nav" id="gridNav"></div>
+</div>
+
+<script>
+// -----------------------------------------------------------------
+// 🔗 ĐƯỜNG DẪN GOOGLE APPS SCRIPT ĐỂ LƯU KẾT QUẢ VÀO SHEET Ket-qua-tin11
+// Thay thế URL Web App của bạn sau khi Deploy trên Google Apps Script!
+// -----------------------------------------------------------------
+const GOOGLE_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+const topicMap = {
+  1: "Chủ đề 1: Máy tính & Xã hội tri thức",
+  2: "Chủ đề 2: Lưu trữ & Trao đổi thông tin",
+  3: "Chủ đề 3: Đạo đức, pháp luật & văn hóa số",
+  4: "Chủ đề 4: Hệ cơ sở dữ liệu",
+  5: "Chủ đề 5: Hướng nghiệp với Tin học",
+  6: "Chủ đề 6: Ngôn ngữ truy vấn SQL"
+};
+
+const mcRaw = [{"q": "Chức năng chính nào sau đây thuộc về Hệ điều hành máy tính?", "options": ["Soạn thảo văn bản và trình chiếu slide.", "Quản lý thiết bị phần cứng và tệp tin.", "Thiết kế các đồ họa vi tính đa phương tiện.", "Dịch chương trình nguồn sang ngôn ngữ máy."], "answer": 1, "topic": 1, "explain": "Hệ điều hành có chức năng quản lý thiết bị phần cứng, quản lý tệp và thư mục, điều phối tài nguyên hệ thống."}, {"q": "Thế hệ hệ điều hành Windows nào bắt đầu có giao diện đồ họa chính thức ra đời năm 1985?", "options": ["Phiên bản Windows 1.0.", "Phiên bản Windows 3.11.", "Phiên bản Windows 95.", "Phiên bản Windows XP."], "answer": 0, "topic": 1, "explain": "Windows 1.0 phát hành năm 1985 là phiên bản đầu tiên của Windows có giao diện đồ họa GUI."}, {"q": "Cơ chế 'Plug and Play' (Cắm và chạy) tích hợp trong hệ điều hành có ý nghĩa gì?", "options": ["Tự động diệt mọi virus khi cắm USB.", "Tự nhận biết thiết bị ngoại vi khi kết nối.", "Tự động tăng tốc độ xử lý của CPU.", "Tự động dọn dẹp dung lượng đĩa cứng."], "answer": 1, "topic": 1, "explain": "Cơ chế Plug and Play giúp hệ điều hành tự động nhận biết thiết bị ngoại vi khi cắm vào máy tính."}, {"q": "Hệ điều hành LINUX do ai phát triển phiên bản đầu tiên năm 1991?", "options": ["Bill Gates phát triển.", "Steve Jobs phát triển.", "Linus Torvalds phát triển.", "Dennis Ritchie phát triển."], "answer": 2, "topic": 1, "explain": "Phiên bản Linux đầu tiên được Linus Torvalds khởi xướng phát triển năm 1991 dưới dạng mã nguồn mở."}, {"q": "Đặc điểm nổi bật nhất của hệ điều hành dành cho thiết bị di động (như Android, iOS) so với PC là gì?", "options": ["Không bao giờ trang bị kết nối mạng không dây.", "Ưu tiên giao diện cảm ứng và kết nối mạng.", "Chỉ chạy được duy nhất một ứng dụng đơn lẻ.", "Yêu cầu cấu hình phần cứng khổng lồ vượt PC."], "answer": 1, "topic": 1, "explain": "Hệ điều hành di động tối ưu giao diện cảm ứng, kết nối không dây (Wi-Fi, 4G/5G, Bluetooth) và tiết kiệm năng lượng."}, {"q": "Hệ điều hành đóng vai trò là môi trường trung gian giữa các đối tượng nào sau đây?", "options": ["Giữa phần cứng máy tính và phần mềm ứng dụng.", "Giữa chuột máy tính và màn hình hiển thị.", "Giữa người dùng và bàn phím máy tính cá nhân.", "Giữa phần mềm thương mại và phần mềm tự do."], "answer": 0, "topic": 1, "explain": "Hệ điều hành là môi trường trung gian giúp phần mềm ứng dụng khai thác hiệu quả tài nguyên phần cứng."}, {"q": "Phát biểu nào sau đây đúng khi so sánh giao diện dòng lệnh (CLI) và giao diện đồ họa (GUI)?", "options": ["CLI dễ sử dụng hơn GUI đối với người dùng phổ thông.", "GUI đòi hỏi người dùng nhớ chính xác cú pháp câu lệnh.", "GUI sử dụng cửa sổ, biểu tượng và con trỏ chuột trực quan.", "CLI hỗ trợ công nghệ cảm ứng đa điểm tốt hơn GUI."], "answer": 2, "topic": 1, "explain": "GUI (Graphical User Interface) sử dụng cửa sổ, biểu tượng, hộp thoại và chuột trực quan, thân thiện hơn CLI."}, {"q": "Khi bạn cắm một chuột máy tính mới qua cổng USB vào laptop Windows 11, thao tác nào sẽ xảy ra?", "options": ["Máy tính lập tức bị treo và yêu cầu khởi động lại.", "HĐH tự nhận biết và cài driver để dùng ngay.", "Người dùng bắt buộc phải cài hệ điều hành mới.", "Màn hình máy tính bị ngắt kết nối hoàn toàn."], "answer": 1, "topic": 1, "explain": "Nhờ cơ chế Plug and Play, HĐH Windows 11 tự động nhận diện thiết bị và nạp trình điều khiển phù hợp."}, {"q": "Trường hợp nào sau đây thể hiện chức năng quản lý tiến trình của hệ điều hành?", "options": ["Tạo thư mục mới trên ổ đĩa D để lưu bài tập.", "Điều phối bộ nhớ CPU khi chạy song song 3 ứng dụng.", "Thay đổi hình nền màn hình desktop theo sở thích.", "Đăng nhập tài khoản Google Drive trên trình duyệt."], "answer": 1, "topic": 1, "explain": "HĐH phân chia thời gian CPU và bộ nhớ cho các ứng dụng đang chạy đồng thời (đa nhiệm)."}, {"q": "Tiện ích File Explorer trong hệ điều hành Windows được sử dụng chính vào mục đích gì?", "options": ["Dọn dẹp virus cho toàn bộ hệ thống.", "Quản lý thư mục và tệp tin trên ổ đĩa.", "Soạn thảo các tài liệu văn bản Word.", "Chỉnh sửa video clip ca nhạc chuyên nghiệp."], "answer": 1, "topic": 1, "explain": "File Explorer là tiện ích quản lý hệ thống tệp tin và thư mục trên hệ điều hành Windows."}, {"q": "Mỗi cung ghi (sector) trên đĩa cứng HDD tiêu chuẩn có dung lượng lưu trữ là bao nhiêu?", "options": ["Dung lượng 256 byte.", "Dung lượng 512 byte.", "Dung lượng 1024 byte.", "Dung lượng 2048 byte."], "answer": 1, "topic": 1, "explain": "Mỗi sector trên đường ghi (track) của đĩa cứng HDD thường chứa 512 byte dữ liệu."}, {"q": "Chức năng hợp mảnh ổ đĩa (Defragment/Optimize) có tác dụng gì đối với đĩa cứng HDD?", "options": ["Tăng dung lượng lưu trữ vật lý của đĩa cứng.", "Sắp xếp lại dữ liệu liên tục để tăng tốc đọc/ghi.", "Xóa vĩnh viễn tất cả tệp tin rác trong ổ đĩa C.", "Thay thế đĩa cứng cơ học thành đĩa thể rắn SSD."], "answer": 1, "topic": 1, "explain": "Hợp mảnh giúp gom các đoạn dữ liệu mồ côi về các liên cung liên tiếp, giảm thời gian di chuyển đầu đọc."}, {"q": "Khi đĩa cứng xuất hiện hiện tượng đọc tệp chậm hoặc báo lỗi bad sector, tiện ích nào nên dùng?", "options": ["Tiện ích Check Disk (Error Checking).", "Tiện ích Disk Cleanup dọn rác.", "Tiện ích Task Manager kiểm tra CPU.", "Tiện ích Device Manager quản lý chuột."], "answer": 0, "topic": 1, "explain": "Check Disk giúp quét, phát hiện và sửa chữa các lỗi logic hoặc loại bỏ các bad sector hư hỏng."}, {"q": "Phần mềm thương mại (Commercial Software) là loại phần mềm có đặc điểm nào sau đây?", "options": ["Được cung cấp miễn phí kèm mã nguồn mở.", "Được bán để thu phí và bảo vệ mã nguồn đóng.", "Cho phép người dùng tự do sửa đổi mã nguồn.", "Không có bản quyền tác giả bảo hộ pháp lý."], "answer": 1, "topic": 1, "explain": "Phần mềm thương mại sản xuất để bán, mã nguồn được giữ kín (mã nguồn đóng) để bảo vệ bản quyền."}, {"q": "Giấy phép công cộng GNU GPL áp dụng cho phần mềm nguồn mở có điều khoản quan trọng nào?", "options": ["Cấm tuyệt đối việc mua bán hay trao đổi phần mềm.", "Bắt buộc công bố mã nguồn khi sửa đổi và phân phối.", "Không cho phép cài đặt phần mềm trên nhiều máy tính.", "Yêu cầu trả phí bản quyền hàng năm cho tác giả."], "answer": 1, "topic": 1, "explain": "GNU GPL cho phép tự do sửa đổi nhưng bắt buộc phải công khai mã nguồn của phiên bản cải tiến."}, {"q": "Phần mềm nào sau đây là ví dụ về phần mềm nguồn mở phổ biến?", "options": ["Microsoft Word.", "Adobe Photoshop.", "Hệ điều hành LINUX.", "Hệ điều hành iOS."], "answer": 2, "topic": 1, "explain": "LINUX, GIMP, Inkscape, Python, OpenOffice/LibreOffice là những phần mềm nguồn mở tiêu biểu."}, {"q": "Lợi ích lớn nhất của việc sử dụng các phần mềm chạy trên Internet (SaaS) là gì?", "options": ["Không cần kết nối Internet vẫn sử dụng được.", "Sử dụng trực tiếp qua trình duyệt, không cần cài đặt.", "Tốc độ xử lý luôn nhanh hơn ứng dụng offline.", "Bảo mật dữ liệu tuyệt đối 100% không lo rủi ro."], "answer": 1, "topic": 1, "explain": "Phần mềm trực tuyến (như Google Docs, Canva) chạy qua trình duyệt, sử dụng ở bất cứ đâu có Internet mà không cần cài đặt."}, {"q": "Phần mềm nào sau đây thuộc nhóm phần mềm chạy trên Internet (trực tuyến)?", "options": ["Microsoft Excel 2019 cài trên ổ cứng.", "Google Sheets (Trang tính trực tuyến).", "Phần mềm Unikey gõ tiếng Việt offline.", "Phần mềm Photoshop CS6 cài trực tiếp."], "answer": 1, "topic": 1, "explain": "Google Sheets là phần mềm ứng dụng bảng tính chạy trực tuyến trên nền tảng điện toán đám mây."}, {"q": "Một doanh nghiệp muốn trang bị phần mềm văn phòng cho 500 nhân viên nhưng ngân sách hạn chế. Giải pháp tốt nhất là gì?", "options": ["Mua 500 bản quyền phần mềm Microsoft Office đắt tiền.", "Cài đặt bộ phần mềm nguồn mở LibreOffice miễn phí.", "Bắt nhân viên dùng phần mềm bẻ khóa vi phạm bản quyền.", "Không trang bị phần mềm văn phòng cho nhân viên làm việc."], "answer": 1, "topic": 1, "explain": "Sử dụng phần mềm nguồn mở như LibreOffice giúp doanh nghiệp tiết kiệm chi phí bản quyền lớn mà vẫn đảm bảo tính hợp pháp."}, {"q": "Bộ xử lý trung tâm (CPU) của máy tính gồm hai thành phần chính nào sau đây?", "options": ["Thanh RAM và Ổ đĩa cứng.", "Bộ số học/logic (ALU) và Bộ điều khiển (CU).", "Màn hình và Bàn phím.", "Bộ nhớ ROM và Bộ nhớ Cache."], "answer": 1, "topic": 1, "explain": "CPU gồm hai bộ phận chính: Bộ số học và logic (ALU) và Bộ điều khiển (Control Unit - CU)."}, {"q": "Tần số xung nhịp của CPU thường được đo bằng đơn vị nào sau đây?", "options": ["Byte hoặc Kilobyte.", "Hertz (Hz) hoặc Gigahertz (GHz).", "Dots per inch (dpi).", "Pixel."], "answer": 1, "topic": 1, "explain": "Tần số xung nhịp CPU được đo bằng Hz, MHz hoặc GHz (1 GHz = 1 tỷ xung điện mỗi giây)."}, {"q": "Bộ nhớ RAM có đặc tính quan trọng nào sau đây?", "options": ["Lưu trữ dữ liệu vĩnh viễn khi tắt máy.", "Bộ nhớ tạm thời, mất sạch dữ liệu khi ngắt điện.", "Chỉ cho phép đọc không cho ghi dữ liệu.", "Dung lượng vô hạn."], "answer": 1, "topic": 1, "explain": "RAM là bộ nhớ truy cập ngẫu nhiên, lưu trữ tạm thời và mất toàn bộ dữ liệu khi tắt máy."}, {"q": "Bộ nhớ ROM chứa các chương trình có đặc điểm nào sau đây?", "options": ["Cho phép người dùng ghi xóa dữ liệu hàng ngày.", "Chứa chương trình khởi động máy tính cố định.", "Bị mất sạch thông tin khi tắt máy tính.", "Có dung lượng khổng lồ hàng nghìn Gigabyte."], "answer": 1, "topic": 1, "explain": "ROM (Read Only Memory) là bộ nhớ chỉ đọc, chứa các chương trình hệ thống cố định như BIOS khởi động."}, {"q": "Các thiết bị bên trong máy tính được gắn kết và truyền tín hiệu thông qua bộ phận nào?", "options": ["Thanh nhớ RAM.", "Bảng mạch chính (Mainboard).", "Màn hình hiển thị.", "Cổng mạng LAN."], "answer": 1, "topic": 1, "explain": "Bảng mạch chính (Mainboard) kết nối CPU, RAM, ROM, các card mở rộng và cổng giao tiếp ngoại vi."}, {"q": "Thực hiện phép cộng nhị phân 1 bit: 1 + 1. Kết quả (t) và số nhớ (z) lần lượt là bao nhiêu?", "options": ["Kết quả t = 0, số nhớ z = 1.", "Kết quả t = 1, số nhớ z = 0.", "Kết quả t = 1, số nhớ z = 1.", "Kết quả t = 0, số nhớ z = 0."], "answer": 0, "topic": 1, "explain": "Trong hệ nhị phân: 1 + 1 = 10 (viết 0 nhớ 1), do đó kết quả t = 0, số nhớ z = 1."}, {"q": "Đơn vị dpi (dots per inch) dùng để đo thông số kỹ thuật của thiết bị nào?", "options": ["Tần số quét của màn hình.", "Độ phân giải của chuột và máy in.", "Dung lượng của thẻ nhớ Flash.", "Tốc độ truyền tải của cổng USB."], "answer": 1, "topic": 1, "explain": "dpi (số điểm ảnh trên mỗi inch) đo độ phân giải điểm ảnh của chuột máy tính và chất lượng in ấn."}, {"q": "Cổng kết nối HDMI có ưu điểm vượt trội nào so với cổng VGA truyền thống?", "options": ["Chỉ truyền duy nhất tín hiệu hình ảnh tương tự.", "Truyền đồng thời cả âm thanh và hình ảnh số.", "Tốc độ truyền dữ liệu chậm hơn chuẩn VGA.", "Chỉ sử dụng cho các máy in nhiệt bán hàng."], "answer": 1, "topic": 1, "explain": "Cổng HDMI truyền tín hiệu số băng thông cao, bao gồm cả hình ảnh sắc nét và âm thanh chất lượng."}, {"q": "Màn hình có độ phân giải Full HD sở hữu số lượng điểm ảnh (pixels) là bao nhiêu?", "options": ["640 x 480 pixels.", "1280 x 720 pixels.", "1920 x 1080 pixels.", "3840 x 2160 pixels."], "answer": 2, "topic": 1, "explain": "Độ phân giải Full HD tiêu chuẩn hiện nay có độ phân giải 1920 x 1080 pixels."}, {"q": "Chuẩn kết nối không dây Bluetooth phù hợp nhất trong tình huống nào sau đây?", "options": ["Truyền dữ liệu giữa 2 thành phố cách xa 100km.", "Kết nối tai nghe không dây với điện thoại ở khoảng cách ngắn.", "Thay thế hoàn toàn cáp quang Internet gia đình.", "Kết nối 100 máy tính trong phòng máy trường học."], "answer": 1, "topic": 1, "explain": "Bluetooth hoạt động hiệu quả trong khoảng cách ngắn (dưới 10m), thích hợp cho tai nghe, chuột, loa di động."}, {"q": "Hệ điều hành Android phát triển dựa trên lõi (kernel) của hệ điều hành nào?", "options": ["Lõi Windows.", "Lõi LINUX.", "Lõi macOS.", "Lõi MS-DOS."], "answer": 1, "topic": 1, "explain": "Android là hệ điều hành mở dành cho di động được phát triển dựa trên nền tảng mã nguồn mở LINUX."}, {"q": "Khái niệm 'Đa nhiệm' (Multitasking) của hệ điều hành cho phép điều gì?", "options": ["Chạy đồng thời nhiều chương trình ứng dụng cùng lúc.", "Chỉ chạy duy nhất 1 chương trình cho đến khi tắt.", "Tự động kết nối 100 máy in cùng lúc.", "Tăng số lượng lõi CPU lên gấp mười lần."], "answer": 0, "topic": 1, "explain": "HĐH đa nhiệm phân chia thời gian xử lý để chạy song song nhiều ứng dụng mà người dùng không bị gián đoạn."}, {"q": "Trong Windows, tổ hợp phím Ctrl + Shift + Esc mở nhanh tiện ích nào?", "options": ["Mở File Explorer.", "Mở Task Manager.", "Mở Control Panel.", "Tắt nguồn máy tính."], "answer": 1, "topic": 1, "explain": "Ctrl + Shift + Esc là phím tắt truy cập trực tiếp vào trình quản lý tiến trình Task Manager."}, {"q": "Vì sao đĩa cứng SSD không cần thực hiện thao tác chống phân mảnh (Defragment)?", "options": ["Vì SSD không dùng đầu đọc cơ học nên tốc độ truy cập mọi vị trí như nhau.", "Vì SSD không thể chứa dữ liệu lớn.", "Vì SSD tự động xóa dữ liệu khi bị phân mảnh.", "Vì HĐH không hỗ trợ SSD."], "answer": 0, "topic": 1, "explain": "SSD dùng chip nhớ truy xuất ngẫu nhiên cực nhanh, không phụ thuộc di chuyển cơ học như HDD nên không cần chống phân mảnh."}, {"q": "Bộ nhớ đệm (Cache) của CPU có vai trò gì?", "options": ["Lưu trữ dữ liệu lâu dài khi tắt máy.", "Tăng tốc độ truy cập dữ liệu giữa CPU và RAM.", "Thay thế hoàn toàn vai trò của ổ đĩa cứng.", "Dùng để kết nối Internet không dây."], "answer": 1, "topic": 1, "explain": "Cache là bộ nhớ tốc độ siêu nhanh nằm gần nhân CPU, dùng lưu dữ liệu hay dùng để giảm thời gian chờ RAM."}, {"q": "Cổng logic OR cho kết quả đầu ra bằng 0 (False) khi nào?", "options": ["Khi tất cả các đầu vào đều bằng 0.", "Khi có ít nhất một đầu vào bằng 1.", "Khi tất cả các đầu vào đều bằng 1.", "Khi hai đầu vào trái ngược nhau."], "answer": 0, "topic": 1, "explain": "Mạch OR cho kết quả bằng 0 duy nhất khi toàn bộ các tín hiệu đầu vào đều bằng 0."}, {"q": "Dịch vụ nào sau đây cung cấp không gian lưu trữ tệp tin trực tuyến (ổ đĩa đám mây)?", "options": ["Google Drive.", "Microsoft Word.", "Windows Media Player.", "Adobe Reader."], "answer": 0, "topic": 2, "explain": "Google Drive, OneDrive, Dropbox, iCloud là các dịch vụ lưu trữ và chia sẻ tệp tin trực tuyến."}, {"q": "Khi chia sẻ tệp tin trên Google Drive, quyền 'Người xem' (Viewer) cho phép người nhận làm gì?", "options": ["Xem nội dung nhưng không thể chỉnh sửa hay thêm nhận xét.", "Xem nội dung và có quyền sửa đổi văn bản trực tiếp.", "Xóa tệp tin khỏi ổ đĩa của người sở hữu.", "Thay đổi quyền truy cập của những người dùng khác."], "answer": 0, "topic": 2, "explain": "Quyền xem chỉ cho phép đọc/tải tệp, không được chỉnh sửa hoặc xóa."}, {"q": "Quyền truy cập nào cao nhất khi bạn phân quyền chia sẻ một thư mục trực tuyến?", "options": ["Quyền xem (Viewer).", "Quyền nhận xét (Commenter).", "Quyền chỉnh sửa (Editor).", "Quyền gửi thông báo (Notifier)."], "answer": 2, "topic": 2, "explain": "Quyền chỉnh sửa (Editor) cho phép thực hiện mọi thao tác: xem, nhận xét, sửa đổi, tạo mới và xóa tệp."}, {"q": "Ưu điểm lớn nhất khi làm việc nhóm trên tệp văn bản lưu trữ đám mây là gì?", "options": ["Chỉ một người duy nhất được mở tệp tại một thời điểm.", "Nhiều người có thể đồng thời chỉnh sửa và theo dõi vết.", "Tệp tin tự động xóa sau 24 giờ để bảo mật.", "Không cần có tài khoản cá nhân vẫn gửi thư được."], "answer": 1, "topic": 2, "explain": "Lưu trữ trực tuyến hỗ trợ cộng tác thời gian thực, nhiều thành viên cùng thao tác trên một tài liệu."}, {"q": "Muốn xin ý kiến góp ý của giáo viên cho bài thuyết trình nhóm trên Google Slides mà không muốn thay đổi nội dung, bạn nên phân quyền gì?", "options": ["Phân quyền Người xem.", "Phân quyền Người nhận xét.", "Phân quyền Người chỉnh sửa.", "Không chia sẻ tài liệu."], "answer": 1, "topic": 2, "explain": "Quyền Người nhận xét (Commenter) giúp giáo viên để lại lời nhắn, góp ý mà không làm thay đổi trực tiếp slide gốc."}, {"q": "Khi tìm kiếm thông tin trên Google, việc đặt từ khóa trong dấu nháy kép \"...\" có tác dụng gì?", "options": ["Tìm kiếm các tệp tin dưới dạng PDF.", "Tìm kiếm chính xác cụm từ theo đúng thứ tự.", "Loại trừ các trang web có chứa từ khóa đó.", "Bắt buộc kết quả phải chứa hình ảnh minh họa."], "answer": 1, "topic": 2, "explain": "Đặt từ khóa trong dấu nháy kép giúp máy tìm kiếm tra cứu chính xác cụm từ không bị tách rời."}, {"q": "Cú pháp nâng cao nào giúp tìm kiếm các tài liệu có định dạng tệp tin cụ thể (như .pdf)?", "options": ["filetype:pdf", "search:pdf", "format=pdf", "type.pdf"], "answer": 0, "topic": 2, "explain": "Cú pháp filetype:<định_dạng> giới hạn kết quả trả về đúng định dạng tệp tin cần tìm."}, {"q": "Muốn tìm đề thi học kì môn Tin học 11 dưới dạng file Word (.docx), câu truy vấn nào tối ưu nhất?", "options": ["Đề thi Tin học 11", "\"Đề thi Tin học 11\" filetype:docx", "Đề thi Tin học 11 loại file word", "Tim de thi tin hoc 11 docx"], "answer": 1, "topic": 2, "explain": "Sử dụng dấu nháy kép cho cụm từ chính xác kết hợp cú pháp filetype:docx mang lại kết quả tìm kiếm chính xác nhất."}, {"q": "Công cụ 'Nhãn' (Label) trong hộp thư Gmail được sử dụng chính vào mục đích gì?", "options": ["Tự động xóa các thư rác chứa quảng cáo.", "Sắp xếp và phân loại thư điện tử khoa học.", "Thay đổi địa chỉ email của người gửi thư.", "Tăng dung lượng hộp thư lên vô hạn."], "answer": 1, "topic": 2, "explain": "Nhãn (Label) giúp gom nhóm, phân loại và tìm kiếm thư điện tử theo danh mục."}, {"q": "Tính năng Fanpage trên mạng xã hội Facebook được thiết kế dành riêng cho đối tượng nào?", "options": ["Chỉ dành cho cá nhân kết bạn riêng tư.", "Cho tổ chức, doanh nghiệp, thương hiệu quảng bá.", "Chỉ cho học sinh THPT.", "Chỉ cho quản trị viên máy chủ."], "answer": 1, "topic": 2, "explain": "Fanpage giúp các tổ chức, doanh nghiệp, nhãn hàng quảng bá sản phẩm và tương tác với công chúng."}, {"q": "Trong Gmail, một email có thể gán tối đa bao nhiêu Nhãn (Label)?", "options": ["Duy nhất 1 nhãn.", "Nhiều nhãn khác nhau cùng lúc.", "Không thể gán nhãn nào.", "Tối đa 3 nhãn."], "answer": 1, "topic": 2, "explain": "Trong Gmail, một email có thể gán nhiều nhãn khác nhau mà không bị nhân bản tệp."}, {"q": "Tùy chọn quyền riêng tư 'Bạn bè ngoại trừ...' trên Facebook có tác dụng gì?", "options": ["Công khai bài viết cho tất cả mọi người.", "Hiển thị bài viết cho bạn bè ngoại trừ những người bị chọn.", "Chỉ cho phép một người duy nhất được xem bài.", "Bắt buộc mọi người phải trả phí mới xem được bài."], "answer": 1, "topic": 2, "explain": "Tùy chọn này giúp ẩn bài viết đối với một số người dùng cụ thể trong danh sách bạn bè."}, {"q": "Để tránh bị người khác tự ý gắn thẻ (tag) vào các bài viết quảng cáo rác trên Facebook, bạn nên cài đặt gì?", "options": ["Khóa hoàn toàn tài khoản Facebook cá nhân.", "Bật tính năng xét duyệt bài viết được gắn thẻ trước khi xuất hiện trên dòng thời gian.", "Chuyển tất cả bài viết sang chế độ Công khai.", "Xóa tất cả bạn bè trong danh sách cá nhân."], "answer": 1, "topic": 2, "explain": "Bật tính năng kiểm duyệt gắn thẻ giúp quản lý bài viết xuất hiện trên trang cá nhân của mình."}, {"q": "Dịch vụ OneDrive là dịch vụ lưu trữ đám mây do tập đoàn công nghệ nào phát triển?", "options": ["Tập đoàn Google.", "Tập đoàn Microsoft.", "Tập đoàn Apple.", "Tập đoàn Amazon."], "answer": 1, "topic": 2, "explain": "OneDrive do Microsoft phát triển, Google Drive do Google phát triển, iCloud do Apple phát triển."}, {"q": "Khi bạn chia sẻ tệp tin Google Docs cho bạn bè bằng liên kết (link), thao tác nào đảm bảo tính an toàn nhất?", "options": ["Công khai cho bất kỳ ai có liên kết đều có quyền Chỉnh sửa.", "Chỉ chia sẻ cụ thể cho địa chỉ email của các thành viên trong nhóm.", "Đăng công khai liên kết lên các trang mạng xã hội.", "Cấp quyền Quản trị viên tối cao cho tất cả mọi người."], "answer": 1, "topic": 2, "explain": "Chia sẻ đích danh qua địa chỉ email giúp kiểm soát chính xác danh tính người truy cập tài liệu."}, {"q": "Nhóm học tập cần lưu trữ tập trung bài tập dung lượng 5GB để thảo luận. Phương án nào tối ưu nhất?", "options": ["Rửa ảnh ra giấy rồi gửi bưu điện.", "Tạo thư mục chung trên Google Drive rồi chia sẻ quyền cho nhóm.", "Gửi đèm 500 email cá nhân lẻ.", "Lưu vào đĩa mềm 1.44MB."], "answer": 1, "topic": 2, "explain": "Sử dụng thư mục lưu trữ trực tuyến giúp các thành viên truy cập, tải lên và làm việc tiện lợi."}, {"q": "Công cụ nào sau đây cho phép tìm kiếm thông tin bằng giọng nói trên điện thoại thông minh?", "options": ["Biểu tượng Micro trên thanh tìm kiếm Google.", "Nút nguồn tắt mở máy tính.", "Công cụ Check disk sửa lỗi đĩa.", "Tiện ích File Explorer."], "answer": 0, "topic": 2, "explain": "Biểu tượng micro tích hợp trên máy tìm kiếm hỗ trợ nhập từ khóa trực tiếp bằng giọng nói."}, {"q": "Khi tìm kiếm từ khóa tuyển sinh đại học -dược trên Google, kết quả trả về sẽ như thế nào?", "options": ["Chỉ tìm các trang web thuộc ngành Dược.", "Tìm thông tin tuyển sinh đại học nhưng loại trừ từ 'dược'.", "Bắt buộc chứa cả hai từ tuyển sinh và dược.", "Báo lỗi cú pháp không tìm kiếm được."], "answer": 1, "topic": 2, "explain": "Dấu trừ - đứng trước từ khóa có tác dụng loại trừ các trang web chứa từ khóa đó khỏi kết quả."}, {"q": "Trong Gmail, biểu tượng Ngôi sao màu vàng gắn cạnh thư điện tử có ý nghĩa gì?", "options": ["Đánh dấu thư rác chứa virus nguy hiểm.", "Đánh dấu thư quan trọng để dễ tìm kiếm lại.", "Thư đã bị người gửi hủy bỏ nội dung.", "Thư tự động chuyển sang thùng rác."], "answer": 1, "topic": 2, "explain": "Gắn sao màu vàng giúp đánh dấu thư quan trọng, phục vụ tra cứu nhanh trong hộp thư đến."}, {"q": "Mạng xã hội cung cấp tính năng nào giúp người dùng kiểm soát ai được xem bài viết của mình?", "options": ["Thiết lập quyền riêng tư cho bài viết.", "Tự động gửi thư điện tử thông báo.", "Đổi tên Fanpage hàng ngày.", "Tạo nhãn cho hộp thư cá nhân."], "answer": 0, "topic": 2, "explain": "Cài đặt quyền riêng tư giúp chủ động quản lý đối tượng xem bài."}, {"q": "Tần số quét màn hình 60Hz có nghĩa là gì?", "options": ["Màn hình tái hiện 60 khung hình trong 1 giây.", "Màn hình tiêu thụ 60 Watt điện mỗi giờ.", "Màn hình hiển thị được 60 màu sắc khác nhau.", "Màn hình có độ phân giải 60 pixels."], "answer": 0, "topic": 2, "explain": "Tần số quét (Hz) là số lần hình ảnh trên màn hình được làm mới trong khoảng thời gian 1 giây."}, {"q": "Dung lượng lưu trữ miễn phí mặc định Google cấp cho tài khoản cá nhân mới trên Google Drive là bao nhiêu?", "options": ["Dung lượng 5 GB.", "Dung lượng 15 GB.", "Dung lượng 50 GB.", "Dung lượng 100 GB."], "answer": 1, "topic": 2, "explain": "Mỗi tài khoản Google cá nhân được miễn phí 15 GB dung lượng đám mây dùng chung cho Drive, Gmail, Photos."}, {"q": "Để người khác có thể thêm tệp mới vào thư mục chia sẻ trên OneDrive của bạn, họ cần quyền gì?", "options": ["Quyền chỉnh sửa (Can edit).", "Quyền chỉ xem (Can view).", "Quyền nhận xét (Can comment).", "Không cần phân quyền gì."], "answer": 0, "topic": 2, "explain": "Quyền Chỉnh sửa cho phép tải tệp mới lên, tạo thư mục con và sửa đổi nội dung bên trong."}, {"q": "Máy tìm kiếm thu thập dữ liệu web bằng công cụ phần mềm tự động nào?", "options": ["Bọ tìm kiếm (Search Spider / Crawler).", "Phần mềm diệt virus.", "Hệ quản trị CSDL MySQL.", "Phần mềm đồ họa GIMP."], "answer": 0, "topic": 2, "explain": "Search Spider (Con nhện / Bọ tìm kiếm) tự động duyệt các liên kết trên Internet để thu thập và lập chỉ mục dữ liệu."}, {"q": "Khi kết quả tìm kiếm quá rộng chứa nhiều thông tin nhiễu, bạn nên áp dụng biện pháp gì?", "options": ["Bổ sung thêm các từ khóa đặc trưng và dùng dấu nháy kép.", "Gõ duy nhất một từ khóa chung chung.", "Tắt kết nối Internet và thử lại.", "Đổi sang dùng màn hình độ phân giải cao hơn."], "answer": 0, "topic": 2, "explain": "Thu hẹp phạm vi bằng cụm từ khóa cụ thể trong dấu nháy kép hoặc kết hợp điều kiện lọc filetype:."}, {"q": "Hành vi nào sau đây là biểu hiện của lừa đảo trực tuyến trên không gian mạng?", "options": ["Gửi email trao đổi bài tập nhóm học tập.", "Báo tin giả trúng thưởng yêu cầu chuyển tiền phí.", "Đăng tải lịch thi học kì lên trang web trường.", "Hướng dẫn sử dụng phần mềm nguồn mở."], "answer": 1, "topic": 3, "explain": "Lừa đảo thông báo trúng thưởng yêu cầu nạp tiền phí/thẻ cào là hình thức lừa đảo phổ biến."}, {"q": "Bộ Quy tắc ứng xử trên mạng xã hội do Bộ Thông tin và Truyền thông ban hành nêu rõ mấy quy tắc chung?", "options": ["Gồm 2 quy tắc.", "Gồm 3 quy tắc.", "Gồm 4 quy tắc.", "Gồm 5 quy tắc."], "answer": 2, "topic": 3, "explain": "Bộ Quy tắc gồm 4 quy tắc cốt lõi: Tôn trọng/tuân thủ pháp luật, Lành mạnh, An toàn/bảo mật, Trách nhiệm."}, {"q": "Nguyên tắc phòng tránh lừa đảo 'Hãy chậm lại' (Slow down) khuyên người dùng điều gì?", "options": ["Ngay lập tức làm theo hướng dẫn chuyển tiền.", "Tạm dừng để bình tĩnh đánh giá tình huống khẩn cấp giả mạo.", "Tắt máy tính và không bao giờ dùng Internet nữa.", "Chuyển tiếp tin nhắn lừa đảo cho tất cả bạn bè."], "answer": 1, "topic": 3, "explain": "Kẻ lừa đảo thường tạo tâm lý cấp bách; nguyên tắc 'Hãy chậm lại' giúp nạn nhân giữ bình tĩnh để sáng suốt."}, {"q": "Quy tắc 'Lành mạnh' trong môi trường số yêu cầu hành vi nào sau đây?", "options": ["Tự do sử dụng ngôn từ xúc phạm người khác.", "Hành vi ứng xử phù hợp giá trị đạo đức, truyền thống văn hóa.", "Tung tin đồn thất thiệt để thu hút lượt xem.", "Chia sẻ các liên kết tải phần mềm độc hại."], "answer": 1, "topic": 3, "explain": "Quy tắc Lành mạnh đòi hỏi hành vi trên mạng phải phù hợp với chuẩn mực đạo đức và văn hóa dân tộc."}, {"q": "Khi nhận được tin nhắn từ tài khoản mạng xã hội của người thân hỏi vay tiền gấp qua ngân hàng lạ, bạn nên làm gì?", "options": ["Chuyển tiền ngay lập tức vì sợ người thân gặp nạn.", "Gọi điện thoại trực tiếp xác minh thông tin trước khi chuyển.", "Chuyển tiếp tin nhắn cho nhiều người khác nhờ giúp.", "Đăng bài bóc phốt ngay trên trang cá nhân."], "answer": 1, "topic": 3, "explain": "Thực hiện nguyên tắc Kiểm tra ngay (gọi điện thoại trực tiếp) để phòng tránh tài khoản người thân bị hack."}, {"q": "Hành vi đăng tải hình ảnh riêng tư của bạn học lên mạng xã hội kèm lời lẽ nhạo báng vi phạm quy tắc nào?", "options": ["Vi phạm quy tắc Tôn trọng, tuân thủ pháp luật và Lành mạnh.", "Không vi phạm vì mạng xã hội là môi trường ảo.", "Tuyên truyền thông tin tích cực cho cộng đồng.", "Đúng quy định quyền tự do ngôn luận."], "answer": 0, "topic": 3, "explain": "Xúc phạm danh dự, nhân phẩm người khác vi phạm nghiêm trọng Luật An ninh mạng và các quy tắc ứng xử."}, {"q": "Đâu là nguyên tắc thứ ba trong ba nguyên tắc nhận biết và phòng tránh lừa đảo trực tuyến?", "options": ["Hãy chậm lại (Slow down).", "Kiểm tra ngay (Check).", "Dừng lại, không gửi (Stop, don't send).", "Chuyển tiền ngay lập tức."], "answer": 2, "topic": 3, "explain": "3 nguyên tắc phòng chống lừa đảo trực tuyến: 1. Hãy chậm lại -> 2. Kiểm tra ngay -> 3. Dừng lại, không gửi."}, {"q": "Quy tắc 'Trách nhiệm' khi tham gia mạng xã hội đòi hỏi người dùng phải làm gì?", "options": ["Chủ động phối hợp xử lý các tin nhắn vi phạm và chịu trách nhiệm về hành vi của mình.", "Đổ lỗi cho nhà mạng khi đăng tin sai sự thật.", "Tạo nhiều tài khoản ảo để công kích người khác.", "Chia sẻ liên kết độc hại cho mọi người."], "answer": 0, "topic": 3, "explain": "Quy tắc Trách nhiệm yêu cầu mỗi cá nhân chịu trách nhiệm pháp lý đối với nội dung mình đăng tải."}, {"q": "Website giả mạo ngân hàng thường có đặc điểm nhận dạng nào sau đây?", "options": ["Tên miền gần giống trang thật nhưng sai một vài ký tự nhỏ.", "Có giao diện hoàn toàn giống hệt trang thật 100% không khác nét nào.", "Luôn hiển thị chứng chỉ an toàn xanh.", "Không bao giờ yêu cầu nhập mật khẩu."], "answer": 0, "topic": 3, "explain": "Kẻ lừa đảo hay dùng tên miền cố tình viết sai chính tả (như vietcombank-online.xyz thay vì vietcombank.com.vn)."}, {"q": "Khi thấy một vụ tai nạn giao thông nghiêm trọng trên đường, hành vi ứng xử chuẩn mực trên mạng là gì?", "options": ["Quay clip giật gân đăng ngay lên mạng để câu like bất chấp.", "Ưu tiên giúp đỡ nạn nhân, không đăng ảnh thương tâm xúc phạm nạn nhân.", "Bịa đặt thông tin sai sự thật về nguyên nhân tai nạn.", "Chửi bới kích động thù hận trên các diễn đàn."], "answer": 1, "topic": 3, "explain": "Tuân thủ quy tắc Lành mạnh và Trách nhiệm: tôn trọng quyền riêng tư và danh dự của nạn nhân."}, {"q": "Hộp thư spam (Thư rác) trong Email dùng để chứa các thư như thế nào?", "options": ["Các thư do hệ thống tự động nghi ngờ lừa đảo/quảng cáo rác.", "Các thư quan trọng do bạn tự tay gắn sao.", "Các thư đã gửi đi thành công cho bạn bè.", "Các bản thảo thư đang viết dở."], "answer": 0, "topic": 3, "explain": "Bộ lọc Gmail tự động đưa các thư bị nghi ngờ là quảng cáo rác hoặc lừa đảo vào thư mục Spam."}, {"q": "Tạo nhóm (Group) công khai trên Facebook khác Fanpage ở điểm cơ bản nào?", "options": ["Nhóm cho phép tất cả thành viên thảo luận đa chiều, Fanpage tập trung truyền thông từ chủ trang.", "Nhóm không cho phép đăng hình ảnh.", "Fanpage chỉ chứa được tối đa 50 người.", "Nhóm bắt buộc phải trả phí duy trì hàng tháng."], "answer": 0, "topic": 3, "explain": "Group là không gian cộng đồng cho các thành viên cùng đăng bài thảo luận; Fanpage là kênh chính thức của thương hiệu/tổ chức."}, {"q": "Văn bản quy phạm pháp luật nào quy định về việc bảo vệ an toàn thông tin mạng trên không gian mạng tại Việt Nam?", "options": ["Luật An ninh mạng (2018)", "Luật Giáo dục", "Luật Đất đai", "Luật Du lịch"], "answer": 0, "topic": 3, "explain": "Luật An ninh mạng năm 2018 quy định các hành vi bị nghiêm cấm và bảo vệ an ninh không gian mạng."}, {"q": "Sử dụng bài viết của người khác đăng trên mạng rồi nhận là của mình vi phạm quyền nào?", "options": ["Vi phạm Quyền nhân thân (quyền đứng tên tác giả) và vi phạm bản quyền.", "Không vi phạm gì.", "Chỉ vi phạm quy định lớp học.", "Vi phạm quyền tài sản."], "answer": 0, "topic": 3, "explain": "Chiếm đoạt tư cách tác giả (đạo văn) là hành vi xâm phạm trực tiếp quyền nhân thân trong quyền tác giả."}, {"q": "Khi trích dẫn nội dung tài liệu trên mạng vào bài làm, học sinh NÊN làm gì?", "options": ["Đặt trích dẫn trong ngoặc kép và ghi rõ tên tác giả, nguồn trích dẫn.", "Sao chép nguyên văn và xóa tên tác giả.", "Thay đổi một vài từ rồi nhận là của mình.", "Không cần ghi nguồn."], "answer": 0, "topic": 3, "explain": "Trích dẫn trung thực trong ngoặc kép kèm tên tác giả và nguồn là tuân thủ đạo đức học thuật và luật bản quyền."}, {"q": "Công việc nào sau đây thuộc nhóm thao tác cập nhật dữ liệu trong bài toán quản lý?", "options": ["Tìm kiếm học sinh có điểm trung bình trên 8.0.", "Sửa lại họ tên bị ghi sai trong danh sách.", "Sắp xếp danh sách lớp theo thứ tự Bảng chữ cái.", "In bảng tổng kết điểm cuối kì cho giáo viên."], "answer": 1, "topic": 4, "explain": "Cập nhật dữ liệu gồm các thao tác: Thêm, Xóa, Sửa đổi dữ liệu."}, {"q": "Thao tác truy xuất dữ liệu trong các hệ quản lý nhằm mục đích chính là gì?", "options": ["Xóa bỏ hoàn toàn các bảng dữ liệu cũ.", "Khai thác thông tin phục vụ yêu cầu quản lý.", "Thay đổi cấu trúc phần cứng của máy tính.", "Cài đặt lại hệ điều hành cho máy chủ."], "answer": 1, "topic": 4, "explain": "Truy xuất dữ liệu bao gồm tìm kiếm, lọc, sắp xếp và lập báo cáo để khai thác thông tin."}, {"q": "Khái niệm Cơ sở dữ liệu (CSDL) được hiểu là gì?", "options": ["Một tệp văn bản đơn lẻ lưu trên đĩa cứng.", "Tập hợp dữ liệu có liên quan, lưu có tổ chức trên máy tính.", "Phần mềm dùng để diệt virus cho hệ thống.", "Chương trình dùng để duyệt web trực tuyến."], "answer": 1, "topic": 4, "explain": "CSDL là tập hợp các dữ liệu có liên quan với nhau, được lưu trữ một cách có tổ chức trên hệ thống máy tính."}, {"q": "Yêu cầu nào sau đây là bắt buộc đối với việc tổ chức lưu trữ CSDL khoa học?", "options": ["Dữ liệu phải lưu lặp lại ở nhiều nơi càng tốt.", "Hạn chế dư thừa và đảm bảo tính độc lập dữ liệu.", "Phụ thuộc hoàn toàn vào ngôn ngữ lập trình ứng dụng.", "Chỉ lưu trữ duy nhất các con số nguyên."], "answer": 1, "topic": 4, "explain": "Tổ chức CSDL khoa học giúp hạn chế lặp lại dữ liệu (dư thừa) và đảm bảo dữ liệu độc lập với chương trình."}, {"q": "Thuộc tính 'Tính toàn vẹn' của CSDL đòi hỏi điều gì?", "options": ["Giá trị dữ liệu phải thỏa mãn các ràng buộc thực tế.", "Dữ liệu không được phép lưu trữ trên máy tính.", "Mọi người dùng đều có quyền xóa CSDL.", "Không cần thiết phải sao lưu dữ liệu dự phòng."], "answer": 0, "topic": 4, "explain": "Tính toàn vẹn đảm bảo giá trị dữ liệu lưu trữ tuân thủ đúng quy tắc thực tế (ví dụ: điểm số từ 0 đến 10)."}, {"q": "Hiện tượng 'Dư thừa dữ liệu' trong lưu trữ thủ công gây ra tác hại lớn nhất là gì?", "options": ["Làm tăng tốc độ tìm kiếm thông tin lên gấp đôi.", "Tốn không gian lưu trữ và dễ dẫn đến mất nhất quán.", "Giúp dữ liệu luôn được an toàn tuyệt đối.", "Không gây bất kỳ ảnh hưởng nào đến quản lý."], "answer": 1, "topic": 4, "explain": "Dư thừa dữ liệu gây lãng phí bộ nhớ và khi cập nhật ở một nơi nhưng quên ở nơi khác sẽ sinh sai lệch (mất nhất quán)."}, {"q": "Thuộc tính 'Tính độc lập dữ liệu' có ý nghĩa như thế nào trong phát triển phần mềm?", "options": ["Thay đổi cấu trúc lưu trữ CSDL không bắt buộc sửa chương trình ứng dụng.", "Dữ liệu không thể chia sẻ cho người khác cùng dùng.", "Chương trình ứng dụng tự viết lại mã nguồn khi có dữ liệu mới.", "Mỗi người dùng phải tự tạo một CSDL riêng biệt."], "answer": 0, "topic": 4, "explain": "Tính độc lập giúp thay đổi cách tổ chức, lưu trữ CSDL mà không làm ảnh hưởng hay phải viết lại phần mềm ứng dụng."}, {"q": "Trong CSDL sổ điểm, hệ thống ngăn chặn việc nhập điểm thi môn Tin học bằng 15 (-15). Thuộc tính nào được đảm bảo?", "options": ["Tính bảo mật.", "Tính toàn vẹn.", "Tính dư thừa.", "Tính phụ thuộc."], "answer": 1, "topic": 4, "explain": "Ràng buộc khoảng giá trị điểm [0, 10] thể hiện thuộc tính tính toàn vẹn của CSDL."}, {"q": "Hệ quản trị cơ sở dữ liệu (Hệ QTCSDL - DBMS) là gì?", "options": ["Một thiết bị phần cứng lưu trữ đĩa từ.", "Phần mềm cung cấp phương thức lưu trữ, cập nhật, truy xuất CSDL.", "Tập hợp các tài liệu văn bản in trên giấy.", "Mạng máy tính nối nội bộ trong cơ quan."], "answer": 1, "topic": 4, "explain": "Hệ QTCSDL là phần mềm chuyên dụng hỗ trợ tạo lập, lưu trữ, cập nhật, truy xuất và bảo mật CSDL."}, {"q": "Nhóm chức năng nào sau đây KHÔNG thuộc về Hệ QTCSDL?", "options": ["Định nghĩa dữ liệu.", "Cập nhật và truy xuất dữ liệu.", "Bảo mật và an toàn CSDL.", "Tự động sửa chữa phần cứng bị hỏng."], "answer": 3, "topic": 4, "explain": "Hệ QTCSDL là phần mềm, không thể tự sửa chữa hư hỏng vật lý của thiết bị phần cứng."}, {"q": "Phần mềm nào sau đây là một Hệ quản trị cơ sở dữ liệu quan hệ phổ biến?", "options": ["MySQL.", "Microsoft Word.", "Windows 11.", "Google Chrome."], "answer": 0, "topic": 4, "explain": "MySQL, Oracle, SQL Server, PostgreSQL, SQLite là các Hệ QTCSDL phổ biến."}, {"q": "Một 'Hệ CSDL' hoàn chỉnh bao gồm các thành phần chính nào?", "options": ["CSDL và Hệ QTCSDL.", "CSDL, Hệ QTCSDL và các phần mềm ứng dụng CSDL.", "Máy tính cá nhân và mạng Internet.", "Chỉ duy nhất phần mềm ứng dụng CSDL."], "answer": 1, "topic": 4, "explain": "Hệ CSDL = CSDL + Hệ QTCSDL + Các phần mềm ứng dụng CSDL tương tác với người dùng."}, {"q": "Đặc điểm của kiến trúc Hệ CSDL tập trung là gì?", "options": ["Dữ liệu được lưu trữ phân tán ở nhiều nơi địa lý khác nhau.", "Toàn bộ CSDL được lưu trữ trung tâm trên một máy chủ.", "Không cần máy chủ vẫn vận hành hệ thống được.", "Mỗi người dùng nắm giữ một phần CSDL độc lập."], "answer": 1, "topic": 4, "explain": "Trong hệ CSDL tập trung, toàn bộ dữ liệu và Hệ QTCSDL được cài đặt lưu trữ tại một máy chủ (Server)."}, {"q": "Ứng dụng tra cứu điểm thi đại học cho hàng triệu học sinh cùng lúc thuộc mô hình kiến trúc CSDL nào?", "options": ["Mô hình CSDL cá nhân đơn lẻ.", "Mô hình Khách - Chủ (Client - Server).", "Mô hình lưu trữ trên đĩa mềm.", "Mô hình không có CSDL hỗ trợ."], "answer": 1, "topic": 4, "explain": "Hệ thống nhiều người dùng tương tác qua giao diện web (phần mềm khách) gửi yêu cầu về máy chủ chứa CSDL (phần mềm chủ)."}, {"q": "Cơ sở dữ liệu quan hệ là CSDL lưu trữ dữ liệu dưới dạng nào?", "options": ["Các tệp văn bản thô không cấu trúc.", "Các bảng chứa các hàng và các cột có quan hệ với nhau.", "Các thư mục cây lồng nhau phức tạp.", "Các đoạn mã lập trình nhị phân."], "answer": 1, "topic": 4, "explain": "CSDL quan hệ tổ chức dữ liệu dưới dạng các bảng (quan hệ), trong đó gồm các dòng (bản ghi) và cột (trường)."}, {"q": "Trong CSDL quan hệ, mỗi hàng (row) của một bảng được gọi là gì?", "options": ["Trường (Field).", "Bản ghi (Record).", "Khóa chính (Primary key).", "Kiểu dữ liệu (Data type)."], "answer": 1, "topic": 4, "explain": "Mỗi hàng trong bảng gọi là một bản ghi (record), thể hiện thông tin của một đối tượng cụ thể."}, {"q": "Mỗi cột (column) trong bảng CSDL quan hệ được gọi là gì?", "options": ["Bản ghi.", "Trường (Field).", "Tệp tin.", "Khóa ngoài."], "answer": 1, "topic": 4, "explain": "Mỗi cột trong bảng gọi là một trường (field), thể hiện một thuộc tính của đối tượng quản lý."}, {"q": "Khóa chính (Primary Key) của một bảng có đặc điểm quan trọng nhất nào?", "options": ["Có thể chứa các giá trị trùng lặp nhau.", "Giá trị giúp xác định duy nhất mỗi bản ghi.", "Phải mang kiểu dữ liệu văn bản VARCHAR.", "Bắt buộc chứa các giá trị rỗng NULL."], "answer": 1, "topic": 4, "explain": "Khóa chính là tập thuộc tính vừa đủ để phân biệt duy nhất từng bản ghi trong bảng (không trùng lặp, không rỗng)."}, {"q": "Khóa ngoài (Foreign Key) trong CSDL quan hệ dùng để làm gì?", "options": ["Đặt mật khẩu truy cập cho bảng dữ liệu.", "Tạo liên kết dữ liệu giữa các bảng với nhau.", "Tăng dung lượng lưu trữ cho máy tính.", "Tự động xóa các bản ghi bị trùng."], "answer": 1, "topic": 4, "explain": "Khóa ngoài của bảng này tham chiếu đến khóa chính của bảng khác để thiết lập liên kết giữa các bảng."}, {"q": "Cho bảng BANTHUAM chứa trường idNhacsi. Trường idNhacsi tham chiếu tới khóa chính idNhacsi của bảng NHACSI. Khái niệm nào đúng?", "options": ["idNhacsi trong BANTHUAM là khóa ngoài.", "idNhacsi trong BANTHUAM là khóa chính.", "idNhacsi trong NHACSI là khóa ngoài.", "Cả hai đều là khóa ngoài của CSDL."], "answer": 0, "topic": 4, "explain": "idNhacsi ở bảng BANTHUAM dùng để liên kết đến bảng NHACSI nên nó đóng vai trò là khóa ngoài."}, {"q": "Giả sử bảng HOCSINH gồm: MaHS, HoTen, NgaySinh, SoCCCD. Trường nào thích hợp nhất chọn làm khóa chính?", "options": ["Trường HoTen.", "Trường NgaySinh.", "Trường MaHS (hoặc SoCCCD).", "Kết hợp HoTen và NgaySinh."], "answer": 2, "topic": 4, "explain": "MaHS hoặc SoCCCD có tính duy nhất tuyệt đối cho mỗi học sinh, thích hợp nhất chọn làm khóa chính."}, {"q": "SQL là viết tắt của cụm từ tiếng Anh nào sau đây?", "options": ["Structured Query Language.", "Simple Query List.", "System Quality Logic.", "Sequential Query Line."], "answer": 0, "topic": 4, "explain": "SQL (Structured Query Language) là ngôn ngữ truy vấn có cấu trúc chuẩn."}, {"q": "Lệnh SQL nào được sử dụng để thêm bản ghi mới vào bảng?", "options": ["ADD ROW", "INSERT INTO", "UPDATE", "CREATE ROW"], "answer": 1, "topic": 4, "explain": "Cú pháp INSERT INTO <tên_bảng> VALUES (...) dùng để thêm dữ liệu mới vào bảng."}, {"q": "Để sắp xếp kết quả truy vấn theo thứ tự giảm dần, ta dùng từ khóa nào sau ORDER BY?", "options": ["Từ khóa ASC", "Từ khóa DESC", "Từ khóa DOWN", "Từ khóa REVERSE"], "answer": 1, "topic": 4, "explain": "Từ khóa DESC (Descending) dùng để sắp xếp kết quả giảm dần."}, {"q": "Mệnh đề INNER JOIN trong câu lệnh SELECT có tác dụng gì?", "options": ["Xóa kết nối giữa hai bảng CSDL.", "Liên kết các bản ghi giữa hai bảng theo điều kiện khóa.", "Sắp xếp lại danh sách các bảng.", "Cấp quyền truy cập cho người dùng mới."], "answer": 1, "topic": 4, "explain": "Mệnh đề INNER JOIN kết nối các bản ghi thỏa mãn điều kiện khóa chung."}, {"q": "Câu truy vấn SQL: SELECT * FROM HOCSINH WHERE DiemTB >= 8.0; trả về kết quả gì?", "options": ["Tất cả học sinh có điểm trung bình nhỏ hơn 8.0.", "Tất cả các cột thông tin của học sinh có điểm TB từ 8.0 trở lên.", "Chỉ trả về cột Họ tên của học sinh giỏi.", "Xóa toàn bộ học sinh có điểm TB dưới 8.0."], "answer": 1, "topic": 4, "explain": "Dấu * đại diện cho tất cả các cột, WHERE DiemTB >= 8.0 lọc ra học sinh có điểm >= 8.0."}, {"q": "Muốn xóa nhạc sĩ có idNhacsi = 5 khỏi bảng nhacsi, câu lệnh SQL nào đúng?", "options": ["DELETE FROM nhacsi WHERE idNhacsi = 5;", "REMOVE nhacsi WHERE idNhacsi = 5;", "UPDATE nhacsi DELETE idNhacsi = 5;", "DROP nhacsi WHERE idNhacsi = 5;"], "answer": 0, "topic": 4, "explain": "Cú pháp xóa bản ghi thỏa mãn điều kiện: DELETE FROM <tên_bảng> WHERE <điều_kiện>;."}, {"q": "Chính sách bảo mật CSDL nhằm mục đích chính nào sau đây?", "options": ["Đảm bảo dữ liệu không bị truy cập hay sửa đổi trái phép.", "Tăng dung lượng bộ nhớ RAM của máy chủ.", "Cho phép tất cả mọi người tự do chỉnh sửa bảng.", "Tự động viết lại mã nguồn phần mềm ứng dụng."], "answer": 0, "topic": 4, "explain": "Bảo mật CSDL nhằm ngăn chặn truy cập, sử dụng, sửa đổi hay phá hoại dữ liệu trái phép."}, {"q": "Giải pháp phân quyền truy cập người dùng trong Hệ QTCSDL dùng để làm gì?", "options": ["Tắt máy tính tự động khi không sử dụng.", "Quy định giới hạn quyền thao tác của từng nhóm tài khoản.", "Tăng tốc độ đường truyền mạng không dây.", "Xóa bỏ các tệp tin hình ảnh dung lượng lớn."], "answer": 1, "topic": 4, "explain": "Phân quyền giúp giới hạn nhóm người dùng chỉ được làm những thao tác cho phép (xem, thêm, sửa, xóa...)."}, {"q": "Tài khoản có quyền cao nhất trong Hệ QTCSDL (như admin) có thể làm gì?", "options": ["Chỉ được quyền xem dữ liệu công khai.", "Toàn quyền quản trị, phân quyền và tạo lập CSDL.", "Không được phép thay đổi mật khẩu người dùng.", "Chỉ được thao tác ngoài giờ hành chính."], "answer": 1, "topic": 4, "explain": "Tài khoản Admin (quản trị viên) sở hữu toàn quyền đối với tất cả các bảng và thiết lập người dùng."}, {"q": "Để phòng ngừa sự cố hư hỏng đĩa cứng chứa CSDL, giải pháp quan trọng nhất là gì?", "options": ["Cài đặt lại hệ điều hành.", "Định kỳ sao lưu dữ liệu (Backup).", "Đổi tên các bảng CSDL.", "Chỉ cho 1 người truy cập."], "answer": 1, "topic": 4, "explain": "Sao lưu định kỳ giúp khôi phục lại dữ liệu khi thiết bị lưu trữ chính gặp sự cố hư hỏng phần cứng."}, {"q": "Bài toán quản lý thư viện trường học KHÔNG bao gồm công việc nào sau đây?", "options": ["Quản lý danh mục sách và thể loại sách.", "Quản lý độc giả và thẻ thư viện.", "Quản lý việc mượn trả sách của học sinh.", "Thiết kế chế tạo máy in sách tự động."], "answer": 3, "topic": 4, "explain": "Chế tạo máy in thuộc lĩnh vực cơ khí công nghiệp, không nằm trong bài toán quản lý thông tin thư viện."}, {"q": "Việc sắp xếp danh sách học sinh theo thứ tự tổng điểm giảm dần thuộc nhóm thao tác nào?", "options": ["Thao tác cập nhật dữ liệu.", "Thao tác truy xuất dữ liệu.", "Thao tác sao lưu hệ thống.", "Thao tác phân quyền người dùng."], "answer": 1, "topic": 4, "explain": "Sắp xếp, lọc, tìm kiếm và lập báo cáo thuộc nhóm thao tác truy xuất dữ liệu."}, {"q": "Thuộc tính nào của CSDL đảm bảo dữ liệu không bị sai lệch khi có nhiều thao tác cập nhật đồng thời?", "options": ["Tính nhất quán.", "Tính độc lập.", "Tính cấu trúc.", "Tính dư thừa."], "answer": 0, "topic": 4, "explain": "Tính nhất quán đảm bảo dữ liệu trong CSDL đúng đắn và đồng bộ sau mọi thao tác cập nhật."}, {"q": "Một CSDL tài khoản ngân hàng không cho phép số dư tài khoản bị âm. Đây là ví dụ về thuộc tính nào?", "options": ["Tính toàn vẹn.", "Tính độc lập dữ liệu.", "Tính bảo mật.", "Tính cấu trúc."], "answer": 0, "topic": 4, "explain": "Tính toàn vẹn yêu cầu dữ liệu phải thỏa mãn các ràng buộc logic thực tế (như số dư >= 0)."}, {"q": "Ngôn ngữ định nghĩa dữ liệu (DDL) của Hệ QTCSDL cho phép thực hiện công việc gì?", "options": ["Khai báo CSDL, tạo lập và chỉnh sửa cấu trúc các bảng.", "Cập nhật dữ liệu hàng ngày vào bảng.", "Tìm kiếm và in các báo cáo tổng hợp.", "Khôi phục dữ liệu khi bị mất điện."], "answer": 0, "topic": 4, "explain": "DDL (Data Definition Language) dùng để khai báo tên CSDL, cấu trúc bảng, kiểu dữ liệu và các khóa."}, {"q": "Hệ QTCSDL SQLite thường được ứng dụng phổ biến trong môi trường nào?", "options": ["Các siêu máy tính dự báo thời tiết.", "Ứng dụng di động nhỏ gọn và phần mềm cá nhân nhúng.", "Hệ thống ngân hàng quốc gia lớn.", "Hệ thống mạng xã hội hàng tỷ người dùng."], "answer": 1, "topic": 4, "explain": "SQLite là Hệ QTCSDL nhỏ gọn, nhẹ, thường nhúng trực tiếp trong các ứng dụng di động Android/iOS."}, {"q": "Khóa chính gồm nhiều trường kết hợp lại với nhau được gọi là gì?", "options": ["Khóa phức hợp (Khóa gồm nhiều thuộc tính).", "Khóa ngoài ngẫu nhiên.", "Khóa rỗng.", "Khóa tạm thời."], "answer": 0, "topic": 4, "explain": "Khi một thuộc tính đơn lẻ không đủ xác định bản ghi, người ta kết hợp nhiều thuộc tính làm Khóa phức hợp."}, {"q": "Hai bảng dữ liệu muốn liên kết được với nhau trong CSDL quan hệ cần điều kiện gì?", "options": ["Phải có cùng số lượng bản ghi bằng nhau.", "Phải có trường chung (Khóa ngoài tham chiếu đến Khóa chính).", "Phải đặt tên bảng hoàn toàn giống hệt nhau.", "Phải lưu trữ trên hai ổ đĩa cứng khác nhau."], "answer": 1, "topic": 4, "explain": "Liên kết được tạo lập dựa trên mối quan hệ giữa Khóa ngoài của bảng này và Khóa chính của bảng kia."}, {"q": "Kiểu dữ liệu VARCHAR(n) trong SQL được dùng để lưu trữ dạng dữ liệu nào?", "options": ["Số nguyên tự động tăng.", "Xâu ký tự có độ dài thay đổi tối đa n ký tự.", "Giá trị ngày tháng năm YYYY-MM-DD.", "Giá trị Logic True/False."], "answer": 1, "topic": 4, "explain": "VARCHAR(n) lưu xâu ký tự có độ dài linh hoạt tối đa n ký tự (tiết kiệm bộ nhớ hơn CHAR(n))."}, {"q": "Câu lệnh SQL: UPDATE HOCSINH SET Lop = '11A1' WHERE MaHS = 'HS01'; có ý nghĩa gì?", "options": ["Xóa học sinh HS01 khỏi lớp 11A1.", "Cập nhật lớp của học sinh HS01 thành lớp 11A1.", "Thêm một học sinh mới tên HS01 vào lớp 11A1.", "Tìm kiếm tất cả học sinh thuộc lớp 11A1."], "answer": 1, "topic": 4, "explain": "Lệnh UPDATE <bảng> SET <trường>=<giá_trị> WHERE <điều_kiện> dùng để chỉnh sửa dữ liệu đã có."}, {"q": "Nhóm quyền Guest (Khách) trong hệ thống CSDL thường chỉ được phép thực hiện thao tác nào?", "options": ["Toàn quyền sửa cấu trúc các bảng.", "Xem/tra cứu thông tin công khai không được sửa.", "Xóa các bản ghi quan trọng của hệ thống.", "Tạo lập các tài khoản người dùng mới."], "answer": 1, "topic": 4, "explain": "Quyền Guest dành cho người dùng vãng lai, chỉ có quyền xem (SELECT) dữ liệu công khai."}, {"q": "Hành vi nào sau đây gây mất an toàn dữ liệu nghiêm trọng do lỗi ý thức con người?", "options": ["Đặt mật khẩu tài khoản dễ đoán hoặc tiết lộ cho người khác.", "Định kỳ sao lưu CSDL ra ổ đĩa di động.", "Sử dụng bộ lưu điện UPS cho máy chủ.", "Bật nhật ký theo dõi theo thời gian thực."], "answer": 0, "topic": 4, "explain": "Ý thức người dùng kém (đặt mật khẩu yếu, chia sẻ mật khẩu) là kẽ hở lớn nhất gây rò rỉ dữ liệu."}, {"q": "Trong CSDL quan hệ, tập hợp tất cả các giá trị hợp lệ mà một trường có thể nhận được gọi là gì?", "options": ["Miền giá trị (Domain).", "Khóa chính.", "Bản ghi.", "Khóa ngoài."], "answer": 0, "topic": 4, "explain": "Miền giá trị là kiểu dữ liệu và giới hạn các giá trị hợp lệ của một thuộc tính (trường)."}, {"q": "Trường SoDienThoai trong bảng KHACHHANG nên chọn kiểu dữ liệu nào tối ưu nhất?", "options": ["Kiểu xâu ký tự VARCHAR (hoặc CHAR).", "Kiểu số nguyên INT.", "Kiểu ngày tháng DATE.", "Kiểu Logic BOOLEAN."], "answer": 0, "topic": 4, "explain": "Số điện thoại chứa chữ số 0 ở đầu (ví dụ: 0912...), nếu dùng INT chữ số 0 đầu sẽ bị mất, do đó phải dùng xâu ký tự."}, {"q": "Câu lệnh SQL: SELECT HoTen, DiemTB FROM HOCSINH ORDER BY DiemTB DESC; có kết quả như thế nào?", "options": ["Danh sách Họ tên và Điểm TB sắp xếp từ cao xuống thấp.", "Danh sách Họ tên và Điểm TB sắp xếp từ thấp lên cao.", "Danh sách học sinh xếp theo Bảng chữ cái Họ tên.", "Xóa cột DiemTB khỏi bảng HOCSINH."], "answer": 0, "topic": 4, "explain": "ORDER BY DiemTB DESC sắp xếp danh sách học sinh theo điểm trung bình giảm dần (từ cao xuống thấp)."}, {"q": "Lệnh CREATE TABLE trong SQL dùng để làm gì?", "options": ["Tạo một bảng dữ liệu mới trong CSDL.", "Chỉnh sửa dữ liệu của một bản ghi.", "Xóa một bảng dữ liệu đã có.", "Sắp xếp dữ liệu trong bảng."], "answer": 0, "topic": 4, "explain": "CREATE TABLE là câu lệnh thuộc nhóm DDL dùng để tạo lập cấu trúc bảng mới."}, {"q": "Để lọc dữ liệu trong câu lệnh SELECT theo một điều kiện nào đó, ta sử dụng mệnh đề nào?", "options": ["Mệnh đề WHERE", "Mệnh đề ORDER BY", "Mệnh đề GROUP BY", "Mệnh đề SET"], "answer": 0, "topic": 4, "explain": "Mệnh đề WHERE dùng để xác định các điều kiện lọc bản ghi trong câu lệnh SELECT/UPDATE/DELETE."}, {"q": "Từ khóa DISTINCT trong câu lệnh SELECT có tác dụng gì?", "options": ["Loại bỏ các bản ghi trùng lặp trong kết quả trả về.", "Sắp xếp kết quả theo thứ tự tăng dần.", "Đếm tổng số bản ghi trong bảng.", "Thêm bản ghi mới vào CSDL."], "answer": 0, "topic": 4, "explain": "SELECT DISTINCT loại bỏ các giá trị trùng lặp, chỉ giữ lại các giá trị duy nhất trong kết quả."}, {"q": "Điều kiện khoá chính trong bảng CSDL đòi hỏi thuộc tính nào?", "options": ["Không trùng lặp (UNIQUE) và Không được rỗng (NOT NULL).", "Có thể chứa giá trị NULL.", "Chỉ nhận số nguyên dương.", "Bắt buộc phải là xâu ký tự."], "answer": 0, "topic": 4, "explain": "Khóa chính bắt buộc vừa có tính duy nhất vừa không được để trống (NOT NULL)."}, {"q": "Nhà quản trị cơ sở dữ liệu (DBA) là người chịu trách nhiệm chính về công việc gì?", "options": ["Thiết kế mẫu áo đồng phục cho công ty.", "Đảm bảo CSDL hoạt động thông suốt, an toàn và hiệu quả.", "Soạn thảo các hợp đồng kinh tế cho doanh nghiệp.", "Trực tiếp bán hàng tại các cửa hàng bán lẻ."], "answer": 1, "topic": 5, "explain": "Nhà quản trị CSDL (DBA) chịu trách nhiệm quản lý, duy trì CSDL vận hành thông suốt, an toàn và tối ưu."}, {"q": "Nhiệm vụ nào sau đây thuộc về công việc của Nhà quản trị CSDL?", "options": ["Lập kế hoạch tiếp thị sản phẩm mới.", "Cài đặt, nâng cấp và phân quyền sử dụng Hệ QTCSDL.", "Sửa chữa bàn ghế hỏng trong văn phòng.", "Lái xe vận chuyển hàng hóa cho cơ quan."], "answer": 1, "topic": 5, "explain": "DBA đảm nhận cài đặt, cấu hình, nâng cấp Hệ QTCSDL, phân quyền người dùng và bảo mật hệ thống."}, {"q": "Phẩm chất cá nhân nào là vô cùng cần thiết đối với một Nhà quản trị CSDL chuyên nghiệp?", "options": ["Tính cẩn thận, tỉ mỉ, kiên trì và tư duy phân tích tốt.", "Thích mạo hiểm và thường xuyên thử nghiệm thao tác sai.", "Không cần học tập hay cập nhật công nghệ mới.", "Chỉ làm việc ngẫu hứng không tuân theo quy trình."], "answer": 0, "topic": 5, "explain": "Dữ liệu là tài sản vô giá; DBA cần cẩn thận, tỉ mỉ, tư duy phân tích sắc bén để tránh sai sót nghiêm trọng."}, {"q": "Kỹ năng chuyên môn quan trọng hàng đầu mà Nhà quản trị CSDL bắt buộc phải thành thạo là gì?", "options": ["Thành thạo kỹ năng vẽ tranh đồ họa 3D.", "Thành thạo ngôn ngữ truy vấn SQL và am hiểu CSDL.", "Khả năng gõ bàn phím tốc ký cực nhanh.", "Kỹ năng biên tập video âm nhạc chuyên nghiệp."], "answer": 1, "topic": 5, "explain": "Ngôn ngữ SQL là công cụ giao tiếp tiêu chuẩn để DBA quản trị, truy vấn và tối ưu hóa hệ CSDL."}, {"q": "Vì sao nhu cầu tuyển dụng Nhà quản trị CSDL ngày càng tăng cao trong xã hội hiện đại?", "options": ["Do số lượng máy tính cá nhân giảm đi đáng kể.", "Do các tổ chức, doanh nghiệp chuyển đổi số và phát triển dữ liệu lớn.", "Do các phần mềm ứng dụng không cần dùng CSDL nữa.", "Do công việc DBA rất đơn giản không cần đào tạo."], "answer": 1, "topic": 5, "explain": "Chuyển đổi số làm bùng nổ dữ liệu lớn (Big Data); các cơ quan cần DBA để vận hành hệ thống thông tin an toàn."}, {"q": "Chứng chỉ quốc tế về quản trị CSDL nào sau đây uy tín trên thị trường lao động?", "options": ["Chứng chỉ Oracle Certified Professional (OCP).", "Bằng lái xe mô tô hạng A1.", "Chứng chỉ bơi lội cứu hộ.", "Chứng chỉ thợ hàn công nghiệp."], "answer": 0, "topic": 5, "explain": "Các chứng chỉ quản trị CSDL của Oracle, Microsoft, IBM được đánh giá rất cao trong ngành IT."}, {"q": "Một Nhà quản trị CSDL giỏi cần có thái độ học tập như thế nào?", "options": ["Dừng học ngay sau khi tốt nghiệp đại học.", "Tự học suốt đời để cập nhật các công nghệ CSDL mới.", "Chỉ sử dụng duy nhất một phiên bản phần mềm cũ.", "Tránh né các bài toán dữ liệu lớn phức tạp."], "answer": 1, "topic": 5, "explain": "Công nghệ thông tin biến đổi nhanh chóng, DBA phải có tinh thần tự học hỏi liên tục."}, {"q": "Đối tượng nào cần sử dụng các dịch vụ tư vấn và thiết kế CSDL chuyên nghiệp?", "options": ["Các doanh nghiệp thương mại điện tử, ngân hàng, bệnh viện, trường học quy mô lớn.", "Các trang trại chăn nuôi nhỏ lẻ không dùng máy tính.", "Cá nhân không sử dụng Internet.", "Cửa hàng bán vé số truyền thống thủ công."], "answer": 0, "topic": 5, "explain": "Các ngân hàng, bệnh viện, trường học và trang TMĐT xử lý khối lượng lớn dữ liệu nên cần hạ tầng CSDL chuyên nghiệp."}, {"q": "Hành vi nào sau đây gây mất an toàn dữ liệu nghiêm trọng do lỗi ý thức con người?", "options": ["Đặt mật khẩu tài khoản dễ đoán hoặc tiết lộ cho người khác.", "Định kỳ sao lưu CSDL ra ổ đĩa di động.", "Sử dụng bộ lưu điện UPS cho máy chủ.", "Bật nhật ký theo dõi theo thời gian thực."], "answer": 0, "topic": 5, "explain": "Ý thức người dùng kém (đặt mật khẩu yếu, chia sẻ mật khẩu) là kẽ hở lớn nhất gây rò rỉ dữ liệu."}, {"q": "Một học sinh muốn định hướng trở thành Nhà quản trị CSDL chuyên nghiệp trong tương lai nên chọn ngành học nào?", "options": ["Công nghệ thông tin, Hệ thống thông tin hoặc Khoa học dữ liệu.", "Ngành Sư phạm Âm nhạc.", "Ngành Nông lâm nghiệp.", "Ngành Chế biến thực phẩm."], "answer": 0, "topic": 5, "explain": "Các ngành Công nghệ thông tin, Hệ thống thông tin, Khoa học dữ liệu cung cấp nền tảng bài bản cho vị trí DBA."}, {"q": "Lĩnh vực nào sau đây ĐANG ứng dụng dữ liệu lớn (Big Data) và CSDL chuyên sâu?", "options": ["Hệ thống thanh toán tự động và phát hiện gian lận tài chính ngân hàng.", "Nấu ăn bằng bếp than thủ công.", "Trồng rau sạch không dùng máy móc.", "Biên soạn sách in trên giấy."], "answer": 0, "topic": 5, "explain": "Hệ thống tài chính ngân hàng phân tích Big Data thời gian thực để ngăn ngừa giao dịch lừa đảo."}, {"q": "Mô hình quản trị CSDL nào cho phép kết nối và xử lý dữ liệu qua nền tảng điện toán đám mây?", "options": ["DaaS (Database as a Service - CSDL như một dịch vụ).", "Sổ tay ghi chép bằng bút mực.", "Tệp văn bản offline lưu trên đĩa mềm.", "Bảng tin thông báo bằng giấy."], "answer": 0, "topic": 5, "explain": "DaaS cho phép khởi tạo, quản trị và mở rộng CSDL linh hoạt trên hạ tầng đám mây."}, {"q": "Để đảm bảo CSDL không bị ngắt quãng khi mất điện lưới máy chủ, giải pháp nào được DBA triển khai?", "options": ["Trang bị hệ thống Bộ lưu điện (UPS) và máy phát điện dự phòng.", "Đổi tên các bảng CSDL.", "Xóa bớt các bản ghi cũ.", "Tắt hoàn toàn máy chủ vào ban đêm."], "answer": 0, "topic": 5, "explain": "Trang bị UPS và máy phát điện đảm bảo hệ thống máy chủ CSDL vận hành 24/7 không bị gián đoạn."}, {"q": "Công cụ Log file (Tệp nhật ký) trong Hệ QTCSDL có vai trò gì với DBA?", "options": ["Ghi lại lịch sử mọi thao tác dữ liệu để theo dõi an toàn và khôi phục khi gặp sự cố.", "Tự động phát nhạc nền khi làm việc.", "Thay thế hoàn toàn bộ nhớ RAM.", "Sửa lỗi bàn phím máy tính."], "answer": 0, "topic": 5, "explain": "Log file lưu lại mọi giao dịch, giúp DBA kiểm vết an toàn và quay lùi (rollback) dữ liệu khi có sự cố."}, {"q": "Vấn đề nào sau đây là thách thức lớn nhất đối với các DBA trong kỷ nguyên Chuyển đổi số?", "options": ["Tốc độ tăng trưởng dữ liệu cực nhanh và rủi ro an ninh mạng phức tạp.", "Máy tính ngày càng có giá thành quá rẻ.", "Không có ai sử dụng phần mềm máy tính.", "Dữ liệu ngày càng ít đi."], "answer": 0, "topic": 5, "explain": "Dữ liệu bùng nổ theo cấp số nhân cùng các cuộc tấn công mạng nguy hiểm là thách thức lớn nhất cho DBA."}];
+
+const tfRaw = [{"type": "TF", "topic": 1, "q": "Khi tìm hiểu về lịch sử phát triển của hệ điều hành trên máy tính cá nhân và thiết bị di động, mỗi nhận định sau đây là Đúng hay Sai?", "items": [{"text": "MS-DOS sử dụng giao diện đồ họa với các biểu tượng trực quan.", "correct": false, "explain": "MS-DOS sử dụng giao diện dòng lệnh (CLI). Windows 1.0 phát hành năm 1985 mới có giao diện đồ họa."}, {"text": "Cơ chế Plug and Play giúp hệ điều hành tự nhận biết thiết bị ngoại vi khi kết nối.", "correct": true, "explain": "Đây là tính năng cốt lõi giúp kết nối thiết bị ngoại vi nhanh chóng."}, {"text": "LINUX là hệ điều hành mã nguồn đóng do hãng Microsoft độc quyền phát triển.", "correct": false, "explain": "LINUX là hệ điều hành mã nguồn mở phát triển bởi cộng đồng, khởi đầu bởi Linus Torvalds năm 1991."}, {"text": "Hệ điều hành di động (Android, iOS) ưu tiên giao diện cảm ứng và kết nối không dây.", "correct": true, "explain": "Đặc trưng nổi bật của di động là giao diện cảm ứng đa điểm và tích hợp nhiều tiện ích kết nối."}]}, {"type": "TF", "topic": 1, "q": "Về vai trò và mối quan hệ giữa Hệ điều hành, Phần cứng và Phần mềm ứng dụng, xét các phát biểu sau:", "items": [{"text": "Hệ điều hành đóng vai trò là môi trường trung gian giữa phần cứng và phần mềm ứng dụng.", "correct": true, "explain": "Hệ điều hành điều phối tài nguyên phần cứng cho phần mềm chạy."}, {"text": "Máy tính cá nhân hoàn toàn có thể vận hành các ứng dụng phức tạp mà không cần cài hệ điều hành.", "correct": false, "explain": "Máy tính bắt buộc phải cài hệ điều hành để quản lý tài nguyên và chạy ứng dụng."}, {"text": "Chức năng quản lý tệp và thư mục giúp tổ chức lưu trữ dữ liệu nề nếp trên đĩa cứng.", "correct": true, "explain": "Hệ thống tệp quản lý việc lưu trữ và truy xuất dữ liệu khoa học."}, {"text": "Mọi thiết bị điện gia dụng như lò vi sóng, nồi cơm điện đều bắt buộc phải cài hệ điều hành Windows.", "correct": false, "explain": "Các thiết bị nhỏ sử dụng vi điều khiển hoặc hệ điều hành nhúng riêng."}]}, {"type": "TF", "topic": 1, "q": "Trong thao tác sử dụng tiện ích của hệ điều hành Windows, các ý sau Đúng hay Sai?", "items": [{"text": "File Explorer là tiện ích giúp quản lý, xem, tạo mới và xóa các tệp tin, thư mục.", "correct": true, "explain": "File Explorer là trình quản lý hệ thống tệp tin tiêu chuẩn."}, {"text": "Mỗi cung ghi (sector) trên đĩa cứng HDD chứa dung lượng chuẩn là 1024 KB.", "correct": false, "explain": "Mỗi sector trên đĩa cứng HDD tiêu chuẩn chứa 512 byte dữ liệu."}, {"text": "Check Disk (Error Checking) giúp phát hiện và khắc phục các lỗi logic trên đĩa cứng.", "correct": true, "explain": "Check Disk kiểm tra tính toàn vẹn của hệ thống tệp và sửa lỗi logic."}, {"text": "Chức năng hợp mảnh (Defragment) có tác dụng tăng dung lượng lưu trữ vật lý của đĩa cứng.", "correct": false, "explain": "Hợp mảnh chỉ sắp xếp lại dữ liệu liên tục để tăng tốc đọc/ghi, không làm tăng dung lượng đĩa."}]}, {"type": "TF", "topic": 1, "q": "Khi quản lý hệ thống tệp tin trên máy tính cá nhân, xét các thao tác sau:", "items": [{"text": "Nhấn nút Delete sẽ xóa vĩnh viễn tệp tin khỏi đĩa cứng mà không thể khôi phục.", "correct": false, "explain": "Nhấn Delete mặc định đưa tệp vào Recycle Bin; nhấn Shift + Delete mới xóa vĩnh viễn."}, {"text": "Tổ hợp phím Ctrl + A giúp chọn toàn bộ các tệp tin và thư mục trong cửa sổ hiện tại.", "correct": true, "explain": "Ctrl + A là phím tắt chọn tất cả đối tượng."}, {"text": "Giữ phím Shift khi chọn tệp giúp chọn nhiều tệp nằm không liên tiếp nhau.", "correct": false, "explain": "Giữ Ctrl để chọn các tệp không liên tiếp; giữ Shift để chọn dải liên tiếp."}, {"text": "Giữ phím Ctrl và kéo thả tệp tin sang thư mục khác sẽ thực hiện thao tác sao chép (Copy).", "correct": true, "explain": "Thao tác Ctrl + Kéo thả thực hiện sao chép tệp."}]}, {"type": "TF", "topic": 1, "q": "Về phần mềm nguồn mở, phần mềm thương mại và giấy phép sử dụng, phát biểu nào Đúng hay Sai?", "items": [{"text": "Phần mềm thương mại là loại phần mềm được bán dưới dạng mã nguồn đóng để thu phí.", "correct": true, "explain": "Phần mềm thương mại giữ kín mã nguồn để bảo vệ bản quyền và thu phí."}, {"text": "Giấy phép công cộng GNU GPL cho phép người dùng tự do sửa đổi mã nguồn nhưng bắt buộc công khai mã nguồn cải tiến.", "correct": true, "explain": "Điều khoản quan trọng nhất của GNU GPL là duy trì tính mở của mã nguồn derivative."}, {"text": "Python, GIMP, Inkscape và OpenOffice là các ví dụ về phần mềm thương mại đắt tiền.", "correct": false, "explain": "Đây đều là các phần mềm nguồn mở hoặc miễn phí phổ biến."}, {"text": "Phần mềm chạy trên Internet (SaaS) bắt buộc người dùng phải tải về cài đặt trên ổ đĩa C mới dùng được.", "correct": false, "explain": "Phần mềm SaaS chạy trực tiếp trên trình duyệt web không cần cài đặt."}]}, {"type": "TF", "topic": 1, "q": "Khi so sánh phần mềm nguồn mở và phần mềm thương mại đóng gói:", "items": [{"text": "Phần mềm thương mại đóng gói có tính hoàn chỉnh cao và đáp ứng nhu cầu rộng rãi.", "correct": true, "explain": "Phần mềm thương mại thương mại hóa quy chuẩn đáp ứng nhu cầu chung."}, {"text": "Sử dụng phần mềm nguồn mở giúp doanh nghiệp hoàn toàn không kiểm soát được mã nguồn bên trong.", "correct": false, "explain": "Phần mềm nguồn mở cho phép xem và tự do kiểm soát, chỉnh sửa mã nguồn."}, {"text": "Các ứng dụng trực tuyến như Google Docs giúp người dùng làm việc mọi lúc mọi nơi chỉ cần có Internet.", "correct": true, "explain": "Ứng dụng web giúp làm việc linh hoạt trên nền tảng đám mây."}, {"text": "Phần mềm đặt hàng (may-đo) được thiết kế theo yêu cầu riêng của một cá nhân hay tổ chức cụ thể.", "correct": true, "explain": "Định nghĩa chuẩn của phần mềm đặt hàng (custom software)."}]}, {"type": "TF", "topic": 1, "q": "Xét các phát biểu về cấu tạo bên trong máy tính và bộ xử lý CPU:", "items": [{"text": "Bộ xử lý trung tâm CPU gồm hai phần chính là Bộ số học/logic (ALU) và Bộ điều khiển (CU).", "correct": true, "explain": "Hai thành phần cốt lõi của CPU."}, {"text": "Dữ liệu lưu trên thanh nhớ RAM sẽ được giữ lại an toàn ngay cả khi mất điện đột ngột.", "correct": false, "explain": "RAM là bộ nhớ bốc hơi (volatile), mất sạch dữ liệu khi mất điện."}, {"text": "Tần số xung nhịp 3.2 GHz nghĩa là CPU thực hiện 3.2 tỷ xung nhịp trong một giây.", "correct": true, "explain": "1 GHz = 1 tỷ xung điện nhịp mỗi giây."}, {"text": "Bộ nhớ ROM là bộ nhớ chỉ đọc, chứa các chương trình khởi động máy tính cố định.", "correct": true, "explain": "ROM (Read Only Memory) là bộ nhớ chỉ đọc, chứa firmware khởi động."}]}, {"type": "TF", "topic": 1, "q": "Về mạch logic và các cổng logic cơ bản trong CPU:", "items": [{"text": "Cổng AND có hai đầu vào và chỉ cho kết quả bằng 1 khi cả hai đầu vào đều bằng 1.", "correct": true, "explain": "Đặc tính phép toán logic AND."}, {"text": "Cổng NOT có hai đầu vào và một đầu ra đảo ngược tín hiệu.", "correct": false, "explain": "Cổng NOT chỉ có 1 đầu vào và 1 đầu ra (đảo ngược giá trị)."}, {"text": "Tất cả các mạch số trong máy tính đều có thể xây dựng từ các cổng AND, OR và NOT.", "correct": true, "explain": "AND, OR, NOT là bộ các cổng logic đầy đủ."}, {"text": "Phép cộng nhị phân 1 bit: 0 + 1 cho kết quả bằng 0 và số nhớ z = 1.", "correct": false, "explain": "0 + 1 = 1 (kết quả t = 1, số nhớ z = 0)."}]}, {"type": "TF", "topic": 1, "q": "Liên quan đến thiết bị vào - ra và cổng kết nối của máy tính:", "items": [{"text": "Độ phân giải của chuột máy tính được tính theo đơn vị dpi (dots per inch).", "correct": true, "explain": "dpi đo độ nhạy và số điểm ảnh chuột xác định trên 1 inch."}, {"text": "Cổng VGA hỗ trợ truyền đồng thời cả tín hiệu âm thanh kỹ thuật số và hình ảnh chất lượng cao.", "correct": false, "explain": "VGA chỉ truyền tín hiệu hình ảnh tương tự (analog), không truyền âm thanh."}, {"text": "Cổng HDMI truyền tín hiệu số bao gồm cả âm thanh và hình ảnh trên cùng một sợi cáp.", "correct": true, "explain": "HDMI là chuẩn truyền tín hiệu số đa phương tiện."}, {"text": "Kết nối không dây Bluetooth chỉ hoạt động hiệu quả ở khoảng cách ngắn (dưới 10 mét).", "correct": true, "explain": "Bluetooth là chuẩn mạng cá nhân không dây cự ly ngắn."}]}, {"type": "TF", "topic": 2, "q": "Nhận định về dịch vụ lưu trữ đám mây và chia sẻ tệp tin trực tuyến:", "items": [{"text": "Google Drive, OneDrive và Dropbox là các dịch vụ lưu trữ trực tuyến phổ biến.", "correct": true, "explain": "Đây là các nền tảng lưu trữ đám mây hàng đầu."}, {"text": "Quyền 'Người chỉnh sửa' (Editor) cho phép người nhận thay đổi nội dung, thêm hoặc xóa tệp tin.", "correct": true, "explain": "Editor có quyền hạn cao nhất đối với tài liệu."}, {"text": "Lưu trữ tệp tin trên đĩa trực tuyến khiến người dùng không thể làm việc nhóm cùng lúc.", "correct": false, "explain": "Lưu trữ đám mây tối ưu cho cộng tác làm việc nhóm thời gian thực."}, {"text": "Khi chia sẻ tệp, bạn không thể hủy bỏ quyền truy cập của người khác sau khi đã gửi link.", "correct": false, "explain": "Chủ sở hữu có thể hủy bỏ hoặc thay đổi chế độ chia sẻ bất kỳ lúc nào."}]}, {"type": "TF", "topic": 2, "q": "Bạn Nam lập kế hoạch làm bài tập lớn nhóm trên Google Drive, xét các thao tác:", "items": [{"text": "Tạo một thư mục chung có tên 'Bai_Tap_Nhom_11' và tải các tài liệu lên đó.", "correct": true, "explain": "Thao tác quản lý tệp chuẩn trên Google Drive."}, {"text": "Chia sẻ quyền 'Người chỉnh sửa' cho công khai bất kỳ ai có liên kết.", "correct": false, "explain": "Cấp quyền chỉnh sửa công khai rất dễ bị kẻ xấu phá hoại dữ liệu."}, {"text": "Chỉ chia sẻ quyền chỉnh sửa cho các địa chỉ email của các bạn trong nhóm.", "correct": true, "explain": "Đảm bảo tính bảo mật và đúng đối tượng làm việc."}, {"text": "Chia sẻ quyền 'Người nhận xét' cho giáo viên để nhận góp ý.", "correct": true, "explain": "Giúp giáo viên ghi chú nhận xét mà không sửa nhầm nội dung."}]}, {"type": "TF", "topic": 2, "q": "Về phương pháp và thủ thuật tìm kiếm thông tin trên Internet:", "items": [{"text": "Đặt từ khóa trong dấu nháy kép \"...\" giúp tìm chính xác cụm từ không bị tách rời.", "correct": true, "explain": "Dấu nháy kép buộc máy tìm kiếm giữ nguyên cụm từ."}, {"text": "Cú pháp filetype:pdf giúp lọc các kết quả tìm kiếm dưới dạng tệp văn bản PDF.", "correct": true, "explain": "Lọc đúng định dạng tệp tin cần tìm."}, {"text": "Sử dụng máy tìm kiếm bằng giọng nói bắt buộc máy tính phải có thiết bị thu âm Micro.", "correct": true, "explain": "Cần micro để thu âm giọng nói người dùng."}, {"text": "Mọi thông tin tìm thấy trên mạng Internet đều hoàn toàn chính xác và đáng tin cậy 100%.", "correct": false, "explain": "Thông tin trên mạng đa dạng, cần kiểm chứng nguồn uy tín."}]}, {"type": "TF", "topic": 2, "q": "Muốn tìm kiếm thông báo tuyển sinh năm 2024 của Đại học Bách Khoa dạng file .pdf:", "items": [{"text": "Gõ cụm từ: tuyển sinh đại học bách khoa sẽ chỉ trả về file PDF.", "correct": false, "explain": "Nếu không dùng filetype:pdf máy sẽ trả về kết quả trang web thông thường."}, {"text": "Gõ cú pháp: \"tuyển sinh 2024\" \"đại học Bách Khoa\" filetype:pdf mang lại kết quả chuẩn xác nhất.", "correct": true, "explain": "Cú pháp kết hợp dấu nháy kép và filetype:pdf tối ưu nhất."}, {"text": "Gõ từ khóa có dấu luôn cho kết quả tìm kiếm chính xác hơn không dấu.", "correct": true, "explain": "Từ khóa tiếng Việt có dấu giúp máy thu hẹp phạm vi chính xác hơn."}, {"text": "Không thể tìm kiếm được tệp PDF trên Google.", "correct": false, "explain": "Google hỗ trợ tìm kiếm hầu hết các định dạng tệp thông dụng."}]}, {"type": "TF", "topic": 2, "q": "Sử dụng các tính năng nâng cao của Thư điện tử (Gmail) và Mạng xã hội:", "items": [{"text": "Nhãn (Label) trong Gmail giúp phân loại và sắp xếp thư điện tử ngăn nắp.", "correct": true, "explain": "Chức năng quản lý hộp thư bằng Nhãn."}, {"text": "Một thư điện tử trong Gmail chỉ có thể gán duy nhất một Nhãn duy nhất.", "correct": false, "explain": "Một email có thể gán đồng thời nhiều Nhãn khác nhau."}, {"text": "Fanpage trên Facebook là kênh thông tin dành cho các tổ chức, doanh nghiệp, danh nhân.", "correct": true, "explain": "Đặc điểm của trang Fanpage."}, {"text": "Cài đặt riêng tư trên Facebook cho phép người dùng ẩn bài viết khỏi những người không muốn.", "correct": true, "explain": "Chức năng tùy chỉnh quyền riêng tư cá nhân."}]}, {"type": "TF", "topic": 2, "q": "Để quản lý hiệu quả hộp thư Gmail học tập cá nhân:", "items": [{"text": "Tạo các nhãn như 'Tin_Hoc_11', 'Toan_11', 'Lich_Thi' để phân loại thư đến.", "correct": true, "explain": "Cách tổ chức hộp thư khoa học."}, {"text": "Đánh dấu sao màu vàng cho các thư thông báo thời gian nộp bài tập quan trọng.", "correct": true, "explain": "Giúp tra cứu thư quan trọng nhanh chóng."}, {"text": "Xóa nhãn 'Tin_Hoc_11' sẽ làm xóa vĩnh viễn toàn bộ thư thuộc nhãn đó khỏi hộp thư.", "correct": false, "explain": "Xóa nhãn chỉ gỡ bỏ nhãn khỏi thư, thư vẫn nằm trong Hộp thư đến hoặc Tất cả thư."}, {"text": "Nên mở tất cả các tệp đính kèm gửi từ các địa chỉ email lạ không rõ nguồn gốc.", "correct": false, "explain": "Tệp đính kèm lạ nguy cơ chứa mã độc, virus gây hại máy tính."}]}, {"type": "TF", "topic": 2, "q": "Khi quản lý tài khoản mạng xã hội cá nhân:", "items": [{"text": "Bật tính năng phê duyệt gắn thẻ giúp ngăn chặn quảng cáo rác xuất hiện trên trang cá nhân.", "correct": true, "explain": "Biện pháp kiểm soát dòng thời gian cá nhân."}, {"text": "Đăng tải mọi thông tin riêng tư như số CCCD, địa chỉ nhà lên chế độ Công khai.", "correct": false, "explain": "Gây rủi ro lộ lọt thông tin cá nhân và bị kẻ xấu lợi dụng."}, {"text": "Tùy chọn 'Bạn bè ngoại trừ...' giúp ẩn bài viết với một số người cụ thể.", "correct": true, "explain": "Tính năng phân quyền xem bài viết."}, {"text": "Có thể tự do hủy gắn thẻ (untag) bản thân khỏi các bài viết của người khác.", "correct": true, "explain": "Người dùng có quyền gỡ tag bản thân khỏi bài viết."}]}, {"type": "TF", "topic": 3, "q": "Nhận biết các dạng lừa đảo phổ biến trên không gian mạng hiện nay:", "items": [{"text": "Lừa đảo qua tin nhắn thông báo trúng thưởng quà tặng giá trị cao yêu cầu nạp phí.", "correct": true, "explain": "Hình thức lừa đảo tài chính phổ biến."}, {"text": "Giả danh nhân viên cơ quan công an gọi điện đe dọa yêu cầu chuyển tiền vào tài khoản lạ.", "correct": true, "explain": "Chiêu trò giả danh công an lừa đảo."}, {"text": "Tạo lập trang web giả mạo giao diện trang thương mại điện tử uy tín để chiếm đoạt tài khoản.", "correct": true, "explain": "Kỹ thuật Phishing tạo web giả mạo."}, {"text": "Tất cả các tin nhắn yêu cầu chuyển tiền khẩn cấp từ người thân đều hoàn toàn đáng tin.", "correct": false, "explain": "Cần kiểm tra kỹ vì tài khoản người thân có thể bị hack."}]}, {"type": "TF", "topic": 3, "q": "Ba nguyên tắc phòng tránh lừa đảo trên không gian số bao gồm:", "items": [{"text": "Nguyên tắc 1: Hãy chậm lại (Slow down) – giữ bình tĩnh không chuyển tiền gấp.", "correct": true, "explain": "Tránh sập bẫy tâm lý khẩn cấp của kẻ lừa đảo."}, {"text": "Nguyên tắc 2: Kiểm tra ngay (Check) – gọi điện thoại xác minh lại thông tin.", "correct": true, "explain": "Xác minh danh tính trực tiếp."}, {"text": "Nguyên tắc 3: Dừng lại, không gửi (Stop, don't send) – tuyệt đối không chuyển tiền khi nghi ngờ.", "correct": true, "explain": "Hành động kiên quyết ngắt giao dịch lừa đảo."}, {"text": "Gửi ngay mã OTP cho đối phương để kiểm tra giao dịch.", "correct": false, "explain": "Mã OTP tuyệt đối không chia sẻ cho bất kỳ ai."}]}, {"type": "TF", "topic": 3, "q": "Bộ Quy tắc ứng xử trên mạng xã hội nêu rõ các quy tắc ứng xử chung:", "items": [{"text": "Quy tắc Tôn trọng, tuân thủ pháp luật.", "correct": true, "explain": "Quy tắc bắt buộc đối với mọi công dân số."}, {"text": "Quy tắc Lành mạnh.", "correct": true, "explain": "Đảm bảo môi trường mạng văn minh."}, {"text": "Quy tắc An toàn, bảo mật thông tin.", "correct": true, "explain": "Bảo vệ an toàn thông tin cá nhân và tổ chức."}, {"text": "Được tự do nhạo báng, xúc phạm danh dự của người khác.", "correct": false, "explain": "Cấm tuyệt đối hành vi xúc phạm danh dự người khác."}]}, {"type": "TF", "topic": 3, "q": "Một học sinh thấy bạn bè chia sẻ tin đồn thất thiệt về việc học sinh được nghỉ học dài hạn:", "items": [{"text": "Chia sẻ tin đồn đó lên trang cá nhân ngay để mọi người cùng biết.", "correct": false, "explain": "Hành vi lan truyền tin giả vi phạm pháp luật."}, {"text": "Tra cứu thông tin chính thức trên cổng thông tin điện tử của Sở Giáo dục và Đào tạo.", "correct": true, "explain": "Thao tác kiểm chứng nguồn tin chính thống."}, {"text": "Khuyên bạn bè gỡ bỏ bài viết thông tin sai sự thật.", "correct": true, "explain": "Thể hiện văn hóa và trách nhiệm công dân số."}, {"text": "Báo cáo (Report) bài viết vi phạm cho quản trị viên mạng xã hội.", "correct": true, "explain": "Hành động tích cực dọn dẹp tin giả."}]}, {"type": "TF", "topic": 4, "q": "Đối với các bài toán quản lý thông tin trong thực tế:", "items": [{"text": "Công việc quản lý yêu cầu phải lưu trữ dữ liệu và khai thác thông tin.", "correct": true, "explain": "Nhiệm vụ cốt lõi của mọi bài toán quản lý."}, {"text": "Cập nhật dữ liệu bao gồm ba thao tác chính: Thêm, Xóa, Sửa đổi dữ liệu.", "correct": true, "explain": "Ba thao tác cập nhật cơ bản."}, {"text": "Lập danh sách học sinh có điểm trung bình từ 8.0 trở lên thuộc thao tác Cập nhật.", "correct": false, "explain": "Đây là thao tác Truy xuất/Lọc dữ liệu."}, {"text": "Quản lý bằng sổ sách giấy truyền thống vẫn đáp ứng tốt CSDL khổng lồ của ngân hàng.", "correct": false, "explain": "Sổ sách giấy không thể đáp ứng quy mô và tốc độ của dữ liệu ngân hàng."}]}, {"type": "TF", "topic": 4, "q": "Xét việc chuyển đổi từ quản lý thủ công sang quản lý bằng CSDL trên máy tính:", "items": [{"text": "Giúp giảm thiểu công sức chép tay và hạn chế tối đa sai sót dữ liệu.", "correct": true, "explain": "Ưu điểm của tin học hóa bài toán quản lý."}, {"text": "Việc tìm kiếm thông tin khách hàng diễn ra tức thì chỉ trong vài giây.", "correct": true, "explain": "Tốc độ truy xuất dữ liệu cực nhanh trên máy tính."}, {"text": "Không cho phép xuất dữ liệu thành các bảng biểu tổng hợp.", "correct": false, "explain": "Hệ CSDL hỗ trợ lập các báo cáo tổng hợp linh hoạt."}, {"text": "Giúp khắc phục hiện tượng mất nhất quán dữ liệu giữa các phòng ban.", "correct": true, "explain": "CSDL tập trung giúp đồng bộ dữ liệu."}]}, {"type": "TF", "topic": 4, "q": "Về khái niệm CSDL và các thuộc tính cơ bản của CSDL:", "items": [{"text": "CSDL là tập hợp dữ liệu có liên quan, lưu trữ có tổ chức trên máy tính.", "correct": true, "explain": "Định nghĩa chuẩn của CSDL."}, {"text": "Tính cấu trúc thể hiện dữ liệu được lưu dưới dạng các bảng chứa các hàng và cột.", "correct": true, "explain": "Cấu trúc dữ liệu dạng bảng quan hệ."}, {"text": "Tính dư thừa là thuộc tính bắt buộc CSDL phải lưu một dữ liệu ở nhiều bảng.", "correct": false, "explain": "Tổ chức CSDL phải hạn chế dư thừa dữ liệu."}, {"text": "Tính bảo mật và an toàn đảm bảo CSDL chống lại các truy cập trái phép.", "correct": true, "explain": "Đảm bảo tính bảo mật CSDL."}]}, {"type": "TF", "topic": 4, "q": "Trong CSDL quản lý điểm học sinh, nếu giáo viên sửa điểm môn Toán của học sinh ở bảng môn học nhưng bảng tổng hợp lớp không tự cập nhật theo:", "items": [{"text": "Hiện tượng này gọi là mất nhất quán dữ liệu.", "correct": true, "explain": "Dữ liệu ở 2 nơi mâu thuẫn nhau gây mất nhất quán."}, {"text": "Dư thừa dữ liệu dẫn đến nguy cơ mất nhất quán.", "correct": true, "explain": "Dư thừa dữ liệu dẫn đến nguy cơ mất nhất quán."}, {"text": "Tổ chức CSDL chuẩn hóa sẽ giúp ngăn ngừa tình trạng này.", "correct": true, "explain": "CSDL chuẩn hóa ngăn ngừa trùng lặp dữ liệu."}, {"text": "Đây là biểu hiện của tính độc lập dữ liệu.", "correct": false, "explain": "Đây là lỗi mâu thuẫn dữ liệu, không phải tính độc lập."}]}, {"type": "TF", "topic": 4, "q": "Về Hệ quản trị cơ sở dữ liệu (Hệ QTCSDL - DBMS):", "items": [{"text": "Hệ QTCSDL là phần mềm chuyên dùng để quản trị CSDL.", "correct": true, "explain": "Định nghĩa Hệ QTCSDL."}, {"text": "MySQL, SQL Server, Oracle là các Hệ QTCSDL phổ biến.", "correct": true, "explain": "Các phần mềm Hệ QTCSDL phổ biến."}, {"text": "Bảo mật và phân quyền không nằm trong chức năng của Hệ QTCSDL.", "correct": false, "explain": "Bảo mật và phân quyền là chức năng cốt lõi của Hệ QTCSDL."}, {"text": "Một Hệ CSDL hoàn chỉnh gồm CSDL, Hệ QTCSDL và phần mềm ứng dụng.", "correct": true, "explain": "Ba thành phần tạo nên một Hệ CSDL hoàn chỉnh."}]}, {"type": "TF", "topic": 4, "q": "So sánh kiến trúc CSDL Tập trung và Phân tán:", "items": [{"text": "CSDL tập trung lưu trữ toàn bộ dữ liệu trên một máy chủ trung tâm.", "correct": true, "explain": "Đặc điểm của CSDL tập trung."}, {"text": "CSDL phân tán lưu trữ dữ liệu rải rác ở nhiều vị trí địa lý khác nhau.", "correct": true, "explain": "Đặc điểm của CSDL phân tán."}, {"text": "CSDL phân tán đơn giản hơn CSDL tập trung trong việc đồng bộ dữ liệu.", "correct": false, "explain": "CSDL phân tán phức tạp hơn nhiều về mặt đồng bộ dữ liệu."}, {"text": "Access thường được dùng cho bài toán CSDL cá nhân nhỏ lẻ.", "correct": true, "explain": "Access dùng cho ứng dụng nhỏ, cá nhân."}]}, {"type": "TF", "topic": 4, "q": "Về các thuật ngữ trong CSDL quan hệ:", "items": [{"text": "Bảng (Table) chứa các hàng đại diện cho bản ghi và các cột đại diện cho trường.", "correct": true, "explain": "Cấu trúc cơ bản của bảng quan hệ."}, {"text": "Mỗi trường (Field) trong bảng chứa thông tin của một thuộc tính đối tượng.", "correct": true, "explain": "Khái niệm trường trong CSDL."}, {"text": "Khóa chính (Primary Key) có thể nhận giá trị rỗng (NULL).", "correct": false, "explain": "Khóa chính bắt buộc phải có giá trị (NOT NULL) và duy nhất."}, {"text": "Một bảng CSDL quan hệ có thể chứa nhiều khóa ngoài.", "correct": true, "explain": "Một bảng có thể tham chiếu đến nhiều bảng khác nhau nên có nhiều khóa ngoài."}]}, {"type": "TF", "topic": 4, "q": "Cho mô hình CSDL quản lý bán hàng gồm bảng KHACHHANG (Khóa chính MaKH) và bảng HOADON (Khóa chính MaHD, Khóa ngoài MaKH):", "items": [{"text": "Trường MaKH trong bảng HOADON giúp liên kết hóa đơn với khách hàng mua.", "correct": true, "explain": "Khóa ngoài liên kết hóa đơn với khách hàng."}, {"text": "Một khách hàng có thể có nhiều hóa đơn mua hàng trong bảng HOADON.", "correct": true, "explain": "Quan hệ một - nhiều giữa khách hàng và hóa đơn."}, {"text": "Giá trị MaKH nhập vào bảng HOADON phải tồn tại trước trong bảng KHACHHANG.", "correct": true, "explain": "Ràng buộc khóa ngoài (Integrity Constraint)."}, {"text": "Xóa bảng KHACHHANG sẽ không ảnh hưởng gì đến bảng HOADON.", "correct": false, "explain": "Xóa bảng cha sẽ vi phạm liên kết khóa với bảng con."}]}, {"type": "TF", "topic": 4, "q": "Về ngôn ngữ truy vấn có cấu trúc SQL:", "items": [{"text": "SQL là ngôn ngữ chuẩn dùng để thao tác với các CSDL quan hệ.", "correct": true, "explain": "SQL là ngôn ngữ chuẩn dùng để thao tác với các CSDL quan hệ."}, {"text": "Câu lệnh CREATE TABLE thuộc nhóm ngôn ngữ định nghĩa dữ liệu (DDL).", "correct": true, "explain": "Câu lệnh CREATE TABLE thuộc nhóm ngôn ngữ định nghĩa dữ liệu (DDL)."}, {"text": "Câu lệnh SELECT dùng để cập nhật dữ liệu mới vào bảng.", "correct": false, "explain": "SELECT dùng để truy xuất/tìm kiếm, cập nhật dùng UPDATE."}, {"text": "Mệnh đề ORDER BY dùng để sắp xếp kết quả truy vấn.", "correct": true, "explain": "Mệnh đề ORDER BY dùng để sắp xếp kết quả truy vấn."}]}, {"type": "TF", "topic": 4, "q": "Xét câu lệnh SQL: SELECT HoTen, Lop FROM HOCSINH WHERE Lop = '11A1';", "items": [{"text": "HOCSINH là tên của bảng dữ liệu cần truy vấn.", "correct": true, "explain": "HOCSINH là tên của bảng dữ liệu cần truy vấn."}, {"text": "HoTen, Lop là danh sách các trường dữ liệu muốn hiển thị ở kết quả.", "correct": true, "explain": "HoTen, Lop là danh sách các trường dữ liệu muốn hiển thị ở kết quả."}, {"text": "Kết quả trả về toàn bộ học sinh của tất cả các lớp trong trường.", "correct": false, "explain": "Chỉ trả về học sinh thuộc lớp 11A1."}, {"text": "Có thể thay Lop = '11A1' bằng Lop LIKE '11A1'.", "correct": true, "explain": "LIKE '11A1' kết quả tương đương = '11A1'."}]}, {"type": "TF", "topic": 4, "q": "Cho hai bảng NHACSI (idNhacsi, tenNhacsi) và BANTHUAM (idBanthuam, tenBanthuam, idNhacsi). Muốn lấy tên bản thu âm kèm tên nhạc sĩ sáng tác:", "items": [{"text": "Cần sử dụng mệnh đề INNER JOIN để liên kết hai bảng qua trường idNhacsi.", "correct": true, "explain": "Truy vấn liên kết 2 bảng qua khóa chính - khóa ngoài."}, {"text": "Cú pháp đúng: SELECT BANTHUAM.tenBanthuam, NHACSI.tenNhacsi FROM BANTHUAM INNER JOIN NHACSI ON BANTHUAM.idNhacsi = NHACSI.idNhacsi;", "correct": true, "explain": "Cú pháp chuẩn SQL liên kết bảng."}, {"text": "Không thể liên kết hai bảng vì tên bản thu âm và tên nhạc sĩ nằm ở hai bảng khác nhau.", "correct": false, "explain": "Mệnh đề JOIN sinh ra chính để giải quyết bài toán truy vấn từ nhiều bảng."}, {"text": "Lệnh DELETE FROM BANTHUAM; sẽ xóa cấu trúc bảng BANTHUAM khỏi CSDL.", "correct": false, "explain": "DELETE FROM chỉ xóa toàn bộ dữ liệu dòng, không xóa cấu trúc bảng (muốn xóa bảng dùng DROP TABLE)."}]}, {"type": "TF", "topic": 4, "q": "Về công tác bảo mật và an toàn CSDL:", "items": [{"text": "Bảo mật CSDL bao gồm việc phân quyền truy cập và bảo vệ mật khẩu tài khoản.", "correct": true, "explain": "Các biện pháp bảo mật cốt lõi."}, {"text": "Sao lưu dữ liệu định kỳ (Backup) giúp khôi phục lại hệ thống khi gặp sự cố phần cứng.", "correct": true, "explain": "Giải pháp an toàn dữ liệu dự phòng."}, {"text": "Tài khoản Admin có quyền hạn ngang bằng với tài khoản Guest trong Hệ QTCSDL.", "correct": false, "explain": "Admin có quyền tối cao, Guest có quyền hạn hạn chế nhất."}, {"text": "File nhật ký hệ thống (Log file) lưu lại vết các thao tác dữ liệu để phục hồi khi lỗi.", "correct": true, "explain": "Vai trò của log file trong CSDL."}]}, {"type": "TF", "topic": 4, "q": "Các nguy cơ gây mất an toàn dữ liệu và giải pháp khắc phục:", "items": [{"text": "Sự cố mất điện đột ngột có thể làm hỏng tệp CSDL đang ghi dở.", "correct": true, "explain": "Nguy cơ từ nguồn điện."}, {"text": "Trang bị Bộ lưu điện (UPS) giúp máy chủ tiếp tục hoạt động khi điện lưới bị ngắt.", "correct": true, "explain": "Giải pháp bảo vệ nguồn điện cho máy chủ."}, {"text": "Không bao giờ cần khôi phục (Restore) CSDL từ bản sao lưu.", "correct": false, "explain": "Khi hệ thống gặp sự cố nặng, khôi phục từ bản sao lưu là giải pháp khôi phục duy nhất."}, {"text": "Chính sách bảo mật CSDL cần quy định rõ trách nhiệm của từng người dùng.", "correct": true, "explain": "Yếu tố con người và chính sách an toàn thông tin."}]}, {"type": "TF", "topic": 4, "q": "Hệ thống CSDL thư viện trực tuyến phân thành các nhóm tài khoản: Bạn đọc, Nhận trả sách, Quản trị viên:", "items": [{"text": "Nhóm 'Bạn đọc' chỉ nên cấp quyền Xem (SELECT) danh mục sách.", "correct": true, "explain": "Đảm bảo độc giả chỉ tra cứu, không sửa dữ liệu sách."}, {"text": "Nhóm 'Nhận trả sách' cần cấp quyền Thêm, Sửa (INSERT, UPDATE) trên bảng mượn trả.", "correct": true, "explain": "Thủ thư cần ghi nhận lượt mượn/trả sách."}, {"text": "Cấp quyền Xóa CSDL (DROP DATABASE) cho nhóm 'Bạn đọc' để nâng cao trải nghiệm.", "correct": false, "explain": "Cấp quyền xóa CSDL cho độc giả nguy cơ phá hoại toàn bộ hệ thống."}, {"text": "Tài khoản 'Quản trị viên' giữ quyền cao nhất quản lý tài khoản thủ thư.", "correct": true, "explain": "Phân quyền quản trị chính xác."}]}, {"type": "TF", "topic": 4, "q": "Cho bảng SACH (MaSach, TenSach, GiaBan, SoLuong). Muốn cập nhật giảm giá 10% cho tất cả các sách có giá bán lớn hơn 100.000 VNĐ:", "items": [{"text": "Cần sử dụng câu lệnh UPDATE SACH SET GiaBan = GiaBan * 0.9 WHERE GiaBan > 100000;", "correct": true, "explain": "Cú pháp giảm giá 10% (nhân 0.9) chuẩn SQL."}, {"text": "Lệnh SELECT * FROM SACH WHERE GiaBan > 100000; sẽ tự động thực hiện việc giảm giá.", "correct": false, "explain": "Lệnh SELECT chỉ xem dữ liệu, không làm thay đổi giá trị trong CSDL."}, {"text": "Mệnh đề WHERE GiaBan > 100000 lọc chính xác danh sách sách thuộc diện giảm giá.", "correct": true, "explain": "Mệnh đề WHERE xác định phạm vi bản ghi được cập nhật."}, {"text": "Nếu quên mệnh đề WHERE, tất cả các cuốn sách trong bảng SACH đều sẽ bị giảm giá 10%.", "correct": true, "explain": "Lệnh UPDATE không có WHERE sẽ áp dụng cho toàn bộ các dòng trong bảng."}]}, {"type": "TF", "topic": 4, "q": "Khi tạo lập cấu trúc bảng CSDL quan hệ trong Hệ QTCSDL:", "items": [{"text": "Bắt buộc phải chỉ định kiểu dữ liệu phù hợp cho từng trường.", "correct": true, "explain": "Mỗi trường trong bảng quan hệ cần xác định rõ miền giá trị và kiểu dữ liệu."}, {"text": "Một bảng có thể không khai báo bất kỳ trường nào vẫn lưu được dữ liệu.", "correct": false, "explain": "Bảng bắt buộc phải được khai báo các cột (trường) trước khi chèn bản ghi."}, {"text": "Khóa chính giúp đảm bảo các bản ghi trong bảng không bị trùng lặp hoàn toàn.", "correct": true, "explain": "Tính duy nhất của khóa chính phân biệt từng dòng dữ liệu."}, {"text": "Có thể tạo liên kết giữa hai bảng không có bất kỳ trường chung nào.", "correct": false, "explain": "Mối quan hệ liên kết bảng thiết lập dựa trên trường chung (Khóa ngoài - Khóa chính)."}]}, {"type": "TF", "topic": 5, "q": "Về vai trò và nhiệm vụ của Nhà quản trị CSDL (DBA):", "items": [{"text": "DBA đảm bảo CSDL hoạt động thông suốt, an toàn và tối ưu.", "correct": true, "explain": "Nhiệm vụ kỹ thuật chính của DBA."}, {"text": "DBA thực hiện sao lưu và khôi phục CSDL định kỳ.", "correct": true, "explain": "Nhiệm vụ bảo vệ CSDL."}, {"text": "DBA không cần hiểu biết về ngôn ngữ SQL.", "correct": false, "explain": "DBA là chuyên gia phần mềm CSDL trình độ cao."}, {"text": "DBA phối hợp với lập trình viên ứng dụng để tối ưu truy vấn.", "correct": true, "explain": "Sự phối hợp trong quản trị hệ thống."}]}, {"type": "TF", "topic": 5, "q": "Về năng lực và phẩm chất cần có của Nhà quản trị CSDL:", "items": [{"text": "Thành thạo ngôn ngữ SQL và am hiểu Hệ QTCSDL.", "correct": true, "explain": "SQL là công cụ làm việc trực tiếp của DBA."}, {"text": "Cẩn thận, tỉ mỉ, có tư duy logic tốt.", "correct": true, "explain": "Phẩm chất quan trọng hàng đầu của DBA."}, {"text": "Không cần tự học cập nhật công nghệ mới.", "correct": false, "explain": "Công nghệ CSDL thay đổi nhanh chóng, tự học là năng lực cốt lõi."}, {"text": "Am hiểu kiến thức mạng và an toàn thông tin.", "correct": true, "explain": "Kiến thức bổ trợ quan trọng cho DBA."}]}, {"type": "TF", "topic": 5, "q": "Cơ hội nghề nghiệp và thị trường lao động đối với ngành quản trị CSDL:", "items": [{"text": "Mọi ngân hàng, bệnh viện, doanh nghiệp lớn đều cần DBA.", "correct": true, "explain": "Mọi đơn vị có CSDL lớn đều tuyển dụng DBA."}, {"text": "Nhu cầu DBA bùng nổ cùng làn sóng chuyển đổi số.", "correct": true, "explain": "E-commerce xử lý dữ liệu khổng lồ cần DBA vận hành."}, {"text": "Chứng chỉ quốc tế OCP, Microsoft giúp DBA tăng cơ hội việc làm.", "correct": true, "explain": "Chứng chỉ quốc tế khẳng định năng lực chuyên môn."}, {"text": "Hiện nay các công ty không còn nhu cầu tuyển dụng DBA nữa.", "correct": false, "explain": "Nhu cầu DBA đang tăng cao cùng làn sóng chuyển đổi số."}]}, {"type": "TF", "topic": 5, "q": "Một học sinh muốn định hướng trở thành Nhà quản trị CSDL chuyên nghiệp trong tương lai:", "items": [{"text": "Nên theo học các ngành Đại học như Công nghệ thông tin, Hệ thống thông tin, Khoa học dữ liệu.", "correct": true, "explain": "Các ngành đào tạo nền tảng bài bản cho DBA."}, {"text": "Cần rèn luyện tư duy phân tích, tính kiên trì và cẩn thận ngay từ khi học phổ thông.", "correct": true, "explain": "Phẩm chất cần rèn luyện sớm."}, {"text": "Tập trung học tốt môn Tin học lớp 11, đặc biệt là phần CSDL quan hệ và ngôn ngữ SQL.", "correct": true, "explain": "Nguồn kiến thức cơ sở quan trọng."}, {"text": "Chỉ cần học gõ bàn phím thật nhanh là đủ trở thành DBA giỏi mà không cần học CSDL.", "correct": false, "explain": "Gõ phím nhanh không thay thế được kiến thức chuyên sâu về CSDL."}]}];
+
+let questions = [];
+let currentIndex = 0;
+let userAnswers = [];
+let isSubmitted = false;
+let timerInterval = null;
+let timeLeft = 30 * 60; // 30 phút
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function initQuiz() {
+  // 1. Lấy ngẫu nhiên 24 câu trắc nghiệm từ bộ câu hỏi 140 câu
+  let mcPool = JSON.parse(JSON.stringify(mcRaw));
+  shuffleArray(mcPool);
+  let pickedMC = mcPool.slice(0, 24);
+
+  // Đảo phương án cho từng câu trắc nghiệm
+  pickedMC.forEach(q => {
+    let opts = q.options.map((opt, idx) => ({ text: opt, isCorrect: idx === q.answer }));
+    shuffleArray(opts);
+    q.options = opts.map(o => o.text);
+    q.answer = opts.findIndex(o => o.isCorrect);
+  });
+
+  // 2. Lấy ngẫu nhiên 4 câu Đúng/Sai từ bộ 40 câu
+  let tfPool = JSON.parse(JSON.stringify(tfRaw));
+  shuffleArray(tfPool);
+  let pickedTF = tfPool.slice(0, 4);
+
+  // Ghép lại thành đề thi chuẩn 28 câu (24 MC + 4 TF)
+  questions = [...pickedMC, ...pickedTF];
+
+  // Khởi tạo mảng lưu đáp án học sinh
+  userAnswers = questions.map(q => q.type === 'TF' ? [null, null, null, null] : null);
+
+  document.getElementById("qTotal").innerText = questions.length;
+  renderGrid();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      alert("⏰ Đã hết thời gian 30 phút làm bài! Hệ thống tự động thu bài.");
+      submitQuiz();
+      return;
+    }
+    timeLeft--;
+    const mins = Math.floor(timeLeft / 60);
+    const secs = timeLeft % 60;
+    document.getElementById("timerDisplay").innerText = 
+      `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  }, 1000);
+}
+
+function renderQuestion(index) {
+  currentIndex = index;
+  document.getElementById("qIndex").innerText = index + 1;
+  const q = questions[index];
+
+  const topicName = topicMap[q.topic] || ("Chủ đề " + q.topic);
+  const sectionLabel = q.type === 'TF' ? 
+    "Phần II: Câu hỏi Đúng / Sai (4.0 điểm)" : 
+    "Phần I: Câu hỏi Trắc nghiệm 4 lựa chọn (6.0 điểm)";
+
+  document.getElementById("qBadge").innerText = sectionLabel + " • " + topicName;
+  document.getElementById("qTitle").innerText = `Câu ${index + 1}: ${q.q}`;
+
+  const mcBlock = document.getElementById("mcOptionsBlock");
+  const tfBlock = document.getElementById("tfTableBlock");
+  const explainBox = document.getElementById("explainBox");
+
+  if (q.type !== 'TF') {
+    mcBlock.style.display = "flex";
+    tfBlock.style.display = "none";
+    renderMCOptions(q, index);
+  } else {
+    mcBlock.style.display = "none";
+    tfBlock.style.display = "block";
+    renderTFRows(q, index);
+  }
+
+  if (isSubmitted) {
+    explainBox.style.display = "block";
+    explainBox.innerHTML = q.type !== 'TF' ? 
+      `<strong>💡 Giải thích chi tiết:</strong> ${q.explain}` : 
+      `<strong>💡 Giải thích chi tiết các ý:</strong><br>` + q.items.map((it, i) => `${['a','b','c','d'][i]}) ${it.explain}`).join('<br>');
+  } else {
+    explainBox.style.display = "none";
+  }
+
+  updateGridHighlight();
+}
+
+function renderMCOptions(q, index) {
+  const container = document.getElementById("mcOptionsBlock");
+  container.innerHTML = "";
+  const prefixes = ["A", "B", "C", "D"];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-btn";
+    if (userAnswers[index] === i) btn.classList.add("selected");
+
+    if (isSubmitted) {
+      if (i === q.answer) btn.classList.add("correct");
+      else if (userAnswers[index] === i) btn.classList.add("wrong");
+    }
+
+    btn.innerHTML = `<span class="prefix">${prefixes[i]}</span><span>${opt}</span>`;
+    if (!isSubmitted) {
+      btn.onclick = () => {
+        userAnswers[index] = i;
+        renderQuestion(index);
+        updateGridStatus(index);
+      };
+    }
+    container.appendChild(btn);
+  });
+}
+
+function renderTFRows(q, index) {
+  const tbody = document.getElementById("tfTableBody");
+  tbody.innerHTML = "";
+  const prefixes = ["a)", "b)", "c)", "d)"];
+
+  q.items.forEach((item, i) => {
+    const tr = document.createElement("tr");
+    const userVal = userAnswers[index][i];
+
+    let btnTrueClass = "tf-btn";
+    let btnFalseClass = "tf-btn";
+
+    if (userVal === true) btnTrueClass += " selected-true";
+    if (userVal === false) btnFalseClass += " selected-false";
+
+    if (isSubmitted) {
+      if (item.correct === true) btnTrueClass += " status-correct";
+      else if (userVal === true) btnTrueClass += " status-wrong";
+
+      if (item.correct === false) btnFalseClass += " status-correct";
+      else if (userVal === false) btnFalseClass += " status-wrong";
+    }
+
+    tr.innerHTML = `
+      <td><strong>${prefixes[i]}</strong> ${item.text}</td>
+      <td>
+        <div class="tf-btn-group">
+          <button type="button" class="${btnTrueClass}" ${isSubmitted ? 'disabled' : ''} onclick="selectTF(${index}, ${i}, true)">Đúng</button>
+          <button type="button" class="${btnFalseClass}" ${isSubmitted ? 'disabled' : ''} onclick="selectTF(${index}, ${i}, false)">Sai</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function selectTF(qIdx, itemIdx, val) {
+  userAnswers[qIdx][itemIdx] = val;
+  renderQuestion(qIdx);
+  updateGridStatus(qIdx);
+}
+
+function renderGrid() {
+  const grid = document.getElementById("gridNav");
+  grid.innerHTML = "";
+  for (let i = 0; i < questions.length; i++) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "grid-btn";
+    btn.id = `grid-btn-${i}`;
+    btn.innerText = i + 1;
+    btn.onclick = () => renderQuestion(i);
+    grid.appendChild(btn);
+  }
+}
+
+function updateGridStatus(idx) {
+  const btn = document.getElementById(`grid-btn-${idx}`);
+  if (!btn) return;
+  const ans = userAnswers[idx];
+  let isAnswered = Array.isArray(ans) ? ans.some(v => v !== null) : ans !== null;
+  if (isAnswered) btn.classList.add("answered");
+  else btn.classList.remove("answered");
+}
+
+function updateGridHighlight() {
+  for (let i = 0; i < questions.length; i++) {
+    const btn = document.getElementById(`grid-btn-${i}`);
+    if (btn) {
+      if (i === currentIndex) btn.classList.add("active");
+      else btn.classList.remove("active");
+    }
+  }
+}
+
+function changeQuestion(dir) {
+  const newIdx = currentIndex + dir;
+  if (newIdx >= 0 && newIdx < questions.length) {
+    renderQuestion(newIdx);
+  }
+}
+
+function confirmSubmit() {
+  const nameInput = document.getElementById("studentName");
+  const classInput = document.getElementById("studentClass");
+  const name = nameInput ? nameInput.value.trim() : "";
+  const studentClass = classInput ? classInput.value.trim() : "";
+
+  if (!name || !studentClass) {
+    alert("Vui lòng nhập đầy đủ Họ tên và Lớp trước khi nộp bài!");
+    if (nameInput && !name) nameInput.focus();
+    else if (classInput) classInput.focus();
+    return;
+  }
+
+  if (confirm(`Thí sinh: ${name} - Lớp: ${studentClass}\nBạn có chắc chắn muốn nộp bài thi không?`)) {
+    submitQuiz();
+  }
+}
+
+function submitQuiz() {
+  isSubmitted = true;
+  clearInterval(timerInterval);
+
+  let mcScore = 0; // 24 câu trắc nghiệm = 6.0 điểm (mỗi câu 0.25đ)
+  let tfScore = 0; // 4 câu Đ/S = 16 phương án, mỗi phương án a,b,c,d = 0.25đ = 4.0 điểm
+
+  questions.forEach((q, i) => {
+    if (q.type !== 'TF') {
+      if (userAnswers[i] === q.answer) mcScore += 0.25;
+    } else {
+      q.items.forEach((it, idx) => {
+        if (userAnswers[i][idx] === it.correct) tfScore += 0.25;
+      });
+    }
+  });
+
+  let totalScore = mcScore + tfScore;
+  const finalScore = totalScore.toFixed(2);
+
+  document.getElementById("scoreBox").style.display = "block";
+  document.getElementById("scoreText").innerText = `Kết quả: ${finalScore} / 10.0 Điểm`;
+  document.getElementById("scoreDetail").innerText = 
+    `Phần I (Trắc nghiệm): ${mcScore.toFixed(2)} / 6.0 điểm | Phần II (Đúng/Sai): ${tfScore.toFixed(2)} / 4.0 điểm`;
+
+  document.getElementById("btnSubmit").style.display = "none";
+  document.getElementById("btnRestart").style.display = "inline-block";
+
+  renderQuestion(currentIndex);
+
+  // Gửi dữ liệu nộp bài lên Google Sheet Ket-qua-tin11
+  sendResultsToGoogleSheet(finalScore, mcScore.toFixed(2), tfScore.toFixed(2));
+}
+
+function sendResultsToGoogleSheet(score10, mcScoreStr, tfScoreStr) {
+  const name = document.getElementById("studentName").value.trim();
+  const studentClass = document.getElementById("studentClass").value.trim();
+  const statusEl = document.getElementById("sheetStatus");
+
+  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+    statusEl.innerText = "⚠️ Lưu ý: Chưa cấu hình liên kết Google Apps Script nên dữ liệu chưa được gửi tự động.";
+    statusEl.style.color = "#ed6c02";
+    return;
+  }
+
+  const payload = {
+    timestamp: new Date().toLocaleString("vi-VN"),
+    name: name,
+    studentClass: studentClass,
+    score: score10,
+    mcScore: mcScoreStr + " / 6.0",
+    tfScore: tfScoreStr + " / 4.0",
+    timeLeft: document.getElementById("timerDisplay").innerText
+  };
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    cache: "no-cache",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    statusEl.innerText = "✅ Đã gửi kết quả bài làm lên Google Sheet 'Ket-qua-tin11' thành công!";
+    statusEl.style.color = "#2e7d32";
+  }).catch(err => {
+    statusEl.innerText = "❌ Lỗi khi gửi dữ liệu: " + err.message;
+    statusEl.style.color = "#c62828";
+  });
+}
+
+function restartQuiz() {
+  if (confirm("Bạn có muốn khởi tạo một lượt đề thi thử 11 mới không?")) {
+    isSubmitted = false;
+    currentIndex = 0;
+    timeLeft = 30 * 60;
+    document.getElementById("scoreBox").style.display = "none";
+    document.getElementById("btnSubmit").style.display = "inline-block";
+    document.getElementById("btnRestart").style.display = "none";
+    document.getElementById("sheetStatus").innerText = "⏳ Đang gửi kết quả bài làm lên hệ thống...";
+    initQuiz();
+  }
+}
+
+window.onload = initQuiz;
+</script>
+</body>
+</html>
